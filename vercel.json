@@ -1,7 +1,8 @@
 {
   "functions": {
-    "api/submit.js": { "maxDuration": 30 },
-    "api/results.js": { "maxDuration": 30 }
+    "api/submit.js": { "maxDuration": 15 },
+    "api/results.js": { "maxDuration": 15 },
+    "api/track.js": { "maxDuration": 10 }
   },
   "headers": [{ "source": "/(.*)", "headers": [{ "key": "X-Content-Type-Options", "value": "nosniff" }] }]
 }
