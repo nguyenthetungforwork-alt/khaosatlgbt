@@ -63,7 +63,8 @@ module.exports = async (req, res) => {
     const complete = d.status === 'complete';
     const started = Number(d.startedAt);
     r = r || { id: d.id, startedAt: started > now - 30 * 864e5 && started <= now ? started : now, edits: 0, images: [] };
-    if (complete && r.status === 'complete') r.edits = (r.edits || 0) + 1;
+    const final = complete && d.final === true;
+    if (final && r.status === 'complete') r.edits = (r.edits || 0) + 1;
     r.status = complete || r.status === 'complete' ? 'complete' : 'partial';
     r.updatedAt = now;
     r.reached = Math.max(Number(r.reached) || 0, Math.min(Number(d.reached) || 0, 20));
@@ -73,9 +74,8 @@ module.exports = async (req, res) => {
     r.device = cleanDevice(d.device);
     r.geo = geo(req);
     if (complete) {
-      r.completedAt = r.completedAt || now;
-      r.lastSubmitAt = now;
-      r.durationSec = Math.round((now - r.startedAt) / 1000);
+      if (!r.completedAt) { r.completedAt = now; r.durationSec = Math.round((now - r.startedAt) / 1000); }
+      if (final || !r.lastSubmitAt) r.lastSubmitAt = now;
       if (Array.isArray(d.images)) r.images = d.images.slice(0, 2).filter(s => typeof s === 'string' && s.startsWith('data:image/jpeg;base64,') && s.length < 160000 && /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(s));
     }
     const json = JSON.stringify(r);

@@ -94,6 +94,13 @@
     }
     catch (e) { }
     let A = S.a, images = Array.isArray(S.img) ? S.img.filter(x => typeof x === 'string').slice(0, 2) : [], view = 'home', step = 0;
+    /* tải lại trang: mở lại đúng chỗ đang làm, không quay về đầu */
+    if (['form', 'review', 'done'].includes(S.view) && Object.keys(A).length || S.view === 'form') {
+        view = S.view;
+        step = Math.max(0, +S.step || 0);
+        if (view === 'done' && !S.completed)
+            view = 'review';
+    }
     const save = () => { S.a = A; try {
         localStorage.setItem(KEY, JSON.stringify(S));
     }
@@ -311,7 +318,7 @@
             if (q.note)
                 ans[q.k + '_note'] = String(A[q.k + '_note'] || '').trim();
         }
-        const body = { id: S.rid, vid, status, reached: S.reached, startedAt: S.startedAt, answers: ans, device: device(), lang: LANG };
+        const body = { id: S.rid, vid, status, final: !!S.wantComplete, reached: S.reached, startedAt: S.startedAt, answers: ans, device: device(), lang: LANG };
         if (status === 'complete')
             body.images = images.slice(0, MAX_IMG);
         const json = JSON.stringify(body);
@@ -574,8 +581,26 @@
     try {
         ADM.tok = sessionStorage.getItem('lgbt-admin-tok') || '';
         sessionStorage.removeItem('lgbt-admin');
+        const u = JSON.parse(sessionStorage.getItem('lgbt-admin-ui') || 'null');
+        if (u) {
+            if (typeof u.tab === 'string')
+                ADM.tab = u.tab;
+            if (u.f)
+                Object.assign(ADM.f, u.f);
+        }
     }
     catch (e) { }
+    const admUI = () => { try {
+        sessionStorage.setItem('lgbt-admin-ui', JSON.stringify({ tab: ADM.tab, f: ADM.f }));
+    }
+    catch (e) { } };
+    /* tự cập nhật số liệu mỗi 60 giây khi đang mở trang quản trị (không làm mất chỗ đang xem) */
+    let admTimer = 0;
+    function admAuto() { clearInterval(admTimer); admTimer = setInterval(() => { if (location.hash !== '#quan-tri' || !ADM.tok) {
+        clearInterval(admTimer);
+        return;
+    } if (document.hidden || main.querySelector('details[open]') || (document.activeElement && /INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)))
+        return; loadAdmin(true); }, 60000); }
     const admH = () => ADM.tok ? { 'x-admin-token': ADM.tok } : { 'x-admin-key': ADM.key };
     function admOut(msg) { try {
         sessionStorage.removeItem('lgbt-admin-tok');
@@ -591,10 +616,12 @@
         } };
         $('pw').focus();
     }
-    async function loadAdmin() {
+    async function loadAdmin(quiet) {
         if (!API)
             return adminGate('Trang quản trị chỉ chạy trên bản đã đưa lên Vercel.');
-        main.innerHTML = '<div class="card"><div class="body">Đang tải dữ liệu…</div></div>';
+        const y = scrollY;
+        if (quiet !== true)
+            main.innerHTML = '<div class="card"><div class="body">Đang tải dữ liệu…</div></div>';
         try {
             const r = await fetch('/api/results', { headers: admH(), cache: 'no-store' });
             if (r.status === 429)
@@ -623,9 +650,15 @@
                 }
                 catch (e) { }
             }
+            ADM.at = Date.now();
             drawAdmin();
+            if (quiet === true)
+                scrollTo(0, y);
+            admAuto();
         }
         catch (e) {
+            if (quiet === true)
+                return;
             adminGate('Không tải được dữ liệu, thử lại sau ít phút.');
         }
     }
@@ -657,7 +690,7 @@
     function drawAdmin() {
         const T = [['tong-quan', 'Tổng quan'], ['tung-cau', 'Phân tích từng câu'], ['so-sanh', 'Phân tích chung'], ['thiet-bi', 'Thiết bị & truy cập'], ['phieu', 'Danh sách phiếu'], ['xuat', 'Xuất file']];
         const roles = ['Người mua', 'Người bán', 'Cả hai', 'Chỉ xem thử'], ages = Q.find(q => q.k === 'age').o;
-        main.innerHTML = `<div class="card"><div class="hero" style="min-height:170px">${scene('adm')}<div class="tx"><span class="kick">QUẢN TRỊ VIÊN</span><h1>Bảng phân tích khảo sát</h1><p>${ADM.resp.length} lượt trả lời · ${ADM.visits.length} thiết bị truy cập</p></div></div>
+        main.innerHTML = `<div class="card"><div class="hero" style="min-height:170px">${scene('adm')}<div class="tx"><span class="kick">QUẢN TRỊ VIÊN</span><h1>Bảng phân tích khảo sát</h1><p>${ADM.resp.length} lượt trả lời · ${ADM.visits.length} thiết bị truy cập · cập nhật lúc ${esc(dstr(ADM.at || Date.now()).split(' ').pop())} (tự làm mới mỗi phút)</p></div></div>
    <div class="body"><div class="tools" style="justify-content:space-between"><div class="tabs" role="tablist">${T.map(([id, l]) => `<button type="button" role="tab" data-tab="${id}" class="${ADM.tab === id ? 'on' : ''}">${l}</button>`).join('')}</div>
    <div class="tools"><button class="btn sm" id="reload" type="button">Tải lại</button><button class="btn sm" id="logout" type="button">Đăng xuất</button></div></div>
    <div class="filters"><label>Trạng thái<select id="fs"><option value="complete">Đã hoàn thành</option><option value="partial">Đang làm dở</option><option value="">Tất cả</option></select></label>
@@ -669,8 +702,8 @@
         $('fr').value = ADM.f.role;
         $('fa').value = ADM.f.age;
         $('fd').value = ADM.f.days;
-        [['fs', 'status'], ['fr', 'role'], ['fa', 'age'], ['fd', 'days']].forEach(([id, k]) => $(id).onchange = e => { ADM.f[k] = e.target.value; panel(); });
-        main.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => { ADM.tab = b.dataset.tab; main.querySelectorAll('[data-tab]').forEach(x => x.classList.toggle('on', x === b)); panel(); });
+        [['fs', 'status'], ['fr', 'role'], ['fa', 'age'], ['fd', 'days']].forEach(([id, k]) => $(id).onchange = e => { ADM.f[k] = e.target.value; admUI(); panel(); });
+        main.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => { ADM.tab = b.dataset.tab; admUI(); main.querySelectorAll('[data-tab]').forEach(x => x.classList.toggle('on', x === b)); panel(); });
         $('reload').onclick = loadAdmin;
         $('logout').onclick = () => admOut('');
         panel();
@@ -695,7 +728,8 @@
         const days = [...Array(14)].map((_, i) => { const t = Date.now() - (13 - i) * 864e5; return dkey(t); });
         const byDay = days.map(k => [k, ADM.resp.filter(r => dkey(r.startedAt || r.updatedAt) === k).length, ADM.visits.filter(v => dkey(v.firstAt) === k).length]);
         const maxD = Math.max(1, ...byDay.map(x => Math.max(x[1], x[2])));
-        const ss = Object.keys(SECS), reached = ss.map((s, i) => [`Phần ${s}`, all.filter(r => (r.reached || 0) > i || r.status === 'complete').length]);
+        const reached = Object.keys(SECS).map(s => { const el = all.filter(r => secVisible(s, r.answers || {})); const ok = el.filter(r => { if (r.status === 'complete')
+            return true; const i = Object.keys(SECS).filter(x => secVisible(x, r.answers || {})).indexOf(s); return i >= 0 && (r.reached || 0) > i; }).length; return [`Phần ${s}${s === 'G' ? ' (chỉ người bán)' : ''}`, ok, `${ok}/${el.length} · ${pct(ok, el.length)}%`, el.length]; });
         const ins = [];
         if (low[0])
             ins.push(`Điểm thấp nhất: <b>${esc(low[0][0].q)}</b> (${fmt(low[0][1].avg)}/5). Nên ưu tiên sửa.`);
@@ -727,7 +761,7 @@
    <div class="box"><h3>Nhận định nhanh</h3><p class="sub2">Tự động tính từ ${R.length} phiếu theo bộ lọc.</p>${ins.length ? `<ul class="insights">${ins.map(x => `<li>${x}</li>`).join('')}</ul>` : '<p class="small">Chưa đủ dữ liệu.</p>'}</div>
    <div class="box"><h3>Truy cập và trả lời 14 ngày qua</h3><p class="sub2">Cột cam: lượt trả lời mới · số trong ngoặc: thiết bị mới.</p><div class="cols">${byDay.map(([k, c, v]) => `<div title="${k}: ${c} phiếu, ${v} thiết bị"><b>${c}</b><i style="height:${c / maxD * 100}%"></i><span>${k.slice(8)}/${k.slice(5, 7)} (${v})</span></div>`).join('')}</div></div>
    <div class="grid2"><div class="box"><h3>Điểm trung bình các tiêu chí</h3><p class="sub2">Thang 1–5, xếp từ thấp đến cao.</p>${low.length ? bars(low.map(([q, s]) => [`${q.n}. ${q.q.slice(0, 46)}${q.q.length > 46 ? '…' : ''}`, s.avg, fmt(s.avg) + '/5']), 5, 'warm') : '<p class="small">Chưa có dữ liệu.</p>'}</div>
-   <div class="box"><h3>Đi tới phần</h3><p class="sub2">Số lượt trả lời đã vượt qua từng phần (đo chỗ bỏ dở).</p>${bars(reached, all.length)}</div></div>
+   <div class="box"><h3>Đi tới phần</h3><p class="sub2">Số người đã làm xong từng phần trên tổng số người phải làm phần đó (phần G chỉ tính người bán).</p>${reached.map(([k, c, l, t]) => bars([[k, c, l]], t)).join('')}</div></div>
    <div class="grid2"><div class="box"><h3>Vai trò</h3>${bars(count(R, r => ans(r, 'q1')), R.length) || '<p class="small">–</p>'}</div><div class="box"><h3>Độ tuổi</h3>${bars(count(R, r => ans(r, 'age')), R.length) || '<p class="small">–</p>'}</div></div>
    <div class="grid2"><div class="box"><h3>Nơi sinh</h3>${bars(count(R, r => ans(r, 'born')).slice(0, 15), R.length) || '<p class="small">–</p>'}</div>
    <div class="box"><h3>Ngôn ngữ làm phiếu</h3><p class="sub2">Ngôn ngữ người trả lời chọn trên trang khảo sát.</p>${bars(count(R, r => LNAME[r.lang || 'vi'] || r.lang), R.length) || '<p class="small">–</p>'}</div></div>`;
@@ -958,6 +992,13 @@
             view = 'policy';
         else if (view === 'admin' || view === 'policy')
             view = 'home';
+        if (view === 'form')
+            step = Math.max(0, Math.min(step, steps().length - 1));
+        if (!adm && !pol && (S.view !== view || S.step !== step)) {
+            S.view = view;
+            S.step = step;
+            save();
+        }
         main.classList.toggle('wide', adm);
         $('next').disabled = false;
         $('nav').hidden = !(view === 'form' || view === 'review');
