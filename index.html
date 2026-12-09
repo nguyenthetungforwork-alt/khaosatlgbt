@@ -147,6 +147,15 @@ main>*,#f>.q,.panel>*{animation:rise .5s cubic-bezier(.2,.7,.2,1) both}
 .tabs button{flex:none;border:0;background:none;color:var(--mute);font:600 14px/1 "Be Vietnam Pro",sans-serif;padding:11px 14px;border-radius:10px;cursor:pointer}
 .tabs button.on{background:var(--card);color:var(--pri);box-shadow:0 4px 12px -8px var(--shadow)}
 .filters{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:16px 0 6px}.filters label{font-size:12px;color:var(--mute);display:grid;gap:4px}.filters select{min-width:150px;padding:8px 10px;font-size:14px}
+.chart{margin-top:8px;border:1px solid var(--line);border-radius:14px;overflow-x:auto;overflow-y:hidden;background:var(--card);-webkit-overflow-scrolling:touch}.chart svg{display:block;width:100%;min-width:620px;height:auto}.chart [data-tip]{cursor:crosshair}
+.ctip{position:fixed;z-index:60;display:none;max-width:320px;padding:7px 10px;border-radius:10px;background:var(--ink);color:var(--card);font:500 13px/1.4 "Be Vietnam Pro",sans-serif;pointer-events:none;box-shadow:0 8px 20px -10px #000}
+.pvwrap{overflow:auto;max-height:560px;margin-top:8px;border:1px solid var(--line);border-radius:14px}
+.pv{border-collapse:separate;border-spacing:0;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
+.pv th,.pv td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+.pv thead th{position:sticky;top:0;background:var(--soft);color:var(--ink);z-index:1;font-weight:600}
+.pv tbody th{position:sticky;left:0;background:var(--card);text-align:left;font-weight:500;max-width:22em;overflow:hidden;text-overflow:ellipsis}
+.pv .tot,.pv tr.tot td,.pv tr.tot th{font-weight:700;background:var(--soft)}
+.filters.cf select{max-width:min(420px,80vw)}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-top:14px}
 .kpi{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}.kpi b{display:block;font:700 clamp(26px,3.6vw,36px)/1.1 "Lora",serif;color:var(--pri);white-space:nowrap}.kpi span{font-size:13px;color:var(--mute)}
 .kpi.c b{color:var(--clay)}

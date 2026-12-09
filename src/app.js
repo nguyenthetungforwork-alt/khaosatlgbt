@@ -317,9 +317,9 @@ function done(){
 }
 
 /* ===================== QUẢN TRỊ ===================== */
-let ADM={key:'',resp:[],visits:[],tab:'tong-quan',f:{status:'complete',role:'',age:'',days:''},search:''};
-try{ ADM.tok=sessionStorage.getItem('lgbt-admin-tok')||''; sessionStorage.removeItem('lgbt-admin'); const u=JSON.parse(sessionStorage.getItem('lgbt-admin-ui')||'null'); if(u){ if(typeof u.tab==='string') ADM.tab=u.tab; if(u.f) Object.assign(ADM.f,u.f); } }catch(e){}
-const admUI=()=>{ try{ sessionStorage.setItem('lgbt-admin-ui',JSON.stringify({tab:ADM.tab,f:ADM.f})); }catch(e){} };
+let ADM={key:'',resp:[],visits:[],tab:'tong-quan',f:{status:'complete',role:'',age:'',days:''},search:'',c:{q:'q1',by:'',type:'bar',mode:'cnt'},p:{r:'q1',c:'age',m:'cnt'}};
+try{ ADM.tok=sessionStorage.getItem('lgbt-admin-tok')||''; sessionStorage.removeItem('lgbt-admin'); const u=JSON.parse(sessionStorage.getItem('lgbt-admin-ui')||'null'); if(u){ if(typeof u.tab==='string') ADM.tab=u.tab; if(u.f) Object.assign(ADM.f,u.f); if(u.c) Object.assign(ADM.c,u.c); if(u.p) Object.assign(ADM.p,u.p); } }catch(e){}
+const admUI=()=>{ try{ sessionStorage.setItem('lgbt-admin-ui',JSON.stringify({tab:ADM.tab,f:ADM.f,c:ADM.c,p:ADM.p})); }catch(e){} };
 /* tự cập nhật số liệu mỗi 60 giây khi đang mở trang quản trị (không làm mất chỗ đang xem) */
 let admTimer=0;
 function admAuto(){ clearInterval(admTimer); admTimer=setInterval(()=>{ if(location.hash!=='#quan-tri'||!ADM.tok){ clearInterval(admTimer); return; } if(document.hidden||main.querySelector('details[open]')||(document.activeElement&&/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName))) return; loadAdmin(true); },60000); }
@@ -365,7 +365,7 @@ function stats(vals){ const n=vals.length; if(!n) return {n:0}; const s=[...vals
 function npsOf(rows){ const v=rows.filter(r=>has(r,'q29')).map(r=>Number(ans(r,'q29'))); if(!v.length) return null; const p=v.filter(x=>x>=9).length,d=v.filter(x=>x<=6).length; return {score:Math.round((p-d)/v.length*100),p,d,n:v.length,passive:v.length-p-d}; }
 
 function drawAdmin(){
-  const T=[['tong-quan','Tổng quan'],['tung-cau','Phân tích từng câu'],['so-sanh','Phân tích chung'],['thiet-bi','Thiết bị & truy cập'],['phieu','Danh sách phiếu'],['xuat','Xuất file']];
+  const T=[['tong-quan','Tổng quan'],['bieu-do','Biểu đồ & Pivot'],['tung-cau','Phân tích từng câu'],['so-sanh','Phân tích chung'],['thiet-bi','Thiết bị & truy cập'],['phieu','Danh sách phiếu'],['xuat','Xuất file']];
   const roles=['Người mua','Người bán','Cả hai','Chỉ xem thử'], ages=Q.find(q=>q.k==='age').o;
   main.innerHTML=`<div class="card"><div class="hero" style="min-height:170px">${scene('adm')}<div class="tx"><span class="kick">QUẢN TRỊ VIÊN</span><h1>Bảng phân tích khảo sát</h1><p>${ADM.resp.length} lượt trả lời · ${ADM.visits.length} thiết bị truy cập · cập nhật lúc ${esc(dstr(ADM.at||Date.now()).split(' ').pop())} (tự làm mới mỗi phút)</p></div></div>
    <div class="body"><div class="tools" style="justify-content:space-between"><div class="tabs" role="tablist">${T.map(([id,l])=>`<button type="button" role="tab" data-tab="${id}" class="${ADM.tab===id?'on':''}">${l}</button>`).join('')}</div>
@@ -381,10 +381,179 @@ function drawAdmin(){
   $('reload').onclick=loadAdmin; $('logout').onclick=()=>admOut('');
   panel();
 }
+/* ===== biểu đồ & bảng pivot (vẽ SVG tại chỗ, không cần thư viện ngoài) ===== */
+const PAL={light:['#257de0','#f47230','#00b894','#f2a600','#ee7fac','#008a17','#6a4ce2','#ec4647'],dark:['#338ced','#e76624','#00a888','#d28e05','#e24d8b','#0aac23','#9887ef','#eb6263']};
+const isDark=()=>document.documentElement.classList.contains('dark');
+const pal=()=>PAL[isDark()?'dark':'light'];
+const ink=()=>{ const c=getComputedStyle(document.documentElement); return {ink:c.getPropertyValue('--ink').trim()||'#2b1510',mute:c.getPropertyValue('--mute').trim()||'#6e5a50',line:c.getPropertyValue('--line').trim()||'#ecdcc6',card:c.getPropertyValue('--card').trim()||'#fffdf8',other:isDark()?'#8a7a70':'#a8998e'}; };
+const OTHER='Khác';
+function dims(){
+  return [{k:'_status',l:'Trạng thái phiếu'},{k:'_lang',l:'Ngôn ngữ làm phiếu'},{k:'_dev',l:'Loại thiết bị'},{k:'_day',l:'Ngày bắt đầu làm'}]
+    .concat(Q.filter(q=>['single','multi','select','scale','nps'].includes(q.t)).map(q=>({k:q.k,l:`${q.n}. ${q.q}`,q})));
+}
+const dimOf=k=>dims().find(d=>d.k===k);
+function dvals(r,k){
+  if(k==='_status') return [r.status==='complete'?'Hoàn thành':'Dở dang'];
+  if(k==='_lang') return [LNAME[r.lang||'vi']||r.lang];
+  if(k==='_dev') return [r.device&&r.device.type||'Không rõ'];
+  if(k==='_day') return r.startedAt?[dkey(r.startedAt)]:[];
+  const v=ans(r,k); if(!filled(v)) return [];
+  return Array.isArray(v)?v.map(String):[String(v)];
+}
+/* thứ tự nhóm cố định theo phương án của câu hỏi, để màu đi theo đúng nhóm khi đổi bộ lọc */
+function dorder(k,rows,max){
+  const d=dimOf(k), q=d&&d.q, seen=count(rows,r=>dvals(r,k)).map(x=>x[0]);
+  let base;
+  if(q&&q.t==='scale') base=['1','2','3','4','5']; else if(q&&q.t==='nps') base=[...Array(11).keys()].map(String);
+  else if(q&&q.o&&q.t!=='select') base=q.o.slice(); else if(k==='_day') base=seen.slice().sort();
+  else if(k==='_status') base=['Hoàn thành','Dở dang']; else base=seen;
+  base=base.concat(seen.filter(x=>!base.includes(x)));
+  if(max&&base.length>max){ const keep=seen.slice(0,max-1); base=base.filter(x=>keep.includes(x)); base.push(OTHER); }
+  return base;
+}
+const fold=(vals,order)=>[...new Set(vals.map(v=>order.includes(v)?v:OTHER))].filter(v=>order.includes(v));
+const short=(s,n)=>s.length>n?s.slice(0,n-1)+'…':s;
+const xesc=s=>esc(String(s)).replace(/'/g,'&#39;');
+
+function chartData(R,c){
+  const order=dorder(c.q,R,c.q==='_day'?40:14), by=c.by&&c.by!==c.q?c.by:'';
+  const border=by?dorder(by,R,8):[''];
+  const cells=order.map(()=>border.map(()=>0)), base=order.map(()=>0), sbase=border.map(()=>0);
+  let n=0;
+  for(const r of R){ const vs=fold(dvals(r,c.q),order); if(!vs.length) continue; const bs=by?fold(dvals(r,by),border):['']; if(!bs.length) continue; n++;
+    bs.forEach(b=>sbase[border.indexOf(b)]++);
+    for(const v of vs){ const i=order.indexOf(v); base[i]++; for(const b of bs) cells[i][border.indexOf(b)]++; } }
+  return {order,border,cells,base,sbase,n,by};
+}
+function svgBars(D,c){
+  const C=ink(), P=pal(), W=760, lw=230, vw=70, multi=!!D.by, stack=multi&&c.type==='stack';
+  const val=(i,j)=>{ const x=D.cells[i][j]; if(c.mode!=='pct') return x; return stack?(D.base[i]?x/D.base[i]*100:0):(multi?(D.sbase[j]?x/D.sbase[j]*100:0):(D.n?x/D.n*100:0)); };
+  const lab=v=>c.mode==='pct'?Math.round(v)+'%':String(v);
+  const colr=j=>D.border[j]===OTHER?C.other:P[j%8];
+  const rows=D.order.map((k,i)=>({k,i})).filter(o=>D.base[o.i]>0||!c.hideEmpty);
+  const bh=multi&&!stack?Math.max(7,Math.min(14,40/D.border.length)):18, gh=multi&&!stack?bh*D.border.length+2*(D.border.length-1):bh, rowH=gh+16;
+  const top=multi?34+Math.ceil(D.border.length/4)*20:10, H=top+rows.length*rowH+24;
+  let max=1; rows.forEach(({i})=>D.border.forEach((_,j)=>{ max=Math.max(max,val(i,j)); })); if(stack) max=100; if(c.mode==='pct'&&!stack) max=Math.max(max,1);
+  const pw=W-lw-vw-10, sx=v=>v/max*pw;
+  let s=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${xesc(c.title)}" font-family="Be Vietnam Pro, system-ui, sans-serif" font-size="12">`;
+  s+=`<rect width="${W}" height="${H}" fill="${C.card}"/>`;
+  if(multi){ let x=lw, y=18; D.border.forEach((b,j)=>{ const t=short(b,26), w=22+t.length*6.6; if(x+w>W-10){ x=lw; y+=20; } s+=`<rect x="${x}" y="${y-9}" width="12" height="12" rx="3" fill="${colr(j)}"/><text x="${x+17}" y="${y+1}" fill="${C.ink}">${xesc(t)}</text>`; x+=w+12; }); }
+  [0,.25,.5,.75,1].forEach(f=>{ const x=lw+f*pw; s+=`<line x1="${x}" x2="${x}" y1="${top-4}" y2="${H-20}" stroke="${C.line}" stroke-width="1"/><text x="${x}" y="${H-6}" text-anchor="middle" fill="${C.mute}" font-size="11">${lab(Math.round(max*f*10)/10)}</text>`; });
+  rows.forEach(({k,i},ri)=>{ const y=top+ri*rowH+8;
+    s+=`<text x="${lw-10}" y="${y+gh/2+4}" text-anchor="end" fill="${C.ink}"><title>${xesc(k)}</title>${xesc(short(k,34))}</text>`;
+    if(stack){ let x=lw; D.border.forEach((b,j)=>{ const v=val(i,j), w=sx(v); if(w<=0) return; const g=w>2?1:0;
+        s+=`<rect x="${x+g}" y="${y}" width="${Math.max(0,w-2*g)}" height="${bh}" rx="3" fill="${colr(j)}" data-tip="${xesc(k)} · ${xesc(b)}: ${D.cells[i][j]} người (${Math.round(v)}%)"/>`;
+        if(w>34) s+=`<text x="${x+w/2}" y="${y+bh/2+4}" text-anchor="middle" fill="#fff" font-size="11" font-weight="600" pointer-events="none">${Math.round(v)}%</text>`; x+=w; });
+      s+=`<text x="${W-vw+6}" y="${y+bh/2+4}" fill="${C.mute}">n=${D.base[i]}</text>`;
+    } else D.border.forEach((b,j)=>{ const v=val(i,j), w=Math.max(v>0?3:0,sx(v)), yy=y+j*(bh+2);
+      s+=`<rect x="${lw}" y="${yy}" width="${w}" height="${bh}" rx="${Math.min(4,bh/2)}" fill="${multi?colr(j):P[0]}" data-tip="${xesc(k)}${multi?' · '+xesc(b):''}: ${D.cells[i][j]} người${c.mode==='pct'?' ('+Math.round(v)+'%)':''}"/>`;
+      if(!multi||D.border.length<=4) s+=`<text x="${lw+w+6}" y="${yy+bh/2+4}" fill="${C.ink}" font-size="11">${lab(Math.round(v*10)/10)}</text>`; });
+  });
+  return s+'</svg>';
+}
+function svgCols(D,c){
+  const C=ink(), P=pal(), multi=!!D.by, n=D.order.length, gw=multi?Math.max(14,Math.min(22,90/D.border.length)):Math.max(10,Math.min(46,600/n)), grp=gw*D.border.length+2*(D.border.length-1)+18;
+  const W=Math.max(640,70+n*grp), top=multi?34+Math.ceil(D.border.length/4)*20:16, ph=240, H=top+ph+70;
+  const val=(i,j)=>{ const x=D.cells[i][j]; if(c.mode!=='pct') return x; return multi?(D.sbase[j]?x/D.sbase[j]*100:0):(D.n?x/D.n*100:0); };
+  let max=1; D.order.forEach((_,i)=>D.border.forEach((_,j)=>{ max=Math.max(max,val(i,j)); }));
+  const lab=v=>c.mode==='pct'?Math.round(v)+'%':String(Math.round(v*10)/10), colr=j=>D.border[j]===OTHER?C.other:P[j%8], by0=top+ph;
+  let s=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${xesc(c.title)}" font-family="Be Vietnam Pro, system-ui, sans-serif" font-size="12"><rect width="${W}" height="${H}" fill="${C.card}"/>`;
+  if(multi){ let x=56, y=18; D.border.forEach((b,j)=>{ const t=short(b,26), w=22+t.length*6.6; if(x+w>W-10){ x=56; y+=20; } s+=`<rect x="${x}" y="${y-9}" width="12" height="12" rx="3" fill="${colr(j)}"/><text x="${x+17}" y="${y+1}" fill="${C.ink}">${xesc(t)}</text>`; x+=w+12; }); }
+  [0,.25,.5,.75,1].forEach(f=>{ const y=by0-f*ph; s+=`<line x1="50" x2="${W-6}" y1="${y}" y2="${y}" stroke="${C.line}"/><text x="44" y="${y+4}" text-anchor="end" fill="${C.mute}" font-size="11">${lab(max*f)}</text>`; });
+  D.order.forEach((k,i)=>{ const x0=56+i*grp;
+    D.border.forEach((b,j)=>{ const v=val(i,j), h=Math.max(v>0?3:0,v/max*ph), x=x0+j*(gw+2);
+      s+=`<path d="M${x} ${by0}V${by0-h+Math.min(4,h)}q0 -${Math.min(4,h)} ${Math.min(4,gw/2)} -${Math.min(4,h)}H${x+gw-Math.min(4,gw/2)}q${Math.min(4,gw/2)} 0 ${Math.min(4,gw/2)} ${Math.min(4,h)}V${by0}Z" fill="${multi?colr(j):P[0]}" data-tip="${xesc(k)}${multi?' · '+xesc(b):''}: ${D.cells[i][j]} người${c.mode==='pct'?' ('+Math.round(v)+'%)':''}"/>`;
+      if(!multi&&gw>=18) s+=`<text x="${x+gw/2}" y="${by0-h-5}" text-anchor="middle" fill="${C.ink}" font-size="11">${lab(v)}</text>`; });
+    const cx=x0+(grp-18)/2; s+=`<text transform="translate(${cx} ${by0+14}) rotate(${n>8?-35:0})" text-anchor="${n>8?'end':'middle'}" fill="${C.ink}" font-size="11"><title>${xesc(k)}</title>${xesc(short(k,n>8?22:16))}</text>`; });
+  return s+'</svg>';
+}
+function svgTrend(R){
+  const C=ink(), P=pal(), days=[...Array(30)].map((_,i)=>dkey(Date.now()-(29-i)*864e5));
+  const a=days.map(d=>R.filter(r=>r.startedAt&&dkey(r.startedAt)===d).length), b=days.map(d=>R.filter(r=>r.completedAt&&dkey(r.completedAt)===d).length);
+  const W=760, H=250, l=40, t=16, pw=W-l-110, ph=H-t-40, max=Math.max(1,...a,...b), X=i=>l+i*pw/29, Y=v=>t+ph-v/max*ph;
+  const line=(arr,col)=>`<path d="${arr.map((v,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(v).toFixed(1)).join('')}" fill="none" stroke="${col}" stroke-width="2" stroke-linejoin="round"/>`;
+  let s=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Số phiếu theo ngày" font-family="Be Vietnam Pro, system-ui, sans-serif" font-size="12"><rect width="${W}" height="${H}" fill="${C.card}"/>`;
+  [0,.5,1].forEach(f=>{ const v=Math.round(max*f), y=Y(v); s+=`<line x1="${l}" x2="${l+pw}" y1="${y}" y2="${y}" stroke="${C.line}"/><text x="${l-6}" y="${y+4}" text-anchor="end" fill="${C.mute}" font-size="11">${v}</text>`; });
+  days.forEach((d,i)=>{ if(i%5===4||i===0) s+=`<text x="${X(i)}" y="${H-14}" text-anchor="middle" fill="${C.mute}" font-size="11">${d.slice(8)}/${d.slice(5,7)}</text>`; });
+  s+=line(a,P[0])+line(b,P[1]);
+  s+=`<text x="${l+pw+8}" y="${Y(a[29])+4}" fill="${C.ink}">Bắt đầu</text><text x="${l+pw+8}" y="${Y(b[29])+(Math.abs(Y(a[29])-Y(b[29]))<14?18:4)}" fill="${C.ink}">Hoàn thành</text>`;
+  days.forEach((d,i)=>{ s+=`<rect x="${X(i)-pw/58}" y="${t}" width="${pw/29}" height="${ph}" fill="transparent" class="hov" data-x="${X(i)}" data-tip="${d.slice(8)}/${d.slice(5,7)}: ${a[i]} bắt đầu · ${b[i]} hoàn thành"/>`; });
+  return s+`<line id="xhair" x1="0" x2="0" y1="${t}" y2="${t+ph}" stroke="${C.mute}" stroke-dasharray="3 3" visibility="hidden"/></svg>`;
+}
+/* bảng pivot: hàng × cột, đếm / phần trăm / điểm trung bình */
+function pivotData(R,p){
+  const rk=p.r, ck=p.c&&p.c!==rk?p.c:'', ro=dorder(rk,R,rk==='_day'?60:25), co=ck?dorder(ck,R,12):['Tổng'];
+  const m=p.m, avgK=m.startsWith('avg:')?m.slice(4):'';
+  const cell=ro.map(()=>co.map(()=>({n:0,s:0,k:0}))), rt=ro.map(()=>({n:0,s:0,k:0})), ct=co.map(()=>({n:0,s:0,k:0})), tt={n:0,s:0,k:0};
+  for(const r of R){ const rv=fold(dvals(r,rk),ro), cv=ck?fold(dvals(r,ck),co):['Tổng']; if(!rv.length||!cv.length) continue;
+    const num=avgK&&has(r,avgK)?Number(ans(r,avgK)):null; if(avgK&&num==null) continue;
+    const add=o=>{ o.n++; if(num!=null){ o.s+=num; o.k++; } };
+    add(tt); rv.forEach(x=>add(rt[ro.indexOf(x)])); cv.forEach(y=>add(ct[co.indexOf(y)]));
+    rv.forEach(x=>cv.forEach(y=>add(cell[ro.indexOf(x)][co.indexOf(y)]))); }
+  const show=(o,i,j)=>{ if(avgK) return o.k?o.s/o.k:null; if(m==='row') return i>=0&&rt[i].n?o.n/rt[i].n*100:(i<0&&tt.n?o.n/tt.n*100:null);
+    if(m==='col') return j>=0&&ct[j].n?o.n/ct[j].n*100:(j<0&&tt.n?o.n/tt.n*100:null); if(m==='tot') return tt.n?o.n/tt.n*100:null; return o.n; };
+  return {ro,co,cell,rt,ct,tt,show,avgK,ck,fmtv:v=>v==null?'–':(avgK?fmt(Math.round(v*100)/100):(m==='cnt'?String(v):fmt(Math.round(v*10)/10)+'%'))};
+}
+function pivotHTML(P){
+  const vals=[]; P.ro.forEach((_,i)=>P.co.forEach((_,j)=>{ const v=P.show(P.cell[i][j],i,j); if(v!=null) vals.push(v); }));
+  const mx=Math.max(...vals,0), mn=P.avgK?Math.min(...vals,mx):0, rgb=isDark()?'240,179,84':'139,26,26';
+  const bg=v=>v==null||mx===mn&&!P.avgK&&!mx?'':`background:rgba(${rgb},${(0.06+0.44*(mx>mn?(v-mn)/(mx-mn):1)).toFixed(2)})`;
+  const ttl=P.ck?P.co:[];
+  let h=`<div class="pvwrap"><table class="pv"><thead><tr><th></th>${P.co.map(c=>`<th title="${xesc(c)}">${esc(short(c,28))}</th>`).join('')}${P.ck?'<th class="tot">Tổng</th>':''}</tr></thead><tbody>`;
+  P.ro.forEach((r,i)=>{ h+=`<tr><th title="${xesc(r)}">${esc(short(r,40))}</th>${P.co.map((c,j)=>{ const v=P.show(P.cell[i][j],i,j); return `<td style="${bg(v)}" data-tip="${xesc(r)}${P.ck?' × '+xesc(c):''}: ${P.cell[i][j].n} người${P.avgK?', trung bình '+P.fmtv(v):''}">${P.fmtv(v)}</td>`; }).join('')}${P.ck?`<td class="tot">${P.fmtv(P.show(P.rt[i],i,-1))}</td>`:''}</tr>`; });
+  if(ttl.length) h+=`<tr class="tot"><th>Tổng</th>${P.co.map((c,j)=>`<td>${P.fmtv(P.show(P.ct[j],-1,j))}</td>`).join('')}<td>${P.fmtv(P.show(P.tt,-1,-1))}</td></tr>`;
+  return h+'</tbody></table></div>';
+}
+function pivotCSV(P){
+  const q=v=>{ v=String(v==null?'':v); if(/^[=+\-@\t\r]/.test(v)) v="'"+v; return /[",\n;]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v; };
+  const lines=[['',...P.co,...(P.ck?['Tổng']:[])].map(q).join(',')];
+  P.ro.forEach((r,i)=>lines.push([r,...P.co.map((c,j)=>P.fmtv(P.show(P.cell[i][j],i,j))),...(P.ck?[P.fmtv(P.show(P.rt[i],i,-1))]:[])].map(q).join(',')));
+  if(P.ck) lines.push(['Tổng',...P.co.map((c,j)=>P.fmtv(P.show(P.ct[j],-1,j))),P.fmtv(P.show(P.tt,-1,-1))].map(q).join(','));
+  return '﻿'+lines.join('\r\n');
+}
+function pCharts(R){
+  const c=ADM.c, p=ADM.p, D=dims(), opt=(sel,none)=>(none?`<option value="">${none}</option>`:'')+D.map(d=>`<option value="${d.k}"${d.k===sel?' selected':''}>${esc(short(d.l,70))}</option>`).join('');
+  const avgOpts=Q.filter(q=>q.t==='scale'||q.t==='nps').map(q=>`<option value="avg:${q.k}"${p.m==='avg:'+q.k?' selected':''}>Điểm TB câu ${q.n}${q.t==='nps'?' (0–10)':' (1–5)'}</option>`).join('');
+  const d=dimOf(c.q)||D[0]; c.title=d.l+(c.by?' · chia theo '+(dimOf(c.by)||{}).l:'');
+  const CD=chartData(R,c), P=pivotData(R,p);
+  const sel=(id,v,o)=>`<select id="${id}">${o.map(([k,l])=>`<option value="${k}"${k===v?' selected':''}>${l}</option>`).join('')}</select>`;
+  return `<div class="box"><h3>Biểu đồ theo câu hỏi</h3><p class="sub2">Tính trên ${R.length} phiếu theo bộ lọc phía trên · rê chuột vào cột để xem số cụ thể. Câu nhiều lựa chọn: mỗi người có thể được đếm ở nhiều nhóm.</p>
+   <div class="filters cf"><label>Câu hỏi / chỉ số<select id="cq">${opt(c.q)}</select></label><label>Chia theo nhóm<select id="cb">${opt(c.by,'Không chia')}</select></label>
+   <label>Kiểu biểu đồ${sel('ct',c.type,[['bar','Thanh ngang'],['col','Cột đứng'],['stack','Thanh chồng 100%']])}</label><label>Hiển thị${sel('cm',c.mode,[['cnt','Số người'],['pct','Phần trăm']])}</label></div>
+   <div class="chart" id="chartBox">${CD.n?(c.type==='col'?svgCols(CD,c):svgBars(CD,Object.assign({},c,{type:c.by?c.type:'bar'}))):'<p class="small">Chưa có câu trả lời cho câu này theo bộ lọc hiện tại.</p>'}</div>
+   <div class="tools" style="margin-top:10px"><button class="btn sm" type="button" id="dlsvg">Tải biểu đồ (SVG)</button><button class="btn sm" type="button" id="dlpng">Tải biểu đồ (PNG)</button><span class="small" id="cmsg" role="status"></span></div></div>
+   <div class="box"><h3>Phiếu theo ngày (30 ngày qua)</h3><p class="sub2">Toàn bộ phiếu, không theo bộ lọc · rê chuột để xem từng ngày.</p><div class="chart" id="trendBox">${svgTrend(ADM.resp)}</div></div>
+   <div class="box"><h3>Bảng pivot</h3><p class="sub2">Chọn hàng, cột và giá trị để tự tạo bảng chéo. Màu càng đậm giá trị càng cao. Cột “Tổng” đếm số người (không cộng trùng câu nhiều lựa chọn).</p>
+   <div class="filters cf"><label>Hàng<select id="pr">${opt(p.r)}</select></label><label>Cột<select id="pc">${opt(p.c,'Không chia cột')}</select></label>
+   <label>Giá trị<select id="pm"><option value="cnt"${p.m==='cnt'?' selected':''}>Số người</option><option value="row"${p.m==='row'?' selected':''}>% theo hàng</option><option value="col"${p.m==='col'?' selected':''}>% theo cột</option><option value="tot"${p.m==='tot'?' selected':''}>% trên tổng</option>${avgOpts}</select></label></div>
+   ${P.tt.n?pivotHTML(P):'<p class="small">Chưa có dữ liệu cho lựa chọn này.</p>'}
+   <div class="tools" style="margin-top:10px"><button class="btn sm" type="button" id="dlpv">Tải bảng pivot (CSV, mở bằng Excel)</button></div></div>`;
+}
+function bindCharts(R){
+  const c=ADM.c, p=ADM.p, re=()=>{ admUI(); const y=scrollY; panel(); scrollTo(0,y); };
+  [['cq','q'],['cb','by'],['ct','type'],['cm','mode']].forEach(([id,k])=>$(id).onchange=e=>{ c[k]=e.target.value; if(k==='by'&&!c.by&&c.type==='stack') c.type='bar'; if(k==='type'&&c.type==='stack'&&!c.by) c.by='q1'; re(); });
+  [['pr','r'],['pc','c'],['pm','m']].forEach(([id,k])=>$(id).onchange=e=>{ p[k]=e.target.value; re(); });
+  const svg=()=>{ const s=$('chartBox').querySelector('svg'); return s?s.outerHTML:''; };
+  const name=()=>'bieu-do-'+c.q+(c.by?'-theo-'+c.by:'')+'-'+dkey(Date.now());
+  $('dlsvg').onclick=()=>{ const s=svg(); if(s) dl(name()+'.svg',s,'image/svg+xml'); };
+  $('dlpng').onclick=()=>{ const s=svg(); if(!s) return; const u=URL.createObjectURL(new Blob([s],{type:'image/svg+xml'})), im=new Image();
+    im.onload=()=>{ const vb=$('chartBox').querySelector('svg').viewBox.baseVal, k=2, cv=document.createElement('canvas'); cv.width=vb.width*k; cv.height=vb.height*k; const g=cv.getContext('2d'); g.drawImage(im,0,0,cv.width,cv.height); URL.revokeObjectURL(u);
+      cv.toBlob(b=>{ if(b) dl(name()+'.png',b,'image/png'); }); };
+    im.onerror=()=>{ URL.revokeObjectURL(u); $('cmsg').textContent='Trình duyệt không xuất được PNG, hãy tải bản SVG.'; }; im.src=u; };
+  $('dlpv').onclick=()=>dl('pivot-'+p.r+(p.c?'-x-'+p.c:'')+'-'+dkey(Date.now())+'.csv',pivotCSV(pivotData(R,p)),'text/csv;charset=utf-8');
+}
+/* chú thích nổi khi rê chuột / chạm vào biểu đồ, bảng */
+(()=>{ const tip=document.createElement('div'); tip.className='ctip'; tip.setAttribute('role','tooltip'); document.body.appendChild(tip);
+  const show=(e,el)=>{ tip.textContent=el.getAttribute('data-tip'); tip.style.display='block'; const x=Math.min(innerWidth-tip.offsetWidth-8,e.clientX+14), y=e.clientY-tip.offsetHeight-12; tip.style.left=Math.max(8,x)+'px'; tip.style.top=(y<8?e.clientY+18:y)+'px';
+    const xh=el.classList&&el.classList.contains('hov')&&el.ownerSVGElement&&el.ownerSVGElement.querySelector('#xhair'); if(xh){ xh.setAttribute('x1',el.dataset.x); xh.setAttribute('x2',el.dataset.x); xh.setAttribute('visibility','visible'); } };
+  const hide=()=>{ tip.style.display='none'; const xh=document.getElementById('xhair'); if(xh) xh.setAttribute('visibility','hidden'); };
+  document.addEventListener('pointermove',e=>{ const el=e.target&&e.target.closest&&e.target.closest('#panel [data-tip]'); if(el) show(e,el); else if(tip.style.display==='block') hide(); },{passive:true});
+  addEventListener('scroll',hide,{passive:true});
+})();
 function panel(){
   const P=$('panel'), R=filtered();
-  const fn={'tong-quan':pOverview,'tung-cau':pQuestions,'so-sanh':pCompare,'thiet-bi':pDevices,'phieu':pList,'xuat':pExport}[ADM.tab];
-  P.innerHTML=fn(R); if(ADM.tab==='phieu') bindList(R); if(ADM.tab==='xuat') bindExport(R); if(ADM.tab==='tung-cau') bindSearch();
+  const fn={'bieu-do':pCharts,'tong-quan':pOverview,'tung-cau':pQuestions,'so-sanh':pCompare,'thiet-bi':pDevices,'phieu':pList,'xuat':pExport}[ADM.tab];
+  P.innerHTML=fn(R); if(ADM.tab==='phieu') bindList(R); if(ADM.tab==='xuat') bindExport(R); if(ADM.tab==='tung-cau') bindSearch(); if(ADM.tab==='bieu-do') bindCharts(R);
 }
 function pOverview(R){
   const all=ADM.resp, comp=all.filter(r=>r.status==='complete'), part=all.filter(r=>r.status!=='complete');
@@ -527,7 +696,7 @@ function pExport(R){
    <div class="box"><h3>Báo cáo tóm tắt (TXT)</h3><p class="sub2">Thống kê từng câu dạng văn bản, dán thẳng vào báo cáo.</p><button class="btn" data-x="report" type="button">Tải bao-cao-khao-sat.txt</button></div>
    <div class="box"><h3>Toàn bộ dữ liệu (JSON)</h3><p class="sub2">Sao lưu đầy đủ, gồm cả ảnh chụp màn hình.</p><button class="btn" data-x="json" type="button">Tải khao-sat-day-du.json</button></div></div><p class="good" id="xmsg"></p>`;
 }
-function dl(name,data,type){ const u=URL.createObjectURL(new Blob([data],{type})); const a=document.createElement('a'); a.href=u; a.download=name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(u),3000); $('xmsg').textContent='Đã tải '+name; }
+function dl(name,data,type){ const u=URL.createObjectURL(new Blob([data],{type})); const a=document.createElement('a'); a.href=u; a.download=name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(u),3000); const m=$('xmsg')||$('cmsg'); if(m) m.textContent='Đã tải '+name; }
 async function exportJSON(d,b){
   b.disabled=true; const withImg=ADM.resp.filter(r=>r.imgCount>0), out=ADM.resp.map(r=>({...r,images:[]}));
   for(const [i,r] of withImg.entries()){ $('xmsg').textContent=`Đang lấy ảnh ${i+1}/${withImg.length}…`;
