@@ -9,7 +9,7 @@ Website khảo sát trải nghiệm trên sàn gốm Bát Tràng [lgbt-nine.verc
 - **Xem lại và sửa** trước khi gửi. Sau khi gửi vẫn sửa được, bản sửa cập nhật đúng phiếu cũ.
 - **Lưu theo từng lượt:** mỗi lần bấm "Tiếp tục" phiếu được lưu lại, nên đo được người bỏ dở ở phần nào.
 - **Ghi nhận mọi lượt truy cập:** loại máy, hệ điều hành, trình duyệt, màn hình, ngôn ngữ, mạng, khu vực gần đúng (theo Vercel). Không lưu IP gốc, chỉ lưu mã băm.
-- **Quản trị** (`/#quan-tri`, mật khẩu mặc định `xoisankhoaimon`) gồm các tab: Tổng quan và nhận định tự động, Phân tích từng câu, Phân tích chung (so sánh theo vai trò, độ tuổi, bảng chéo), Thiết bị & truy cập, Danh sách phiếu (xem ảnh, xoá phiếu) và Xuất file (CSV câu trả lời, CSV truy cập, báo cáo TXT, JSON đầy đủ).
+- **Quản trị** (`/#quan-tri`, cần mật khẩu quản trị) gồm các tab: Tổng quan và nhận định tự động, Phân tích từng câu, Phân tích chung (so sánh theo vai trò, độ tuổi, bảng chéo), Thiết bị & truy cập, Danh sách phiếu (xem ảnh, xoá phiếu) và Xuất file (CSV câu trả lời, CSV truy cập, báo cáo TXT, JSON đầy đủ).
 
 ## Cấu trúc
 
@@ -24,4 +24,14 @@ Website khảo sát trải nghiệm trên sàn gốm Bát Tràng [lgbt-nine.verc
 1. Import repo vào Vercel, Framework chọn *Other*, rồi Deploy.
 2. Mở tab **Storage**, chọn **Create Database → Upstash for Redis** (gói Free) rồi **Connect** vào project. Bước này tự thêm `KV_REST_API_URL` và `KV_REST_API_TOKEN`.
 3. Bấm Redeploy.
-4. (Nên làm) Repo đang để công khai nên ai cũng đọc được mật khẩu mặc định trong code. Hãy đặt biến môi trường `ADMIN_KEY` với mật khẩu mới để thay nó.
+4. (Nên làm) Mã nguồn chỉ giữ mã băm scrypt của mật khẩu, nhưng lịch sử commit cũ vẫn còn mật khẩu gốc. Hãy đặt biến môi trường `ADMIN_KEY` với mật khẩu mới, hoặc chuyển repo sang riêng tư.
+
+## Bảo mật
+
+- Trang khảo sát công khai, ai cũng trả lời được, không cần đăng nhập.
+- Dữ liệu chỉ đọc được qua `/api/results` với mật khẩu quản trị. Sai quá 10 lần trong 15 phút thì mạng đó bị khoá tạm 15 phút.
+- Giới hạn chống gửi ồ ạt: 600 lượt lưu phiếu và 300 lượt ghi truy cập mỗi 10 phút trên một mạng; tối đa 15.000 phiếu và 50.000 thiết bị để không làm đầy kho miễn phí.
+- Mọi nội dung người dùng nhập đều được mã hoá khi hiển thị; ô CSV bắt đầu bằng `= + - @` được thêm dấu `'` để Excel không chạy công thức.
+- Ảnh chỉ nhận JPEG base64 dưới 160 KB, tối đa 2 ảnh mỗi phiếu; danh sách tổng không kèm ảnh, ảnh tải riêng khi mở phiếu.
+- Header bảo mật trong `vercel.json`: CSP (không cho chạy mã nhúng lạ), chặn nhúng trang vào iframe, nosniff, Referrer-Policy, Permissions-Policy.
+- Không lưu IP gốc, chỉ lưu mã băm.

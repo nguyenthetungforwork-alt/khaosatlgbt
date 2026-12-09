@@ -4,8 +4,10 @@ const REDIS_URL = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_
 const REDIS_TOKEN = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN || '';
 const RESP = 'lgbt:resp';   // hash: id phiếu -> JSON
 const VISIT = 'lgbt:visit'; // hash: id thiết bị -> JSON
-// Mật khẩu quản trị: đặt biến môi trường ADMIN_KEY để thay mật khẩu mặc định.
-const ADMIN_KEY = process.env.ADMIN_KEY || 'xoisankhoaimon';
+// Mật khẩu quản trị: mã nguồn chỉ giữ mã băm scrypt (không giữ mật khẩu gốc).
+// Đặt biến môi trường ADMIN_KEY trên Vercel để dùng mật khẩu khác.
+const ADMIN_SALT = '2e7e571ed421f3239d7c913b25bda3e6';
+const ADMIN_HASH = '2f65c44a962310a50de8a5f6632d134171c3c3dcda49ffe744ae95c97522f6e8';
 
 const hasRedis = () => Boolean(REDIS_URL && REDIS_TOKEN);
 
@@ -52,4 +54,23 @@ function cleanDevice(d) {
 
 const same = (a, b) => { const x = Buffer.from(String(a)), y = Buffer.from(String(b)); return x.length === y.length && crypto.timingSafeEqual(x, y); };
 
-module.exports = { hasRedis, redis, readBody, geo, cleanDevice, same, ID_RE, str, RESP, VISIT, ADMIN_KEY };
+function isAdmin(key) {
+  key = String(key || '');
+  if (!key || key.length > 200) return false;
+  if (process.env.ADMIN_KEY) return same(key, process.env.ADMIN_KEY);
+  const h = crypto.scryptSync(key, ADMIN_SALT, 32, { N: 32768, r: 8, p: 1, maxmem: 64 * 1024 * 1024 }).toString('hex');
+  return same(h, ADMIN_HASH);
+}
+
+// Giới hạn số lần gọi theo mạng (mã băm IP) trong một khoảng thời gian. Lỗi kho thì cho qua.
+async function overLimit(req, bucket, max, windowSec) {
+  const id = geo(req).ipHash || 'none';
+  const key = 'lgbt:rl:' + bucket + ':' + id;
+  try {
+    const n = await redis(['INCR', key]);
+    if (n === 1) await redis(['EXPIRE', key, windowSec]);
+    return n > max;
+  } catch (e) { return false; }
+}
+
+module.exports = { hasRedis, redis, readBody, geo, cleanDevice, same, isAdmin, overLimit, ID_RE, str, RESP, VISIT };
