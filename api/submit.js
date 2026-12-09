@@ -23,6 +23,7 @@ module.exports = async (req, res) => {
     r.reached = Math.max(Number(r.reached) || 0, Math.min(Number(d.reached) || 0, 20));
     r.answers = answers;
     r.vid = ID_RE.test(String(d.vid || '')) ? d.vid : r.vid || '';
+    r.lang = ['vi', 'en', 'zh'].includes(d.lang) ? d.lang : (r.lang || 'vi');
     r.device = cleanDevice(d.device);
     r.geo = geo(req);
     if (complete) {
