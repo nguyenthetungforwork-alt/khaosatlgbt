@@ -129,6 +129,9 @@ textarea:focus,input:focus,select:focus{outline:none;border-color:var(--pri)}
 @keyframes spark{to{transform:translate(var(--dx),var(--dy)) rotate(var(--r));opacity:0}}
 @media(max-width:700px){.mbody svg{width:56px}.mascot{bottom:84px}}
 footer{text-align:center;font-size:13px;color:var(--mute);padding:16px 16px 26px}footer a{color:var(--mute)}
+.legal{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 10px;margin-bottom:8px;font-size:14px}.legal a{color:var(--pri);font-weight:600}
+.consent{font-size:13px;color:var(--mute);text-align:center;margin:12px 0 0}.consent a{color:var(--pri)}
+.doc h2{font-size:clamp(26px,4vw,34px);color:var(--pri);margin-bottom:10px}.doc h3{font:700 17px/1.35 "Be Vietnam Pro",sans-serif;margin:22px 0 6px}.doc p,.doc li{color:var(--ink)}.doc ul{padding-left:20px;margin:6px 0}.doc li{margin:4px 0}.doc .upd{color:var(--mute);font-size:13px}
 @keyframes rise{from{opacity:0;transform:translateY(14px)}}
 main>*,#f>.q,.panel>*{animation:rise .5s cubic-bezier(.2,.7,.2,1) both}
 #f>.q:nth-child(2){animation-delay:.05s}#f>.q:nth-child(3){animation-delay:.1s}#f>.q:nth-child(n+4){animation-delay:.15s}
@@ -182,7 +185,7 @@ details.resp dt{font-size:13px;color:var(--mute);margin-top:8px}details.resp dd{
 </header>
 
 <main id="main"></main>
-<footer id="foot">© 2026 LGBT · <span id="tFoot">Khảo sát trải nghiệm người dùng</span> · <a href="#quan-tri">🔒 <span id="tAdm">Quản trị viên</span></a><br><span id="tPh">Ảnh thật</span>: Steven C. Price, Vuong Tri Binh · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a> · <a href="https://commons.wikimedia.org/wiki/Category:B%C3%A1t_Tr%C3%A0ng" target="_blank" rel="noopener">Wikimedia Commons</a></footer>
+<footer id="foot"><nav class="legal"><a href="#dieu-khoan" id="tTerms">Điều khoản sử dụng</a> · <a href="#bao-mat" id="tPriv">Chính sách bảo mật</a> · <a href="#quan-tri">🔒 <span id="tAdm">Quản trị viên</span></a></nav>© 2026 LGBT · <span id="tFoot">Khảo sát trải nghiệm người dùng</span><br><span id="tPh">Ảnh thật</span>: Steven C. Price, Vuong Tri Binh · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a> · <a href="https://commons.wikimedia.org/wiki/Category:B%C3%A1t_Tr%C3%A0ng" target="_blank" rel="noopener">Wikimedia Commons</a></footer>
 
 <nav class="nav" id="nav" hidden><div class="in">
   <button class="btn" id="prev" type="button">‹ Quay lại</button>

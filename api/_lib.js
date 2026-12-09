@@ -9,6 +9,9 @@ const VISIT = 'lgbt:visit'; // hash: id thiết bị -> JSON
 const ADMIN_SALT = '2e7e571ed421f3239d7c913b25bda3e6';
 const ADMIN_HASH = '2f65c44a962310a50de8a5f6632d134171c3c3dcda49ffe744ae95c97522f6e8';
 
+// Muối băm IP lấy từ khoá bí mật của kho (không nằm trong mã nguồn), để không ai dò ngược được IP từ mã băm.
+const SALT = process.env.HASH_SALT || crypto.createHash('sha256').update('lgbt-ip|' + REDIS_TOKEN).digest('hex');
+
 const hasRedis = () => Boolean(REDIS_URL && REDIS_TOKEN);
 
 async function redis(cmd) {
@@ -40,7 +43,7 @@ function geo(req) {
     country: str(h['x-vercel-ip-country'], 8),
     region: str(dec(h['x-vercel-ip-country-region']), 60),
     city: str(dec(h['x-vercel-ip-city']), 80),
-    ipHash: ip ? crypto.createHash('sha256').update(ip + (process.env.HASH_SALT || 'lgbt-khao-sat')).digest('hex').slice(0, 16) : '',
+    ipHash: ip ? crypto.createHash('sha256').update(ip + SALT).digest('hex').slice(0, 16) : '',
   };
 }
 

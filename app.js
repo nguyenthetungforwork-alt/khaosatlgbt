@@ -122,8 +122,9 @@ function home(){
   </div>
   <div class="center"><button class="btn pri big" id="start" type="button">${tr(S.completed?'startReview':resume?'startResume':'start')} →</button>
   ${S.completed||resume?` <button class="btn" id="fresh" type="button">${tr('fresh')}</button>`:''}<span class="hslot" aria-hidden="true"></span></div>
-  <p class="privacy">${tr('privacy')}</p></div></div>`;
+  <p class="consent">${tr('consent')}</p><p class="privacy">${tr('privacy')}</p>${S.reached||S.completed?`<p class="center" style="margin-top:12px"><button class="btn sm" id="wd" type="button">${tr('withdraw')}</button></p>`:''}<p class="good center" id="wdMsg" role="status">${esc(wdNote)}</p></div></div>`; wdNote='';
   $('start').onclick=()=>{ if(S.completed){view='review';} else { view='form'; step=Math.min(S.reached||0,steps().length-1); } render(); };
+  bindWithdraw();
   if($('fresh')) $('fresh').onclick=()=>{ S={a:{},rid:uid(),startedAt:Date.now(),reached:0,completed:false}; A=S.a; images=[]; save(); render(); };
   say(cheerTxt('A'),6000);
 }
@@ -240,6 +241,23 @@ function drawThumbs(){
   t.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{images.splice(+b.dataset.rm,1);drawThumbs();});
 }
 
+/* ===== rút lại phiếu ===== */
+let wdNote='';
+function bindWithdraw(){
+  const b=$('wd'); if(!b) return;
+  b.onclick=async()=>{
+    if(b.dataset.sure!=='1'){ b.dataset.sure='1'; b.textContent=tr('withdrawSure'); b.classList.add('clay'); return; }
+    b.disabled=true;
+    let ok=!API; if(API){ try{ ok=(await post('/api/submit',{id:S.rid,status:'withdraw'})).ok; }catch(e){ ok=false; } }
+    if(!ok){ b.disabled=false; $('wdMsg').textContent=tr('withdrawFail'); return; }
+    S={a:{},rid:uid(),startedAt:Date.now(),reached:0,completed:false}; A=S.a; images=[]; save(); wdNote=tr('withdrawn'); view='home'; render();
+  };
+}
+function policy(kind){
+  const P=I.POL||{}, i=LI[LANG], html=(P[kind]||[])[i]||(P[kind]||[])[0]||'', up=(P.updated||[])[i]||'';
+  main.innerHTML=`<div class="card"><div class="body doc">${html}<p class="upd">${esc(up)}</p><p style="margin-top:22px"><a class="btn pri" href="#">${tr('backHome')}</a></p></div></div>`;
+}
+
 /* ===== xem lại & gửi ===== */
 const show=(q,a,L)=>{ const v=a[q.k], f=L?L.opt:(x=>x); const s=Array.isArray(v)?v.map(f).join(', '):String(typeof v==='string'?f(v):(v??'')); const x=[q.d&&v===q.d.when?a[q.k+'_d']:'',q.note?a[q.k+'_note']:''].filter(Boolean).join(' · '); return (s||'–')+(x?' — '+x:''); };
 function review(){
@@ -269,7 +287,7 @@ async function submit(){
 }
 function done(){
   main.innerHTML=`<div class="card"><div class="hero" style="min-height:260px">${scene('done')}<div class="tx"><span class="kick">${tr('dKick')}</span><h1>${tr('dH')}</h1><p>${tr('dP')}</p></div></div>
-   <div class="body center" style="margin-top:0"><a class="btn pri" href="https://lgbt-nine.vercel.app" target="_blank" rel="noopener">${tr('dBack')}</a> <button class="btn" id="edit" type="button">${tr('dEdit')}</button> <button class="btn" id="again" type="button">${tr('fresh')}</button><span class="hslot" aria-hidden="true"></span></div></div>`;
+   <div class="body center" style="margin-top:0"><a class="btn pri" href="https://lgbt-nine.vercel.app" target="_blank" rel="noopener">${tr('dBack')}</a> <button class="btn" id="edit" type="button">${tr('dEdit')}</button> <button class="btn" id="again" type="button">${tr('fresh')}</button><span class="hslot" aria-hidden="true"></span><p style="margin-top:14px"><button class="btn sm" id="wd" type="button">${tr('withdraw')}</button></p><p class="msg" id="wdMsg" role="status"></p></div></div>`; bindWithdraw();
   cheer(cheerTxt('done'),true); burst();
   $('edit').onclick=()=>{ view='review'; render(); };
   $('again').onclick=()=>{ S={a:{},rid:uid(),startedAt:Date.now(),reached:0,completed:false}; A=S.a; images=[]; save(); view='home'; render(); };
@@ -446,7 +464,7 @@ function bindList(R){
   });
 }
 /* xuất file */
-const cell=v=>{ v=Array.isArray(v)?v.join('; '):String(v??''); if(/^[=+\-@]/.test(v)) v="'"+v; return '"'+v.replace(/"/g,'""')+'"'; };
+const cell=v=>{ v=Array.isArray(v)?v.join('; '):String(v??''); if(/^[=+\-@\t\r]/.test(v)) v="'"+v; return '"'+v.replace(/"/g,'""')+'"'; };
 function csvResp(R){
   const head=['Mã phiếu','Trạng thái','Bắt đầu','Cập nhật','Thời gian làm (phút)','Số lần sửa','Đã qua phần'], keys=[];
   for(const q of Q){ head.push(`${q.n}. ${q.q}`); keys.push(q.k); if(q.d){ head.push(`${q.n}. (mô tả)`); keys.push(q.k+'_d'); } if(q.note){ head.push(`${q.n}. (ghi chú)`); keys.push(q.k+'_note'); } }
@@ -496,11 +514,11 @@ function bindExport(R){
 
 /* ===== điều hướng ===== */
 function render(){
-  const adm=location.hash==='#quan-tri';
-  if(adm) view='admin'; else if(view==='admin') view='home';
+  const adm=location.hash==='#quan-tri', pol={'#dieu-khoan':'terms','#bao-mat':'privacy'}[location.hash];
+  if(adm) view='admin'; else if(pol) view='policy'; else if(view==='admin'||view==='policy') view='home';
   main.classList.toggle('wide',adm);
-  $('nav').hidden=!(view==='form'||view==='review'); $('mascot').hidden=adm; document.body.classList.toggle('formview',view==='form'||view==='review'); $('foot').hidden=view==='form'||view==='review'; $('progBox').hidden=adm;
-  if(view==='home') home(); else if(view==='form') form(); else if(view==='review') review(); else if(view==='done') done(); else { ADM.key?loadAdmin():adminGate(); }
+  $('nav').hidden=!(view==='form'||view==='review'); $('mascot').hidden=adm||view==='policy'; document.body.classList.toggle('formview',view==='form'||view==='review'); $('foot').hidden=view==='form'||view==='review'; $('progBox').hidden=adm;
+  if(view==='home') home(); else if(view==='form') form(); else if(view==='review') review(); else if(view==='done') done(); else if(view==='policy') policy(pol); else { ADM.key?loadAdmin():adminGate(); }
   if(!adm) meter(); scrollTo(0,0); if(typeof layoutMascot==='function') try{ layoutMascot(); }catch(e){}
 }
 addEventListener('hashchange',render);
@@ -549,7 +567,7 @@ addEventListener('resize',layoutMascot);
 function applyLang(){
   document.documentElement.lang=LANG==='zh'?'zh-Hans':LANG;
   $('lang').value=LANG; $('tTag').textContent=tr('tag'); $('tSub').textContent=tr('sub'); $('tProg').textContent=tr('prog');
-  $('theme').setAttribute('aria-label',tr('theme')); $('tFoot').textContent=tr('foot'); $('tAdm').textContent=tr('admin'); $('tPh').textContent=tr('photos');
+  $('theme').setAttribute('aria-label',tr('theme')); $('tFoot').textContent=tr('foot'); $('tAdm').textContent=tr('admin'); $('tPh').textContent=tr('photos'); $('tTerms').textContent=tr('terms'); $('tPriv').textContent=tr('privacyL');
   MB.setAttribute('aria-label',tr('mascot')); MB.title=tr('mascot');
 }
 $('lang').onchange=e=>{ LANG=e.target.value; try{ localStorage.setItem('lgbt-lang',LANG); }catch(_){} applyLang(); const y=scrollY; render(); scrollTo(0,y); };

@@ -9,11 +9,19 @@ module.exports = async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
   if (await overLimit(req, 'submit', 600, 600)) { res.status(429).json({ error: 'rate_limited' }); return; }
   const d = readBody(req);
-  if (!d || !ID_RE.test(String(d.id || '')) || typeof d.answers !== 'object' || Array.isArray(d.answers)) { res.status(400).json({ error: 'bad_request' }); return; }
+  if (!d || !ID_RE.test(String(d.id || ''))) { res.status(400).json({ error: 'bad_request' }); return; }
+  // Người trả lời rút lại phiếu: chỉ người giữ mã phiếu (lưu trên máy họ) mới xoá được.
+  if (d.status === 'withdraw') {
+    try { await redis(['HDEL', RESP, d.id]); res.status(200).json({ ok: true }); }
+    catch (e) { console.error(e); res.status(502).json({ error: 'store_failed' }); }
+    return;
+  }
+  if (typeof d.answers !== 'object' || d.answers === null || Array.isArray(d.answers)) { res.status(400).json({ error: 'bad_request' }); return; }
   const answers = {};
   for (const [k, v] of Object.entries(d.answers).slice(0, 120)) {
-    if (!/^[a-zA-Z0-9_]{1,30}$/.test(k)) continue;
-    answers[k] = Array.isArray(v) ? v.slice(0, 20).map(x => str(x, 200)) : typeof v === 'number' ? v : str(v, 4000);
+    if (!/^(q\d{1,2}|age|born)(_d|_note)?$/.test(k)) continue; // chỉ nhận mã câu hỏi hợp lệ
+    if (typeof v === 'number') { if (Number.isInteger(v) && v >= 0 && v <= 10) answers[k] = v; continue; }
+    answers[k] = Array.isArray(v) ? v.slice(0, 20).map(x => str(x, 200)) : str(v, 4000);
   }
   try {
     const now = Date.now();
@@ -21,7 +29,8 @@ module.exports = async (req, res) => {
     let r = null; try { r = old ? JSON.parse(old) : null; } catch (e) { r = null; }
     if (!r && Number(await redis(['HLEN', RESP])) >= MAX_RESPONSES) { res.status(507).json({ error: 'full' }); return; }
     const complete = d.status === 'complete';
-    r = r || { id: d.id, startedAt: Number(d.startedAt) || now, edits: 0, images: [] };
+    const started = Number(d.startedAt);
+    r = r || { id: d.id, startedAt: started > now - 30 * 864e5 && started <= now ? started : now, edits: 0, images: [] };
     if (complete && r.status === 'complete') r.edits = (r.edits || 0) + 1;
     r.status = complete || r.status === 'complete' ? 'complete' : 'partial';
     r.updatedAt = now;

@@ -129,3 +129,81 @@ Q: {
  q30:{en:{q:'If you could fix just one thing on the site, what would it be?'},zh:{q:'如果只能改进网站的一处，您最想改什么？'}},
 }
 };
+window.I18N.POL = {
+ updated:['Cập nhật lần cuối: 09/12/2026','Last updated: 9 December 2026','最后更新：2026年12月9日'],
+ terms:[
+`<h2>Điều khoản sử dụng</h2>
+<p>Trang này là phiếu khảo sát trải nghiệm người dùng của sàn gốm Bát Tràng trực tuyến LGBT (lgbt-nine.vercel.app). Khi bấm “Bắt đầu khảo sát”, bạn đồng ý với các điều khoản dưới đây và với Chính sách bảo mật.</p>
+<h3>1. Tham gia tự nguyện</h3><p>Việc tham gia là tự nguyện và miễn phí. Bạn có thể dừng bất cứ lúc nào, sửa câu trả lời trên cùng thiết bị, hoặc rút lại (xoá) phiếu của mình.</p>
+<h3>2. Nội dung bạn gửi</h3><ul><li>Trả lời trung thực theo trải nghiệm của chính bạn.</li><li>Không ghi tên, số điện thoại, email, số tài khoản, mật khẩu hay thông tin cá nhân của bạn hoặc người khác vào ô trả lời.</li><li>Không gửi nội dung vi phạm pháp luật, xúc phạm, quảng cáo hoặc mã độc. Phiếu vi phạm có thể bị xoá.</li></ul>
+<h3>3. Ảnh chụp màn hình</h3><p>Chỉ đính kèm ảnh chụp trang LGBT khi gặp lỗi. Hãy che các thông tin nhạy cảm (địa chỉ, số điện thoại, mã đơn, số tài khoản) trước khi gửi.</p>
+<h3>4. Sử dụng ý kiến của bạn</h3><p>Bạn đồng ý để nhóm phát triển LGBT dùng câu trả lời của bạn, ở dạng không định danh, để phân tích, sửa lỗi, cải thiện sàn và lập báo cáo tổng hợp.</p>
+<h3>5. Hành vi bị cấm</h3><p>Không gửi phiếu tự động hàng loạt, dò mật khẩu khu vực quản trị, can thiệp hoặc tấn công hệ thống. Hệ thống tự giới hạn và tạm chặn các truy cập bất thường.</p>
+<h3>6. Giới hạn trách nhiệm</h3><p>Trang được cung cấp theo hiện trạng. Chúng tôi có thể tạm ngừng, thay đổi câu hỏi hoặc kết thúc đợt khảo sát mà không cần báo trước.</p>
+<h3>7. Ảnh minh hoạ</h3><p>Ảnh gốm Bát Tràng của Steven C. Price và Vuong Tri Binh, lấy từ Wikimedia Commons theo giấy phép CC BY-SA 4.0.</p>
+<h3>8. Thay đổi điều khoản</h3><p>Điều khoản có thể được cập nhật trên trang này, kèm ngày cập nhật.</p>`,
+`<h2>Terms of Use</h2>
+<p>This page is the user experience survey of LGBT, the Bát Tràng online ceramics marketplace (lgbt-nine.vercel.app). By tapping “Start the survey”, you agree to these terms and to the Privacy Policy.</p>
+<h3>1. Voluntary participation</h3><p>Taking part is voluntary and free. You can stop at any time, edit your answers on the same device, or withdraw (delete) your response.</p>
+<h3>2. What you submit</h3><ul><li>Answer honestly, based on your own experience.</li><li>Do not enter names, phone numbers, emails, bank details, passwords or other personal information about yourself or anyone else.</li><li>Do not submit illegal, abusive or promotional content or malicious code. Responses that break these rules may be deleted.</li></ul>
+<h3>3. Screenshots</h3><p>Only attach screenshots of the LGBT site when something goes wrong. Please cover sensitive details (address, phone number, order number, bank details) before sending.</p>
+<h3>4. How we use your feedback</h3><p>You allow the LGBT team to use your answers, without identifying you, to analyse, fix bugs, improve the marketplace and publish aggregate reports.</p>
+<h3>5. Prohibited behaviour</h3><p>Do not submit responses automatically in bulk, guess the admin password, or interfere with or attack the system. The system automatically limits and temporarily blocks unusual traffic.</p>
+<h3>6. Limitation of liability</h3><p>The site is provided as is. We may pause it, change questions or end the survey without notice.</p>
+<h3>7. Photos</h3><p>Bát Tràng ceramics photos by Steven C. Price and Vuong Tri Binh, from Wikimedia Commons under CC BY-SA 4.0.</p>
+<h3>8. Changes</h3><p>These terms may be updated on this page, with the date of the update.</p>`,
+`<h2>使用条款</h2>
+<p>本页面是八场陶瓷在线商城 LGBT（lgbt-nine.vercel.app）的用户体验调查问卷。点击“开始答题”即表示您同意以下条款及隐私政策。</p>
+<h3>1. 自愿参与</h3><p>参与完全自愿且免费。您可随时停止，在同一设备上修改答案，或撤回（删除）您的答卷。</p>
+<h3>2. 您提交的内容</h3><ul><li>请根据亲身体验如实作答。</li><li>请勿在答题框中填写您或他人的姓名、电话、邮箱、银行账户、密码等个人信息。</li><li>请勿提交违法、侮辱、广告内容或恶意代码。违规答卷可能被删除。</li></ul>
+<h3>3. 截图</h3><p>仅在遇到错误时附上 LGBT 网站的截图。发送前请遮盖地址、电话、订单号、银行账户等敏感信息。</p>
+<h3>4. 意见的使用</h3><p>您同意 LGBT 团队以不识别个人身份的方式使用您的答案，用于分析、修复问题、改进商城及发布汇总报告。</p>
+<h3>5. 禁止行为</h3><p>禁止批量自动提交、猜测管理员密码、干扰或攻击系统。系统会自动限制并暂时封锁异常访问。</p>
+<h3>6. 责任限制</h3><p>本网站按现状提供。我们可能暂停服务、修改问题或结束调查，恕不另行通知。</p>
+<h3>7. 图片</h3><p>八场陶瓷图片由 Steven C. Price 与 Vuong Tri Binh 拍摄，来自 Wikimedia Commons，采用 CC BY-SA 4.0 许可。</p>
+<h3>8. 条款变更</h3><p>条款如有更新，将在本页公布并注明更新日期。</p>`],
+ privacy:[
+`<h2>Chính sách bảo mật</h2>
+<p>Chúng tôi chỉ thu thập những gì cần cho việc khảo sát và xử lý theo Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15.</p>
+<h3>1. Thông tin được thu thập</h3><ul><li><b>Câu trả lời bạn nhập</b>, gồm vai trò, độ tuổi, nơi sinh và ý kiến. Phiếu không hỏi tên, email hay số điện thoại.</li><li><b>Ảnh chụp màn hình</b> nếu bạn tự đính kèm (tối đa 2 ảnh).</li><li><b>Thông tin kỹ thuật tự động</b>: loại thiết bị, hệ điều hành, trình duyệt, kích thước màn hình, ngôn ngữ, múi giờ, loại mạng, trang dẫn bạn tới đây.</li><li><b>Khu vực gần đúng</b> (quốc gia, tỉnh, thành phố) suy ra từ mạng, và một mã băm một chiều của địa chỉ IP. Địa chỉ IP gốc không được lưu.</li></ul>
+<h3>2. Mục đích</h3><p>Phân tích trải nghiệm, tìm và sửa lỗi, cải thiện sàn LGBT, lập báo cáo tổng hợp, và chống gửi rác hoặc lạm dụng.</p>
+<h3>3. Dữ liệu lưu trên máy bạn</h3><p>Trình duyệt của bạn lưu bản nháp câu trả lời, mã phiếu và mã thiết bị ngẫu nhiên, ngôn ngữ, giao diện sáng/tối và vị trí linh vật, để bạn làm tiếp và sửa được. Trang không dùng cookie quảng cáo hay công cụ theo dõi của bên thứ ba.</p>
+<h3>4. Lưu trữ và bảo vệ</h3><p>Dữ liệu được truyền qua HTTPS và lưu trong cơ sở dữ liệu Upstash Redis kết nối với Vercel. Chỉ quản trị viên có mật khẩu mới xem và xuất được dữ liệu. Hệ thống khoá tạm khi đoán sai mật khẩu, giới hạn gửi hàng loạt và chặn chạy mã lạ trên trang.</p>
+<h3>5. Bên thứ ba</h3><p>Vercel (máy chủ web), Upstash (cơ sở dữ liệu), Google Fonts (phông chữ) và Wikimedia (ảnh minh hoạ) có thể nhận địa chỉ IP của bạn khi trình duyệt tải nội dung từ họ. Chúng tôi không bán dữ liệu và không chia sẻ cho mục đích quảng cáo.</p>
+<h3>6. Thời gian lưu</h3><p>Dữ liệu được giữ trong thời gian khảo sát và lập báo cáo, tối đa 12 tháng. Sau đó dữ liệu được xoá hoặc chỉ giữ số liệu tổng hợp không định danh.</p>
+<h3>7. Quyền của bạn</h3><ul><li>Xem lại và sửa câu trả lời trên cùng thiết bị.</li><li>Rút lại phiếu: bấm “Xoá phiếu của tôi” trên trang chào hoặc trang cảm ơn để xoá phiếu khỏi máy chủ.</li><li>Xoá dữ liệu trên máy bằng cách xoá dữ liệu trang web trong cài đặt trình duyệt.</li><li>Yêu cầu khác về dữ liệu, gửi qua kênh liên hệ trên lgbt-nine.vercel.app.</li></ul>
+<h3>8. Trẻ em</h3><p>Nếu bạn dưới 16 tuổi, hãy tham gia khi đã có sự đồng ý của cha mẹ hoặc người giám hộ.</p>
+<h3>9. Thay đổi chính sách</h3><p>Chính sách có thể được cập nhật trên trang này, kèm ngày cập nhật.</p>`,
+`<h2>Privacy Policy</h2>
+<p>We only collect what the survey needs, and we process it in line with Vietnam’s Personal Data Protection Law No. 91/2025/QH15.</p>
+<h3>1. What we collect</h3><ul><li><b>Your answers</b>, including role, age group, birthplace and comments. The survey does not ask for your name, email or phone number.</li><li><b>Screenshots</b>, if you choose to attach them (up to 2).</li><li><b>Technical information collected automatically</b>: device type, operating system, browser, screen size, language, time zone, network type and the page that referred you.</li><li><b>Approximate area</b> (country, province, city) derived from your network, and a one-way hash of your IP address. Your raw IP address is not stored.</li></ul>
+<h3>2. Why</h3><p>To analyse the experience, find and fix bugs, improve the LGBT marketplace, produce aggregate reports, and prevent spam or abuse.</p>
+<h3>3. Data stored on your device</h3><p>Your browser keeps your draft answers, a random response ID and device ID, language, light/dark theme and the mascot position so you can continue and edit. The site uses no advertising cookies or third-party trackers.</p>
+<h3>4. Storage and protection</h3><p>Data is sent over HTTPS and stored in an Upstash Redis database connected to Vercel. Only admins with the password can view or export it. The system locks out repeated wrong passwords, limits bulk submissions and blocks unknown scripts on the page.</p>
+<h3>5. Third parties</h3><p>Vercel (web hosting), Upstash (database), Google Fonts (fonts) and Wikimedia (photos) may receive your IP address when your browser loads content from them. We do not sell your data or share it for advertising.</p>
+<h3>6. Retention</h3><p>Data is kept for the survey and reporting period, for at most 12 months. After that it is deleted, or only anonymous aggregate figures are kept.</p>
+<h3>7. Your rights</h3><ul><li>Review and edit your answers on the same device.</li><li>Withdraw: tap “Delete my response” on the welcome or thank-you page to remove it from our server.</li><li>Clear data on your device by clearing this site’s data in your browser settings.</li><li>For any other request, use the contact channel on lgbt-nine.vercel.app.</li></ul>
+<h3>8. Children</h3><p>If you are under 16, please take part only with the consent of a parent or guardian.</p>
+<h3>9. Changes</h3><p>This policy may be updated on this page, with the date of the update.</p>`,
+`<h2>隐私政策</h2>
+<p>我们只收集调查所需的信息，并依照越南《个人数据保护法》（第 91/2025/QH15 号）处理。</p>
+<h3>1. 收集的信息</h3><ul><li><b>您填写的答案</b>，包括身份、年龄段、出生地和意见。问卷不询问姓名、邮箱或电话。</li><li><b>截图</b>：仅在您主动附上时收集（最多 2 张）。</li><li><b>自动收集的技术信息</b>：设备类型、操作系统、浏览器、屏幕尺寸、语言、时区、网络类型及来源页面。</li><li><b>大致地区</b>（国家、省、城市），根据网络推断；以及 IP 地址的单向哈希值。不保存原始 IP 地址。</li></ul>
+<h3>2. 用途</h3><p>分析使用体验、发现并修复问题、改进 LGBT 商城、生成汇总报告，以及防止垃圾提交或滥用。</p>
+<h3>3. 保存在您设备上的数据</h3><p>浏览器会保存您的答题草稿、随机答卷编号和设备编号、语言、浅色/深色模式和吉祥物位置，方便您继续作答和修改。本网站不使用广告 Cookie 或第三方追踪工具。</p>
+<h3>4. 存储与保护</h3><p>数据通过 HTTPS 传输，存放在与 Vercel 连接的 Upstash Redis 数据库中。只有持有密码的管理员才能查看和导出。系统会在多次输错密码时暂时锁定，限制批量提交，并阻止页面运行未知脚本。</p>
+<h3>5. 第三方</h3><p>当浏览器从 Vercel（网站托管）、Upstash（数据库）、Google Fonts（字体）和 Wikimedia（图片）加载内容时，它们可能会获得您的 IP 地址。我们不会出售您的数据，也不会为广告目的共享。</p>
+<h3>6. 保存期限</h3><p>数据在调查和报告期间保存，最长 12 个月。之后将被删除，或仅保留不识别个人身份的汇总数据。</p>
+<h3>7. 您的权利</h3><ul><li>在同一设备上查看和修改答案。</li><li>撤回答卷：在首页或感谢页点击“删除我的答卷”，即可从服务器删除。</li><li>在浏览器设置中清除本网站数据，即可删除设备上的数据。</li><li>其他数据请求，请通过 lgbt-nine.vercel.app 上的联系方式提出。</li></ul>
+<h3>8. 儿童</h3><p>如果您未满 16 岁，请在父母或监护人同意后参与。</p>
+<h3>9. 政策变更</h3><p>本政策如有更新，将在本页公布并注明更新日期。</p>`]
+};
+Object.assign(window.I18N.UI, {
+ terms:['Điều khoản sử dụng','Terms of Use','使用条款'],
+ privacyL:['Chính sách bảo mật','Privacy Policy','隐私政策'],
+ consent:['Bấm “Bắt đầu khảo sát” nghĩa là bạn đồng ý với <a href="#dieu-khoan">Điều khoản sử dụng</a> và <a href="#bao-mat">Chính sách bảo mật</a>.','By tapping “Start the survey” you agree to the <a href="#dieu-khoan">Terms of Use</a> and <a href="#bao-mat">Privacy Policy</a>.','点击“开始答题”即表示您同意<a href="#dieu-khoan">使用条款</a>和<a href="#bao-mat">隐私政策</a>。'],
+ backHome:['← Về trang khảo sát','← Back to the survey','← 返回问卷'],
+ withdraw:['Xoá phiếu của tôi','Delete my response','删除我的答卷'],
+ withdrawSure:['Bấm lần nữa để xoá vĩnh viễn','Tap again to delete permanently','再次点击以永久删除'],
+ withdrawn:['Đã xoá phiếu của bạn khỏi máy chủ.','Your response has been deleted from the server.','您的答卷已从服务器删除。'],
+ withdrawFail:['Chưa xoá được, vui lòng thử lại sau.','Could not delete, please try again later.','删除失败，请稍后重试。'],
+});
