@@ -1,35 +1,39 @@
-// Nhận phiếu khảo sát. Lưu vào Upstash Redis nếu đã nối (khuyên dùng), nếu không thì chuyển sang Google Sheet qua SHEET_WEBHOOK_URL.
-const crypto = require('crypto');
-const { hasRedis, redis, readBody, LIST_KEY } = require('./_lib');
+// Lưu phiếu theo từng lượt: mỗi lần bấm "Tiếp tục" lưu bản dở dang, lần gửi cuối đánh dấu hoàn thành. Sửa lại thì cập nhật đúng phiếu đó.
+const { hasRedis, redis, readBody, geo, cleanDevice, ID_RE, str, RESP } = require('./_lib');
 
 module.exports = async (req, res) => {
   if (req.method !== 'POST') { res.setHeader('Allow', 'POST'); res.status(405).json({ error: 'method_not_allowed' }); return; }
-  const data = readBody(req);
-  if (!data || typeof data.answers !== 'object' || Array.isArray(data.answers)) { res.status(400).json({ error: 'bad_request' }); return; }
-  const clean = {
-    id: crypto.randomUUID(),
-    createdAt: Date.now(),
-    localTime: String(data.localTime || '').slice(0, 40),
-    tz: String(data.tz || '').slice(0, 60),
-    screen: String(data.screen || '').slice(0, 20),
-    answers: data.answers,
-    images: Array.isArray(data.images) ? data.images.slice(0, 2).filter(s => typeof s === 'string' && s.startsWith('data:image/jpeg;base64,') && s.length < 400000) : [],
-    v: 2,
-  };
-  const json = JSON.stringify(clean);
-  if (json.length > 900000) { res.status(413).json({ error: 'too_large' }); return; }
-  try {
-    if (hasRedis()) {
-      await redis(['LPUSH', LIST_KEY, json]);
-    } else if (process.env.SHEET_WEBHOOK_URL) {
-      const r = await fetch(process.env.SHEET_WEBHOOK_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: json, redirect: 'follow' });
-      if (!r.ok) throw new Error('sheet ' + r.status);
-    } else {
-      res.status(503).json({ error: 'not_configured' }); return;
-    }
-    res.status(200).json({ ok: true });
-  } catch (e) {
-    console.error(e);
-    res.status(502).json({ error: 'store_failed' });
+  if (!hasRedis()) { res.status(503).json({ error: 'not_configured' }); return; }
+  const d = readBody(req);
+  if (!d || !ID_RE.test(String(d.id || '')) || typeof d.answers !== 'object' || Array.isArray(d.answers)) { res.status(400).json({ error: 'bad_request' }); return; }
+  const answers = {};
+  for (const [k, v] of Object.entries(d.answers).slice(0, 120)) {
+    if (!/^[a-zA-Z0-9_]{1,30}$/.test(k)) continue;
+    answers[k] = Array.isArray(v) ? v.slice(0, 20).map(x => str(x, 200)) : typeof v === 'number' ? v : str(v, 4000);
   }
+  try {
+    const now = Date.now();
+    const old = await redis(['HGET', RESP, d.id]);
+    let r = null; try { r = old ? JSON.parse(old) : null; } catch (e) { r = null; }
+    const complete = d.status === 'complete';
+    r = r || { id: d.id, startedAt: Number(d.startedAt) || now, edits: 0, images: [] };
+    if (complete && r.status === 'complete') r.edits = (r.edits || 0) + 1;
+    r.status = complete || r.status === 'complete' ? 'complete' : 'partial';
+    r.updatedAt = now;
+    r.reached = Math.max(Number(r.reached) || 0, Math.min(Number(d.reached) || 0, 20));
+    r.answers = answers;
+    r.vid = ID_RE.test(String(d.vid || '')) ? d.vid : r.vid || '';
+    r.device = cleanDevice(d.device);
+    r.geo = geo(req);
+    if (complete) {
+      r.completedAt = r.completedAt || now;
+      r.lastSubmitAt = now;
+      r.durationSec = Math.round((now - r.startedAt) / 1000);
+      if (Array.isArray(d.images)) r.images = d.images.slice(0, 2).filter(s => typeof s === 'string' && s.startsWith('data:image/jpeg;base64,') && s.length < 400000);
+    }
+    const json = JSON.stringify(r);
+    if (json.length > 900000) { res.status(413).json({ error: 'too_large' }); return; }
+    await redis(['HSET', RESP, d.id, json]);
+    res.status(200).json({ ok: true, status: r.status });
+  } catch (e) { console.error(e); res.status(502).json({ error: 'store_failed' }); }
 };
