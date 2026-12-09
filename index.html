@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Khảo sát người dùng LGBT</title>
+<meta name="claude:search" content="Phiếu khảo sát tiếng Việt từng phần một gồm 30 câu hỏi về trải nghiệm trên sàn gốm LGBT: giao diện, tìm sản phẩm, giỏ hàng, đăng nhập, trợ lý AI và lỗi gặp phải. Có trang chào, thanh tiến độ, nút Quay lại và Tiếp tục, linh vật bình gốm đội nón lá và chế độ tối. Chủ khảo sát có trang tổng hợp kết quả và xuất CSV. Giống một biểu mẫu nhiều bước kiểu Google Forms, màu xanh đậm và kem.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: polite research team inviting honest feedback; warm, unhurried, one part at a time.
+   IDEA: a multi-step survey booklet like the team's Bát Tràng Online form: cream paper, navy ink, gold labels.
+   PICTURE: each part opens with a dark kiln-shelf scene of glazed pots; a pot mascot in a nón lá cheers on.
+   COLOUR and TYPE: navy #1f2a6b, cream #f6f3ec, gold #c9a45c; Playfair Display titles, Be Vietnam Pro body.
+   LAYOUT: sticky header with progress, 860px card column, fixed bottom bar with Quay lại / Tiếp tục. */
+:root{color-scheme:light;--bg:#f6f3ec;--card:#fff;--ink:#1b1f33;--mute:#646a7e;--line:#e6e2d8;--navy:#1f2a6b;--onNavy:#fff;--gold:#c9a45c;--goldBg:#f1e6cf;--goldInk:#7a5a1c;--soft:#eef0fb;--err:#b3261e}
+:root.dark{color-scheme:dark;--bg:#0f1220;--card:#181c30;--ink:#eceef7;--mute:#a3a8c0;--line:#2a3050;--navy:#8fa0ff;--onNavy:#0f1220;--goldBg:#3a3020;--goldInk:#e7c987;--soft:#1f2542;--err:#ffb4ab}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
+h1,h2{font-family:"Playfair Display",Georgia,serif;line-height:1.12;text-wrap:balance;margin:0}
+button{font-family:inherit}
+[hidden]{display:none!important}
+header.top{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .in{max-width:1100px;margin:auto;padding:10px 16px;display:flex;align-items:center;gap:12px}
+.logo{width:40px;height:40px;flex:none}
+.bn{font:700 17px/1.2 "Playfair Display",serif;color:var(--navy);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.tag{font:600 11px/1 "Be Vietnam Pro",sans-serif;background:var(--goldBg);color:var(--goldInk);border:1px solid var(--gold);border-radius:99px;padding:4px 8px}
+.bs{font-size:12px;color:var(--mute)}
+.sp{flex:1}
+.prog{font-size:13px;background:var(--soft);color:var(--ink);border-radius:99px;padding:6px 12px;white-space:nowrap}.prog b{color:var(--navy)}
+.icon{width:44px;height:44px;border:0;background:none;color:var(--navy);cursor:pointer;border-radius:10px;display:grid;place-items:center}
+.icon:focus-visible,.btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.bar{height:4px;background:var(--line)}.bar i{display:block;height:100%;width:0;background:var(--navy);transition:width .3s}
+@media(max-width:560px){.bs{display:none}.prog span{display:none}}
+main{max-width:860px;margin:auto;padding:20px 16px 40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 10px 30px -18px #1f2a6b55}
+.hero{position:relative;min-height:230px;color:#fff;display:flex;align-items:flex-end;padding:28px clamp(20px,4vw,34px)}
+.hero svg.scene{position:absolute;inset:0;width:100%;height:100%}
+.hero .tx{position:relative;max-width:min(540px,62%)}
+@media(max-width:600px){.hero .tx{max-width:100%}.nav .btn{padding:10px 14px}}
+.hero h1{font-size:clamp(30px,4.6vw,44px)}.hero h2{font-size:clamp(26px,3.8vw,36px)}
+.hero p{margin:10px 0 0;color:#dfe3f3}
+.kick{display:inline-block;font:600 12px/1 "Be Vietnam Pro",sans-serif;color:var(--gold);letter-spacing:.04em;margin-bottom:10px}
+.hero .tag{display:inline-block;margin-bottom:12px}
+.quote{text-align:center;font:italic 14px/1.5 "Playfair Display",serif;color:var(--navy);padding:10px 16px;background:var(--soft)}
+.body{padding:clamp(18px,4vw,34px)}
+.hello{background:var(--soft);border-left:4px solid var(--navy);border-radius:12px;padding:16px 20px}.hello h3{margin:0 0 6px;font-size:17px}.hello p{margin:0;color:var(--mute)}
+.feats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px}
+.feat{border:1px solid var(--line);border-radius:14px;padding:16px;text-align:center}.feat .ic{width:36px;height:36px;border-radius:50%;background:var(--soft);display:grid;place-items:center;margin:0 auto 8px;color:var(--navy)}
+.feat b{display:block}.feat span{font-size:13px;color:var(--mute)}
+@media(max-width:620px){.feats{grid-template-columns:1fr}}
+.center{text-align:center;margin-top:24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 22px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:600 15px/1.2 "Be Vietnam Pro",sans-serif;cursor:pointer;text-decoration:none}
+.btn.pri{background:var(--navy);border-color:var(--navy);color:var(--onNavy)}
+.btn.big{font-size:17px;padding:14px 30px;border-radius:14px;box-shadow:0 10px 24px -10px var(--navy)}
+.btn:disabled{opacity:.45;cursor:default}
+.q{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px clamp(16px,3vw,22px) 20px;margin-top:16px;transition:border-color .2s}
+.q.on{border-color:var(--navy)}.q.bad{border-color:var(--err)}
+.q>p{margin:0 0 14px;font-weight:600}.q>p em{color:var(--err);font-style:normal}
+.hint{font-size:14px;color:var(--mute);margin:-8px 0 12px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(max-width:560px){.opts{grid-template-columns:1fr}}
+.opt{position:relative;display:flex;align-items:center;gap:12px;min-height:48px;padding:10px 14px;border:1.5px solid var(--line);border-radius:12px;cursor:pointer;background:var(--card)}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt i{flex:none;width:20px;height:20px;border:2px solid #b8bccb;border-radius:50%;display:grid;place-items:center}
+.opt input[type=checkbox]+i{border-radius:6px}
+.opt input:checked+i{border-color:var(--navy);background:var(--navy)}
+.opt input:checked+i::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--onNavy)}
+.opt input[type=checkbox]:checked+i::after{width:10px;height:6px;border-radius:0;background:none;border:2.5px solid var(--onNavy);border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px)}
+.opt:has(input:checked){border-color:var(--navy);background:var(--soft)}
+.opt:has(input:focus-visible){outline:3px solid var(--gold);outline-offset:2px}
+.scale{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.scale.n11{grid-template-columns:repeat(11,minmax(0,1fr));gap:5px}
+@media(max-width:560px){.scale.n11{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.scale label{position:relative}.scale input{position:absolute;opacity:0}
+.scale span{display:grid;place-items:center;min-height:48px;border:1.5px solid var(--line);border-radius:12px;font-weight:600;cursor:pointer}
+.scale input:checked+span{background:var(--navy);border-color:var(--navy);color:var(--onNavy)}
+.scale input:focus-visible+span{outline:3px solid var(--gold);outline-offset:2px}
+.ends{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--mute);margin-top:6px}
+textarea,input[type=text]{width:100%;font:16px/1.5 "Be Vietnam Pro",sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:11px 13px;resize:vertical}
+textarea:focus,input[type=text]:focus{outline:none;border-color:var(--navy)}
+.sub{margin-top:12px}.sub label{display:block;font-size:14px;color:var(--mute);margin-bottom:6px}
+.drop{margin-top:12px;border:1.5px dashed var(--line);border-radius:12px;padding:14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.thumbs{display:flex;gap:8px;flex-wrap:wrap}.thumb{position:relative;width:96px;height:72px;border-radius:8px;overflow:hidden;border:1px solid var(--line)}.thumb img{width:100%;height:100%;object-fit:cover}
+.thumb button{position:absolute;top:3px;right:3px;width:26px;height:26px;border-radius:50%;border:0;background:#000a;color:#fff;cursor:pointer}
+.small{font-size:13px;color:var(--mute)}.msg{color:var(--err);font-weight:500}
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:10;background:var(--card);border-top:1px solid var(--line)}
+.nav .in{max-width:860px;margin:auto;padding:10px 16px;display:flex;align-items:center;gap:12px}.nav .mid{flex:1;text-align:center;font-size:14px;color:var(--mute);white-space:nowrap}
+.mascot{position:fixed;right:max(12px,calc(50vw - 560px));bottom:92px;z-index:9;display:flex;align-items:flex-end;gap:8px;pointer-events:none}
+.mascot svg{width:72px;height:auto;animation:bob 3s ease-in-out infinite}
+.bub{background:var(--card);border:1px solid var(--line);border-radius:14px 14px 4px 14px;padding:8px 12px;font-size:13px;max-width:190px;box-shadow:0 6px 16px -10px #0006}
+@keyframes bob{50%{transform:translateY(-6px)}}
+@media(max-width:1000px){.bub{display:none}}
+@media(max-width:700px){.mascot svg{width:52px}.mascot{bottom:86px}}
+@media(prefers-reduced-motion:reduce){.mascot svg{animation:none}*{transition:none!important}}
+footer{text-align:center;font-size:13px;color:var(--mute);padding:8px 16px 24px}footer a{color:var(--mute)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.kpi{border:1px solid var(--line);border-radius:14px;padding:16px}.kpi b{display:block;font:700 clamp(28px,4vw,38px)/1.1 "Playfair Display",serif;color:var(--navy)}.kpi span{font-size:14px;color:var(--mute)}
+.row{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr) 5em;gap:10px;align-items:center;font-size:14px;margin:5px 0}
+.row .t{height:14px;background:var(--line);border-radius:4px;overflow:hidden}.row .t i{display:block;height:100%;background:var(--navy)}
+.row .v{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.texts{margin:8px 0 0;padding:0;list-style:none;max-height:320px;overflow:auto}.texts li{border-top:1px solid var(--line);padding:8px 0;white-space:pre-wrap}.texts small{color:var(--mute);margin-right:8px}
+.rh{font:700 22px/1.2 "Playfair Display",serif;margin:28px 0 0;color:var(--navy)}
+details.resp{border:1px solid var(--line);border-radius:12px;margin-top:8px;padding:12px 16px}details.resp summary{cursor:pointer;font-weight:600}
+details.resp dt{font-size:13px;color:var(--mute);margin-top:8px}details.resp dd{margin:0;white-space:pre-wrap}details.resp img{max-width:100%;border-radius:8px;margin-top:8px}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:18px}
+
+:root{--pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%231f2a6b' stroke-opacity='.07' stroke-width='1.3' stroke-linecap='round'%3E%3Cpath d='M8 30c0-7 9-7 9 0s9 7 9 0 9-7 9 0'/%3E%3Cpath d='M62 70a6 6 0 1 1 6 6h-14M74 64a4 4 0 1 0-4-4'/%3E%3Ccircle cx='76' cy='22' r='2'/%3E%3Ccircle cx='24' cy='78' r='2'/%3E%3C/g%3E%3C/svg%3E")}
+:root.dark{--pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.05' stroke-width='1.3' stroke-linecap='round'%3E%3Cpath d='M8 30c0-7 9-7 9 0s9 7 9 0 9-7 9 0'/%3E%3Cpath d='M62 70a6 6 0 1 1 6 6h-14M74 64a4 4 0 1 0-4-4'/%3E%3Ccircle cx='76' cy='22' r='2'/%3E%3Ccircle cx='24' cy='78' r='2'/%3E%3C/g%3E%3C/svg%3E")}
+body{background-image:var(--pat)}
+.card{box-shadow:0 1px 2px #0000000d,0 24px 48px -28px #1f2a6b66}
+.hero{min-height:250px}
+.kick{background:#c9a45c26;border:1px solid #c9a45c66;border-radius:99px;padding:6px 10px}
+.quote{border-top:1px solid var(--line)}
+.q{box-shadow:0 1px 2px #0000000a,0 10px 26px -20px #1f2a6b55}
+.q>p{display:flex;gap:12px;align-items:flex-start}
+.num{flex:none;width:30px;height:30px;border-radius:50%;background:var(--soft);color:var(--navy);display:grid;place-items:center;font:700 13px/1 "Be Vietnam Pro",sans-serif;margin-top:-3px;transition:background .2s,color .2s}
+.q.on .num{background:var(--navy);color:var(--onNavy)}
+.opt,.scale span,.feat,.btn{transition:border-color .15s,background .15s,transform .15s,box-shadow .15s}
+.opt:hover,.scale span:hover{border-color:color-mix(in srgb,var(--navy) 45%,var(--line));transform:translateY(-1px)}
+.opt:has(input:checked){background:linear-gradient(135deg,var(--soft),var(--card));box-shadow:0 6px 16px -12px var(--navy)}
+.scale input:checked+span{box-shadow:0 8px 18px -10px var(--navy)}
+.btn:hover{transform:translateY(-1px);box-shadow:0 8px 18px -12px #0008}.btn:disabled:hover{transform:none;box-shadow:none}
+.feat:hover{transform:translateY(-2px);box-shadow:0 12px 24px -18px #1f2a6b88}
+.feat .ic{background:var(--goldBg);color:var(--goldInk);width:44px;height:44px}
+.hello{background:linear-gradient(135deg,var(--soft),transparent)}
+.mid{display:flex;justify-content:center;align-items:center;gap:6px}
+.mid i{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:600 12px/1 "Be Vietnam Pro",sans-serif;font-style:normal;background:var(--line);color:var(--mute);transition:all .25s}
+.mid i.done{background:var(--soft);color:var(--navy)}
+.mid i.cur{background:var(--navy);color:var(--onNavy);box-shadow:0 0 0 4px color-mix(in srgb,var(--navy) 18%,transparent)}
+.mid span{display:none}
+@media(max-width:600px){.mid i{display:none}.mid span{display:inline}}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+main>*,#f>.q{animation:rise .5s cubic-bezier(.2,.7,.2,1) both}
+#f>.q:nth-child(2){animation-delay:.06s}#f>.q:nth-child(3){animation-delay:.12s}#f>.q:nth-child(4){animation-delay:.18s}#f>.q:nth-child(n+5){animation-delay:.24s}
+@media(prefers-reduced-motion:reduce){main>*,#f>.q{animation:none}}
+footer{padding-top:16px}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="in">
+    <svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#1f2a6b"/><circle cx="20" cy="20" r="15" fill="none" stroke="#c9a45c" stroke-width="1.5"/><path d="M16 11h8v3c0 2 6 5 6 12 0 5-4 8-10 8s-10-3-10-8c0-7 6-10 6-12z" fill="#f6f3ec"/><path d="M13 24c2-2 4-2 7 0s5 2 7 0" stroke="#2c3b94" stroke-width="1.6" fill="none"/></svg>
+    <div><div class="bn">LGBT <span class="tag">Khảo sát</span></div><div class="bs">Góp ý trải nghiệm sàn gốm Bát Tràng trực tuyến</div></div>
+    <div class="sp"></div>
+    <div class="prog"><span>Tiến độ: </span><b id="pct">0%</b> <span id="cnt">(0/30)</span></div>
+    <button class="icon" id="theme" type="button" aria-label="Đổi giao diện sáng/tối"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+  </div>
+  <div class="bar"><i id="barFill"></i></div>
+</header>
+
+<main id="main"></main>
+<footer id="foot">© 2026 LGBT · Khảo sát trải nghiệm người dùng<br><a href="#ket-qua">🔒 Quản trị viên</a></footer>
+
+<nav class="nav" id="nav" hidden><div class="in">
+  <button class="btn" id="prev" type="button">‹ Quay lại</button>
+  <div class="mid" id="step">Phần 1 / 8</div>
+  <button class="btn pri" id="next" type="button">Tiếp tục ›</button>
+</div></nav>
+
+<div class="mascot" id="mascot" aria-hidden="true">
+  <div class="bub" id="bub">Chào bạn! Mình đi cùng bạn từng phần nhé.</div>
+  <svg viewBox="0 0 90 110">
+    <ellipse cx="45" cy="105" rx="24" ry="4" fill="#0003"/>
+    <path d="M28 44h34c6 10 10 20 10 32 0 16-12 27-27 27S18 92 18 76c0-12 4-22 10-32z" fill="#fbfaf6" stroke="#1f2a6b" stroke-width="2.5"/>
+    <path d="M24 82c7 6 35 6 42 0" stroke="#2c3b94" stroke-width="2.5" fill="none"/>
+    <path d="M40 86l5 8 5-8z" fill="#2c3b94"/>
+    <circle cx="37" cy="66" r="3" fill="#1b1f33"/><circle cx="53" cy="66" r="3" fill="#1b1f33"/>
+    <ellipse cx="32" cy="73" rx="4" ry="2.4" fill="#f2a7b3" opacity=".8"/><ellipse cx="58" cy="73" rx="4" ry="2.4" fill="#f2a7b3" opacity=".8"/>
+    <path d="M41 72q4 4 8 0" stroke="#1b1f33" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <path d="M45 8L8 44h74z" fill="#e3c98d" stroke="#9a7a3a" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M45 8l-12 36M45 8l12 36M45 8v36" stroke="#9a7a3a" stroke-width="1" opacity=".6"/>
+  </svg>
+</div>
+
+<script>
+{
+/* Nơi lưu khi trang chạy NGOÀI Claude. Trên Vercel: hàm /api/submit chuyển phiếu sang Google Sheet (biến môi trường SHEET_WEBHOOK_URL).
+   Nếu nhúng vào Google Sites, thay bằng URL Web App của Google Apps Script. */
+const ENDPOINT = /^https?:$/.test(location.protocol) ? "/api/submit" : "";
+/* (Tuỳ chọn) link Google Sheet chứa kết quả, để nút Quản trị viên mở tới. */
+const SHEET_URL = "";
+
+const SECS = {
+ A:{t:'Về bạn',d:'Giúp chúng tôi biết bạn dùng LGBT như thế nào.',q:'“Mỗi món gốm là một câu chuyện của đất, nước và lửa.”'},
+ B:{t:'Ấn tượng đầu & giao diện',d:'Cảm nhận của bạn ngay từ lần đầu mở trang.',q:'“Ấn tượng đầu tiên như lớp men: mỏng thôi mà quyết định tất cả.”'},
+ C:{t:'Tìm và xem sản phẩm',d:'Tìm món gốm ưng ý và xem thông tin sản phẩm.',q:'“Tìm đúng món gốm cũng như tìm đúng người tri kỷ.”'},
+ D:{t:'Giỏ hàng & đặt hàng',d:'Từ lúc bỏ vào giỏ đến khi đặt đơn xong.',q:'“Đơn hàng trọn vẹn là khi món gốm đến tay nguyên vẹn.”'},
+ E:{t:'Đăng nhập & tài khoản',d:'Đăng ký, đăng nhập và an toàn thông tin.',q:'“Niềm tin được nung từ những điều nhỏ nhất.”'},
+ F:{t:'Chat, trợ lý AI & tư vấn viên',d:'Nếu bạn chưa dùng trợ lý AI hay chat, cứ bấm Tiếp tục.',q:'“Một lời tư vấn đúng lúc đáng giá như một mẻ lò thành công.”'},
+ G:{t:'Dành cho người bán',d:'Phần này hiện vì bạn chọn vai trò Người bán hoặc Cả hai.',q:'“Người thợ giỏi cần một gian hàng dễ dùng.”'},
+ H:{t:'Lỗi & đánh giá chung',d:'Lỗi nặng nhất bạn gặp và cảm nhận chung.',q:'“Mỗi lỗi bạn chỉ ra là một vết rạn chúng tôi kịp hàn lại.”'},
+};
+const CHEER = {A:'Chào bạn! Mình đi cùng bạn từng phần nhé.',B:'Trang nhìn có ưng mắt không nè?',C:'Bạn có tìm được món ưng ý không?',D:'Tới phần giỏ hàng rồi!',E:'Còn vài câu về tài khoản thôi.',F:'Trợ lý AI có giúp được bạn không?',G:'Cảm ơn bạn đã mở gian hàng!',H:'Phần cuối rồi, cố lên!'};
+const YN=['Có','Không'];
+const Q=[
+ {n:1,s:'A',t:'single',q:'Bạn dùng LGBT với vai trò gì?',o:['Người mua','Người bán','Cả hai','Chỉ xem thử'],req:1},
+ {n:2,s:'A',t:'multi',q:'Bạn vào trang bằng thiết bị nào?',o:['Điện thoại','Máy tính bảng','Máy tính'],hint:'Chọn tất cả thiết bị bạn đã dùng.'},
+ {n:3,s:'A',t:'single',q:'Bạn dùng ngôn ngữ nào trên trang?',o:['Tiếng Việt','English','中文']},
+ {n:4,s:'B',t:'scale',q:'Lần đầu vào trang, bạn có hiểu ngay LGBT bán gì không?',lo:'Không hiểu',hi:'Hiểu ngay'},
+ {n:5,s:'B',t:'scale',q:'Bạn đánh giá màu sắc, hình ảnh và logo thế nào?',lo:'Rất xấu',hi:'Rất đẹp'},
+ {n:6,s:'B',t:'scale',q:'Trang tải có nhanh không?',lo:'Rất chậm',hi:'Rất nhanh'},
+ {n:7,s:'B',t:'single',q:'Trên điện thoại, có chỗ nào bị lệch, chữ đè lên nhau hoặc khó bấm không?',o:YN,d:{when:'Có',label:'Chỗ nào? (trang nào, nút nào, bạn dùng máy gì)'}},
+ {n:8,s:'C',t:'scale',q:'Tìm được món gốm bạn muốn có dễ không?',lo:'Rất khó',hi:'Rất dễ'},
+ {n:9,s:'C',t:'scale',q:'Trang sản phẩm có đủ thông tin để bạn quyết định mua không (ảnh, kích thước, men, nghệ nhân, giá)?',lo:'Thiếu nhiều',hi:'Rất đầy đủ'},
+ {n:10,s:'C',t:'short',q:'Bạn còn muốn xem thêm thông tin gì về sản phẩm?',ph:'Ví dụ: ảnh thật khi cầm trên tay, cách bảo quản…'},
+ {n:11,s:'C',t:'scale',q:'Giá hiển thị theo tiền tệ của bạn có rõ ràng, dễ hiểu không?',lo:'Rất khó hiểu',hi:'Rất rõ ràng'},
+ {n:12,s:'D',t:'scale',q:'Thêm nhiều món vào giỏ và sửa số lượng có dễ không?',lo:'Rất khó',hi:'Rất dễ'},
+ {n:13,s:'D',t:'single',q:'Bạn đã đặt hàng thành công chưa?',o:['Thành công','Thử nhưng không được','Chưa thử']},
+ {n:14,s:'D',t:'single',q:'Nếu không đặt được, lỗi xảy ra ở bước nào?',o:['Thêm vào giỏ','Điền địa chỉ','Chọn vận chuyển','Thanh toán','Xác nhận đơn','Khác'],d:{when:'Khác',label:'Bước nào?'},show:a=>a.q13==='Thử nhưng không được'},
+ {n:15,s:'D',t:'single',q:'Bạn thanh toán bằng cách nào và có gặp khó khăn không?',o:['Tiền mặt khi nhận hàng','Chuyển khoản VietQR'],note:{label:'Khó khăn bạn gặp khi thanh toán (nếu có)',ph:'Ví dụ: mã QR không quét được…'}},
+ {n:16,s:'D',t:'single',q:'Phí ship và tổng tiền có đúng như bạn dự tính không?',o:['Đúng','Cao hơn','Không rõ']},
+ {n:17,s:'E',t:'single',q:'Bạn đăng nhập bằng cách nào?',o:['Email + mật khẩu','Google','Facebook']},
+ {n:18,s:'E',t:'single',q:'Bạn có gặp lỗi khi đăng ký hoặc đăng nhập không?',o:YN,d:{when:'Có',label:'Mô tả lỗi bạn gặp'}},
+ {n:19,s:'E',t:'single',q:'Chức năng "Quên mật khẩu" có hoạt động không?',o:['Được','Không được','Chưa dùng']},
+ {n:20,s:'E',t:'scale',q:'Bạn có yên tâm về bảo mật thông tin cá nhân trên trang không?',lo:'Rất lo lắng',hi:'Rất yên tâm'},
+ {n:21,s:'F',t:'scale',q:'Trợ lý AI có trả lời đúng câu bạn hỏi không?',lo:'Sai hoàn toàn',hi:'Rất đúng'},
+ {n:22,s:'F',t:'scale',q:'AI trả lời có đủ nhanh không?',lo:'Rất chậm',hi:'Rất nhanh'},
+ {n:23,s:'F',t:'single',q:'AI có gợi ý sản phẩm phù hợp với nhu cầu hoặc ngân sách của bạn không?',o:['Có','Một phần','Không']},
+ {n:24,s:'F',t:'single',q:'Khi cần người thật, bạn có liên hệ được tư vấn viên hoặc người bán không?',o:['Được','Không được','Chưa thử']},
+ {n:25,s:'F',t:'short',q:'Có câu trả lời nào của AI làm bạn thấy sai, khó chịu hoặc khó hiểu không?',ph:'Bạn đã hỏi gì và AI trả lời ra sao?'},
+ {n:26,s:'G',t:'scale',q:'Đăng ký bán hàng và đọc thoả thuận người bán có rõ ràng không?',lo:'Rất khó hiểu',hi:'Rất rõ ràng'},
+ {n:27,s:'G',t:'scale',q:'Đăng sản phẩm, xem đơn và trả lời tin nhắn khách có dễ không?',lo:'Rất khó',hi:'Rất dễ',note:{label:'Bạn bị vướng ở đâu?',ph:'Ví dụ: không tải được ảnh sản phẩm…'}},
+ {n:28,s:'H',t:'long',q:'Mô tả lỗi nặng nhất bạn gặp: bạn đang làm gì, trang hiện ra gì?',ph:'Bạn đang làm gì → bấm vào đâu → trang hiện ra gì (thông báo lỗi, trang trắng…)',img:1},
+ {n:29,s:'H',t:'nps',q:'Bạn sẵn lòng giới thiệu LGBT cho bạn bè ở mức nào?',lo:'Chắc chắn không',hi:'Chắc chắn có'},
+ {n:30,s:'H',t:'short',q:'Nếu chỉ được sửa một điều trên trang, bạn muốn sửa gì?'},
+];
+const SELLER=['Người bán','Cả hai'];
+const secVisible=(s,a)=>s!=='G'||SELLER.includes(a.q1);
+const qVisible=(q,a)=>secVisible(q.s,a)&&(!q.show||q.show(a));
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const main=$('main'), MAX_IMG=2, KEY='lgbt-survey-v2';
+
+let A={}, images=[], view='home', step=0;
+try{ const s=JSON.parse(localStorage.getItem(KEY)||'null'); if(s&&s.a) A=s.a; }catch(e){}
+const save=()=>{ try{ localStorage.setItem(KEY,JSON.stringify({a:A})); }catch(e){} };
+const steps=()=>Object.keys(SECS).filter(s=>secVisible(s,A));
+const answered=q=>{const v=A['q'+q.n]; return Array.isArray(v)?v.length>0:v!==''&&v!=null;};
+
+/* tranh minh hoạ: kệ gốm men lam về đêm, bố cục đổi theo từng phần */
+function scene(i){
+  const xs=[600,700,800,905], sc=[1,.78,1.08,.86], pots=xs.map((x,k)=>{const t=(i+k)%4, z=sc[(i+k)%4]; return `<g transform="translate(${x+((i*7+k*5)%5-2)*9} 262) scale(${z})"><ellipse cx="0" cy="2" rx="${[46,74,42,64][t]}" ry="7" fill="#000" opacity=".45"/><use href="#pot${t}"/></g>`;}).join('');
+  const dots=[...Array(14)].map((_,k)=>`<circle cx="${(k*97+i*53)%1000}" cy="${(k*41+i*29)%220}" r="${1+(k%3)*.6}" fill="#f3d79b" opacity="${.2+(k%4)*.1}"/>`).join('');
+  const band=(y,w)=>`<path d="M${-w} ${y}h${2*w}" stroke="#2a3fa0" stroke-width="4"/>`;
+  const wave=(y,w)=>`<path d="M${-w} ${y}${' q10 -9 20 0 t20 0'.repeat(Math.ceil(w/20))}" stroke="#2a3fa0" stroke-width="2.6" fill="none"/>`;
+  const petals=(y,w)=>`<path d="M${-w} ${y}${' c5 -16 15 -16 20 0'.repeat(Math.ceil(w/10))}" stroke="#2a3fa0" stroke-width="2.4" fill="none"/>`;
+  const P=[ /* bình cao */ 'M-38 0c-30-20-40-70-20-110 6-12 10-20 6-34h24c-4 14 0 22 6 34 20 40 10 90-20 110z',
+    /* hũ */ 'M-66 0c-12-30-8-58 18-74h96c26 16 30 44 18 74z',
+    /* bình tỳ bà */ 'M-26 0c-34-30-34-88-6-118v-34h24v34c28 30 28 88-6 118z',
+    /* bát */ 'M-62-46h124c-6 30-30 46-62 46s-56-16-62-46z'];
+  const deco=[band(-40,60)+wave(-62,60)+band(-100,60)+petals(-104,60),
+    band(-18,80)+petals(-22,80)+wave(-46,80)+band(-60,80),
+    band(-30,40)+wave(-56,40)+band(-86,40)+band(-128,40),
+    band(-34,70)+wave(-24,70)];
+  const rims=['<ellipse cx="-2" cy="-144" rx="12" ry="3.5" fill="#1b2350"/>','<ellipse cx="0" cy="-74" rx="48" ry="7" fill="#1b2350"/>','<ellipse cx="-2" cy="-152" rx="12" ry="3.5" fill="#1b2350"/>','<ellipse cx="0" cy="-46" rx="62" ry="9" fill="#1b2350"/><ellipse cx="0" cy="-44" rx="56" ry="6" fill="#3a4580"/>'];
+  const hl=[[-22,-70,6,34],[-40,-36,8,20],[-14,-64,5,30],[-36,-26,6,10]];
+  const defs=P.map((d,t)=>`<clipPath id="c${t}"><path d="${d}"/></clipPath><g id="pot${t}"><path d="${d}" fill="url(#glz)"/><g clip-path="url(#c${t})" opacity=".85">${deco[t]}</g><path d="${d}" fill="url(#shade)"/><ellipse cx="${hl[t][0]}" cy="${hl[t][1]}" rx="${hl[t][2]}" ry="${hl[t][3]}" fill="#fff" opacity=".55"/>${rims[t]}</g>`).join('');
+  return `<svg class="scene" viewBox="0 0 1000 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>
+   <linearGradient id="gbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#10153a"/><stop offset=".55" stop-color="#1f2760"/><stop offset="1" stop-color="#43302a"/></linearGradient>
+   <radialGradient id="glight" cx=".8" cy=".05" r=".7"><stop offset="0" stop-color="#ffd99a" stop-opacity=".45"/><stop offset=".5" stop-color="#ffb36b" stop-opacity=".08"/><stop offset="1" stop-color="#ffb36b" stop-opacity="0"/></radialGradient>
+   <linearGradient id="gfade" x1="0" x2="1"><stop offset="0" stop-color="#0b0f2e" stop-opacity=".92"/><stop offset=".55" stop-color="#0b0f2e" stop-opacity=".2"/><stop offset="1" stop-color="#0b0f2e" stop-opacity="0"/></linearGradient>
+   <linearGradient id="gshelf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6b4a33"/><stop offset=".15" stop-color="#3e2a1e"/><stop offset="1" stop-color="#1c130d"/></linearGradient>
+   <linearGradient id="glz" x1="0" x2="1"><stop offset="0" stop-color="#f4f6fc"/><stop offset=".55" stop-color="#d8def0"/><stop offset="1" stop-color="#8d98c4"/></linearGradient>
+   <linearGradient id="shade" x1="0" x2="1"><stop offset=".45" stop-color="#0b0f2e" stop-opacity="0"/><stop offset="1" stop-color="#0b0f2e" stop-opacity=".45"/></linearGradient>
+   ${defs}</defs>
+   <rect width="1000" height="300" fill="url(#gbg)"/><rect width="1000" height="300" fill="url(#glight)"/>${dots}
+   <rect y="258" width="1000" height="42" fill="url(#gshelf)"/><rect y="258" width="1000" height="2" fill="#a77b52" opacity=".6"/>
+   ${pots}<rect width="1000" height="300" fill="url(#gfade)"/></svg>`;
+}
+function home(){
+  const resume=Object.keys(A).length>0;
+  main.innerHTML=`<div class="card"><div class="hero" style="min-height:340px">${scene(9)}<div class="tx"><span class="tag">Khảo sát người dùng LGBT</span><h1>Góp ý trải nghiệm mua bán gốm trên LGBT</h1><p>Sàn gốm Bát Tràng trực tuyến · Vietnamese Kiln, Global Trust. Ý kiến của bạn giúp chúng tôi sửa lỗi và làm trang dễ dùng hơn.</p></div></div>
+  <div class="body"><div class="hello"><h3>Kính chào Quý anh/chị & Bạn đọc!</h3><p>Bài khảo sát này thu thập trải nghiệm thực tế của bạn trên trang <b>lgbt-nine.vercel.app</b>: từ giao diện, tìm sản phẩm, đặt hàng, đăng nhập đến trợ lý AI. Câu nào không áp dụng với bạn, cứ bỏ qua.</p></div>
+  <div class="feats">
+   <div class="feat"><div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/></svg></div><b>Khoảng 7 phút</b><span>30 câu, chia thành từng phần ngắn</span></div>
+   <div class="feat"><div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div><b>Không hỏi danh tính</b><span>Không hỏi tên, email hay số điện thoại</span></div>
+   <div class="feat"><div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M21 17l-5-5-8 7"/></svg></div><b>Gửi ảnh lỗi</b><span>Đính kèm ảnh chụp màn hình khi gặp lỗi</span></div>
+  </div>
+  <div class="center"><button class="btn pri big" id="start" type="button">${resume?'Tiếp tục khảo sát':'Bắt đầu khảo sát'} →</button></div></div></div>`;
+  $('start').onclick=()=>{view='form';step=0;render();};
+  $('bub').textContent=CHEER.A;
+}
+
+function optHTML(q){
+  const k='q'+q.n, v=A[k];
+  if(q.t==='scale'||q.t==='nps'){
+    const vals=q.t==='nps'?[...Array(11).keys()]:[1,2,3,4,5];
+    return `<div class="scale${q.t==='nps'?' n11':''}" role="radiogroup">${vals.map(x=>`<label><input type="radio" name="${k}" value="${x}"${v===x?' checked':''} aria-label="${x}"><span>${x}</span></label>`).join('')}</div><div class="ends"><span>${vals[0]} = ${esc(q.lo)}</span><span>${vals[vals.length-1]} = ${esc(q.hi)}</span></div>`;
+  }
+  if(q.t==='short') return `<input type="text" name="${k}" maxlength="500" value="${esc(v||'')}" placeholder="${esc(q.ph||'Trả lời ngắn')}">`;
+  if(q.t==='long') return `<textarea name="${k}" rows="5" maxlength="4000" placeholder="${esc(q.ph||'')}">${esc(v||'')}</textarea>`;
+  const multi=q.t==='multi';
+  return `<div class="opts">${q.o.map(o=>`<label class="opt"><input type="${multi?'checkbox':'radio'}" name="${k}" value="${esc(o)}"${(multi?(v||[]).includes(o):v===o)?' checked':''}><i></i><span>${esc(o)}</span></label>`).join('')}</div>`;
+}
+function qHTML(q){
+  const k='q'+q.n;
+  return `<div class="q${answered(q)?' on':''}" id="q-${q.n}"${qVisible(q,A)?'':' hidden'}>
+   <p><b class="num">${q.n}</b><span>${esc(q.q)}${q.req?' <em>*</em>':''}</span></p>${q.hint?`<div class="hint">${esc(q.hint)}</div>`:''}${optHTML(q)}
+   ${q.d?`<div class="sub" id="d-${q.n}"${A[k]===q.d.when?'':' hidden'}><label for="${k}_d">${esc(q.d.label)}</label><textarea id="${k}_d" name="${k}_d" rows="2" maxlength="1500">${esc(A[k+'_d']||'')}</textarea></div>`:''}
+   ${q.note?`<div class="sub"><label for="${k}_note">${esc(q.note.label)}</label><input type="text" id="${k}_note" name="${k}_note" maxlength="500" value="${esc(A[k+'_note']||'')}" placeholder="${esc(q.note.ph||'')}"></div>`:''}
+   ${q.img?`<div class="drop"><label class="btn" for="file">Đính kèm ảnh chụp màn hình</label><input id="file" type="file" accept="image/*" multiple hidden><span class="small" id="imgNote">Tối đa ${MAX_IMG} ảnh, ảnh được thu nhỏ trước khi gửi.</span><div class="thumbs" id="thumbs"></div></div>`:''}
+  </div>`;
+}
+function form(){
+  const ss=steps(); if(step>=ss.length) step=ss.length-1;
+  const s=ss[step], S=SECS[s];
+  main.innerHTML=`<div class="card"><div class="hero">${scene(step)}<div class="tx"><span class="kick">PHẦN ${step+1} / ${ss.length}</span><h2>Phần ${s}: ${esc(S.t)}</h2><p>${esc(S.d)}</p></div></div><div class="quote">${esc(S.q)}</div></div>
+   <form id="f" novalidate>${Q.filter(q=>q.s===s).map(qHTML).join('')}</form><p class="msg" id="err" role="alert"></p>`;
+  $('step').innerHTML=ss.map((x,i)=>`<i class="${i<step?'done':i===step?'cur':''}" title="Phần ${x}">${x}</i>`).join('')+`<span>Phần ${step+1} / ${ss.length}</span>`;
+  $('prev').textContent=step===0?'‹ Trang chào':'‹ Quay lại';
+  $('next').textContent=step===ss.length-1?'Gửi câu trả lời ✓':'Tiếp tục ›';
+  $('bub').textContent=CHEER[s];
+  const f=$('f'); f.addEventListener('input',onInput); f.addEventListener('change',onInput); f.addEventListener('submit',e=>e.preventDefault());
+  drawThumbs();
+}
+function onInput(e){
+  const el=e.target; if(el.id==='file'){ if(e.type==='change') addImgs(el); return; }
+  const name=el.name, m=name&&name.match(/^q(\d+)/); if(!m) return;
+  const n=+m[1], q=Q.find(x=>x.n===n);
+  if(/_(d|note)$/.test(name)) A[name]=el.value;
+  else if(q.t==='multi') A[name]=[...document.querySelectorAll(`input[name="${name}"]:checked`)].map(x=>x.value);
+  else if(q.t==='scale'||q.t==='nps') A[name]=Number(el.value);
+  else A[name]=el.value;
+  $('q-'+n).classList.toggle('on',answered(q)); $('q-'+n).classList.remove('bad');
+  if(q.d) $('d-'+n).hidden=A['q'+n]!==q.d.when;
+  if(n===13) $('q-14').hidden=!qVisible(Q.find(x=>x.n===14),A);
+  save(); meter();
+}
+function meter(){
+  const vis=Q.filter(q=>qVisible(q,A)), d=vis.filter(answered).length, p=vis.length?Math.round(d/vis.length*100):0;
+  $('pct').textContent=p+'%'; $('cnt').textContent=`(${d}/${vis.length})`; $('barFill').style.width=p+'%';
+}
+$('prev').onclick=()=>{ if(view!=='form') return; if(step===0) view='home'; else step--; render(); };
+$('next').onclick=async()=>{
+  if(view!=='form') return;
+  const ss=steps();
+  if(ss[step]==='A'&&!A.q1){ $('err').textContent='Vui lòng chọn vai trò của bạn ở câu 1.'; $('q-1').classList.add('bad'); $('q-1').scrollIntoView({behavior:'smooth',block:'center'}); return; }
+  if(step<ss.length-1){ step++; render(); return; }
+  await submit();
+};
+
+function loadImg(file){return new Promise((res,rej)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{res(im);URL.revokeObjectURL(u)};im.onerror=rej;im.src=u;});}
+async function shrink(file){
+  const im=await loadImg(file); let w=Math.min(1200,im.naturalWidth), q=.72, out='';
+  for(let i=0;i<9;i++){ const c=document.createElement('canvas'); c.width=w; c.height=Math.round(im.naturalHeight*w/im.naturalWidth);
+    const x=c.getContext('2d'); x.fillStyle='#fff'; x.fillRect(0,0,c.width,c.height); x.drawImage(im,0,0,c.width,c.height);
+    out=c.toDataURL('image/jpeg',q); if(out.length<100000) break; if(q>.45) q-=.1; else w=Math.round(w*.8); }
+  return out;
+}
+async function addImgs(el){
+  const files=[...el.files].filter(f=>f.type.startsWith('image/')); el.value='';
+  $('imgNote').textContent='Đang xử lý ảnh…';
+  for(const f of files){ if(images.length>=MAX_IMG) break; try{ images.push(await shrink(f)); }catch(e){} }
+  $('imgNote').textContent=images.length>=MAX_IMG?`Đã đủ ${MAX_IMG} ảnh.`:`Tối đa ${MAX_IMG} ảnh, ảnh được thu nhỏ trước khi gửi.`;
+  drawThumbs();
+}
+function drawThumbs(){
+  const t=$('thumbs'); if(!t) return;
+  t.innerHTML=images.map((_,i)=>`<div class="thumb"><img alt="Ảnh ${i+1}"><button type="button" data-rm="${i}" aria-label="Xoá ảnh ${i+1}">×</button></div>`).join('');
+  t.querySelectorAll('img').forEach((im,i)=>im.src=images[i]);
+  t.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{images.splice(+b.dataset.rm,1);drawThumbs();});
+}
+
+/* lưu trữ: Claude db khi chạy trong Claude, ENDPOINT (Google Sheet) khi chạy nơi khác */
+let db=null,user=null,mode=ENDPOINT?'endpoint':'none';
+const ready=(async()=>{ if(!window.claude?.use) return; try{ db=await claude.use('db'); user=await claude.use('user'); }catch(e){} if(db) mode='claude'; })();
+function buildDoc(){
+  const out={};
+  for(const q of Q){ const k='q'+q.n; if(!qVisible(q,A)) continue; const v=A[k]; out[k]=v===undefined?(q.t==='multi'?[]:''):v;
+    if(q.d) out[k+'_d']=v===q.d.when?(A[k+'_d']||'').trim():''; if(q.note) out[k+'_note']=(A[k+'_note']||'').trim(); }
+  return {createdAt:Date.now(),localTime:new Date().toLocaleString('vi-VN'),tz:Intl.DateTimeFormat().resolvedOptions().timeZone||'',screen:innerWidth+'x'+innerHeight,answers:out,images:images.slice(0,MAX_IMG),v:2};
+}
+async function submit(){
+  const b=$('next'), err=$('err'); err.textContent=''; b.disabled=true; b.textContent='Đang gửi…';
+  try{
+    await ready; const doc=buildDoc();
+    if(mode==='claude'){ const uid=await user?.id(); if(!uid) throw {code:'noid'}; await db.doc('responses/'+uid).set(doc); }
+    else if(mode==='endpoint'){
+      const cross=/^https?:\/\//.test(ENDPOINT);
+      const r=await fetch(ENDPOINT,{method:'POST',mode:cross?'no-cors':'cors',headers:{'Content-Type':cross?'text/plain;charset=utf-8':'application/json'},body:JSON.stringify(doc)});
+      if(!cross&&!r.ok) throw {code:r.status===503?'none':'http'};
+    }
+    else throw {code:'none'};
+    try{ localStorage.removeItem(KEY); }catch(e){}
+    A={}; images=[]; view='done'; render();
+  }catch(e){
+    err.textContent= e?.code==='noid'?'Bạn cần đăng nhập Claude để gửi phiếu trên trang này.'
+     : e?.code==='none'?'Trang chưa được nối với nơi lưu câu trả lời. Câu trả lời của bạn vẫn được giữ trên máy này.'
+     : e?.code==='invalid_argument'?'Bạn chưa có quyền gửi phiếu trên trang này. Hãy nhờ chủ khảo sát cấp quyền.'
+     : 'Gửi chưa được, vui lòng thử lại sau ít phút. Câu trả lời của bạn vẫn được giữ.';
+    b.textContent='Gửi câu trả lời ✓';
+  }finally{ b.disabled=false; }
+}
+function done(){
+  main.innerHTML=`<div class="card"><div class="hero" style="min-height:220px">${scene(5)}<div class="tx"><span class="kick">HOÀN THÀNH</span><h1>Cảm ơn bạn đã góp ý!</h1><p>Câu trả lời đã được lưu. Chúng tôi sẽ đọc từng góp ý để sửa trang LGBT.</p></div></div>
+   <div class="body center" style="margin-top:0"><a class="btn pri" href="https://lgbt-nine.vercel.app" target="_blank" rel="noopener">Quay lại trang LGBT</a> <button class="btn" id="again" type="button">Làm phiếu mới</button></div></div>`;
+  $('bub').textContent='Cảm ơn bạn nhiều nha!';
+  $('again').onclick=()=>{A={};images=[];view='home';render();};
+}
+
+/* kết quả (quản trị viên) */
+let unsub=null, rows=[];
+async function results(){
+  main.innerHTML='<div class="card"><div class="body">Đang tải kết quả…</div></div>';
+  await ready;
+  const back='<a class="btn" href="#">← Về phiếu khảo sát</a>';
+  if(mode!=='claude'){ main.innerHTML=`<div class="card"><div class="body"><h2>Kết quả khảo sát</h2><p>Bản này lưu câu trả lời vào Google Sheet của chủ khảo sát.</p><div class="tools">${SHEET_URL.startsWith('https://')?`<a class="btn pri" href="${esc(SHEET_URL)}" target="_blank" rel="noopener">Mở Google Sheet kết quả</a>`:''}${back}</div></div></div>`; return; }
+  if(!(user&&await user.canEdit())){ main.innerHTML=`<div class="card"><div class="body"><p>Chỉ chủ khảo sát mới xem được kết quả.</p>${back}</div></div>`; return; }
+  if(unsub) return drawResults();
+  const timer=setTimeout(()=>{ if(!rows.length&&view==='results') main.innerHTML='<div class="card"><div class="body">Chưa kết nối được tới dữ liệu, vui lòng đợi thêm…</div></div>'; },10000);
+  unsub=db.collection('responses').orderBy('createdAt','desc').limit(1000).onSnapshot(s=>{ if(!s.metadata.fromCache) clearTimeout(timer); rows=s.docs.map(d=>({id:d.id,...d.data()})); if(view==='results') drawResults(); },
+   e=>{ clearTimeout(timer); main.innerHTML='<div class="card"><div class="body msg">Không đọc được kết quả ('+esc(e.code)+').</div></div>'; });
+}
+const pct=(x,t)=>t?Math.round(x/t*100):0;
+const bars=(list,t)=>list.map(([k,c])=>`<div class="row"><span>${esc(k)}</span><span class="t"><i style="width:${pct(c,t)}%"></i></span><span class="v">${c} · ${pct(c,t)}%</span></div>`).join('');
+const texts=l=>l.length?`<ul class="texts">${l.map(x=>`<li><small>${esc(x.role||'')}</small>${esc(x.t)}</li>`).join('')}</ul>`:'';
+function summary(q){
+  const k='q'+q.n, got=rows.filter(r=>{const v=r.answers?.[k]; return Array.isArray(v)?v.length:v!==''&&v!=null;}), n=got.length;
+  const extra=rows.map(r=>({t:r.answers?.[k+'_d']||r.answers?.[k+'_note'],role:r.answers?.q1})).filter(x=>x.t);
+  let b='';
+  if(q.t==='single'||q.t==='multi') b=bars(q.o.map(o=>[o,got.filter(r=>[].concat(r.answers[k]).includes(o)).length]),n)+texts(extra);
+  else if(q.t==='scale'||q.t==='nps'){
+    const vals=got.map(r=>Number(r.answers[k])), avg=n?(vals.reduce((x,y)=>x+y,0)/n).toFixed(2).replace('.',','):'–', range=q.t==='nps'?[...Array(11).keys()]:[1,2,3,4,5];
+    b=`<p class="small">Trung bình <b>${avg}</b> / ${range[range.length-1]}</p>`;
+    if(q.t==='nps'&&n){const p=vals.filter(v=>v>=9).length,d=vals.filter(v=>v<=6).length; b+=`<p class="small">NPS <b>${Math.round((p-d)/n*100)}</b> · ủng hộ ${p}, trung lập ${n-p-d}, không ủng hộ ${d}</p>`;}
+    b+=bars(range.map(v=>[String(v),vals.filter(x=>x===v).length]),n)+texts(extra);
+  } else b=texts(got.map(r=>({t:r.answers[k],role:r.answers.q1})));
+  return `<div class="q"><p>Câu ${q.n}: ${esc(q.q)}</p><div class="hint">${n} câu trả lời</div>${b||'<p class="small">Chưa có câu trả lời.</p>'}</div>`;
+}
+function drawResults(){
+  const n=rows.length, a=k=>rows.map(r=>r.answers?.[k]).filter(v=>v!==''&&v!=null);
+  const nps=a('q29').map(Number), npsV=nps.length?Math.round((nps.filter(v=>v>=9).length-nps.filter(v=>v<=6).length)/nps.length*100):'–';
+  const ok=a('q13'), okP=ok.length?pct(ok.filter(v=>v==='Thành công').length,ok.length)+'%':'–';
+  const imgs=rows.reduce((s,r)=>s+(r.images?.length||0),0);
+  main.innerHTML=`<div class="card"><div class="hero" style="min-height:180px">${scene(3)}<div class="tx"><span class="kick">QUẢN TRỊ VIÊN</span><h1>Kết quả khảo sát LGBT</h1><p>Cập nhật trực tiếp khi có phiếu mới.</p></div></div><div class="body">
+   <div class="tools"><a class="btn" href="#">← Về phiếu</a><button class="btn pri" id="csv" type="button">Tải CSV</button><button class="btn" id="copy" type="button">Sao chép CSV</button><span class="small" id="csvMsg"></span></div>
+   <div class="kpis"><div class="kpi"><b>${n}</b><span>phiếu đã nhận</span></div><div class="kpi"><b>${npsV}</b><span>điểm NPS (câu 29)</span></div><div class="kpi"><b>${okP}</b><span>đặt hàng thành công (câu 13)</span></div><div class="kpi"><b>${imgs}</b><span>ảnh chụp lỗi</span></div></div>
+   ${n?Object.keys(SECS).map(s=>`<h3 class="rh">Phần ${s}: ${esc(SECS[s].t)}</h3>${Q.filter(q=>q.s===s).map(summary).join('')}`).join('')+`<h3 class="rh">Từng phiếu</h3>${rows.map(respHTML).join('')}`:'<p style="margin-top:20px">Chưa có phiếu nào. Khi có người gửi, kết quả sẽ hiện ở đây.</p>'}
+  </div></div>`;
+  main.querySelectorAll('img[data-src]').forEach(im=>{const r=rows.find(x=>x.id===im.dataset.r), s=r?.images?.[+im.dataset.src]; if(typeof s==='string'&&s.startsWith('data:image/')) im.src=s;});
+  $('csv').onclick=downloadCSV; $('copy').onclick=copyCSV;
+}
+function respHTML(r){
+  const an=r.answers||{};
+  return `<details class="resp"><summary>${esc(r.localTime||new Date(r.createdAt).toLocaleString('vi-VN'))} · ${esc(an.q1||'')}${an.q29!==undefined&&an.q29!==''?' · NPS '+esc(an.q29):''}</summary><dl>
+   ${Q.filter(q=>an['q'+q.n]!==undefined).map(q=>{const k='q'+q.n,v=an[k],x=[an[k+'_d'],an[k+'_note']].filter(Boolean).join(' · ');return `<dt>Câu ${q.n}: ${esc(q.q)}</dt><dd>${esc(Array.isArray(v)?v.join(', '):v)||'–'}${x?' — '+esc(x):''}</dd>`;}).join('')}
+   ${(r.images||[]).map((_,i)=>`<img data-r="${esc(r.id)}" data-src="${i}" alt="Ảnh chụp màn hình ${i+1}">`).join('')}</dl></details>`;
+}
+function csv(){
+  const head=['Thời gian','Múi giờ','Màn hình'], keys=[];
+  for(const q of Q){ head.push(`Câu ${q.n}: ${q.q}`); keys.push(['q'+q.n]); if(q.d||q.note){ head.push(`Câu ${q.n} (ghi chú)`); keys.push(['q'+q.n+'_d','q'+q.n+'_note']); } }
+  head.push('Số ảnh');
+  const cell=v=>{v=Array.isArray(v)?v.join('; '):String(v??''); if(/^[=+\-@]/.test(v)) v="'"+v; return '"'+v.replace(/"/g,'""')+'"';};
+  return '﻿'+[head.map(cell).join(',')].concat(rows.map(r=>[r.localTime,r.tz,r.screen].concat(keys.map(ks=>ks.map(k=>r.answers?.[k]).find(v=>v!==undefined&&v!=='')??''),[r.images?.length||0]).map(cell).join(','))).join('\r\n');
+}
+async function downloadCSV(){
+  const m=$('csvMsg'), d=new Date(), name=`khao-sat-lgbt-${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}.csv`;
+  try{ const dl=await claude.use('downloads'); if(!dl) throw 0; await dl.save({filename:name,data:csv()}); m.textContent='Đã tải '+name; }
+  catch(e){ m.textContent='Không tải được, hãy dùng “Sao chép CSV” rồi dán vào Google Sheets/Excel.'; }
+}
+async function copyCSV(){ const m=$('csvMsg'); try{ await navigator.clipboard.writeText(csv()); m.textContent='Đã sao chép, dán vào Google Sheets hoặc Excel.'; }catch(e){ m.textContent='Trình duyệt chặn sao chép.'; } }
+
+function render(){
+  if(location.hash==='#ket-qua') view='results';
+  $('nav').hidden=view!=='form'; $('mascot').hidden=view==='results'; $('foot').hidden=view==='form';
+  if(view==='home') home(); else if(view==='form') form(); else if(view==='done') done(); else results();
+  meter(); scrollTo(0,0);
+}
+addEventListener('hashchange',()=>{ view=location.hash==='#ket-qua'?'results':'home'; render(); });
+const root=document.documentElement;
+const applyTheme=()=>{ let t=null; try{ t=localStorage.getItem('lgbt-theme'); }catch(e){}
+  const dark = t ? t==='dark' : root.dataset.theme ? root.dataset.theme==='dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+  root.classList.toggle('dark',dark); };
+applyTheme();
+$('theme').onclick=()=>{ const on=root.classList.toggle('dark'); try{ localStorage.setItem('lgbt-theme',on?'dark':'light'); }catch(e){} };
+render();
+}
+</script>
+</body>
+</html>
