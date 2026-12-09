@@ -1,12 +1,45 @@
 // Lưu phiếu theo từng lượt: mỗi lần bấm "Tiếp tục" lưu bản dở dang, lần gửi cuối đánh dấu hoàn thành. Sửa lại thì cập nhật đúng phiếu đó.
-const { hasRedis, redis, readBody, geo, cleanDevice, overLimit, ID_RE, str, RESP } = require('./_lib');
+const { hasRedis, redis, readBody, geo, cleanDevice, overLimit, badRequestSource, ID_RE, str, RESP } = require('./_lib');
+const SCHEMA = require('./_schema');
 
 const MAX_RESPONSES = 15000; // chặn đầy kho miễn phí (Upstash Free 250 MB)
+const NEW_PER_HOUR = 40;      // số phiếu mới tối đa mỗi giờ từ một mạng (đủ cho một lớp học dùng chung wifi)
+const SELLER = ['Người bán', 'Cả hai'];
+
+// Chỉ giữ đáp án đúng kiểu và nằm trong danh sách lựa chọn của từng câu.
+function cleanAnswers(input) {
+  const out = {};
+  for (const [k, q] of Object.entries(SCHEMA)) {
+    const v = input[k];
+    if (v === undefined || v === null || v === '') continue;
+    if (q.t === 'single' || q.t === 'select') { if (typeof v === 'string' && q.o.includes(v)) out[k] = v; }
+    else if (q.t === 'multi') { if (Array.isArray(v)) { const l = [...new Set(v.filter(x => typeof x === 'string' && q.o.includes(x)))]; if (l.length) out[k] = l; } }
+    else if (q.t === 'scale') { if (Number.isInteger(v) && v >= 1 && v <= 5) out[k] = v; }
+    else if (q.t === 'nps') { if (Number.isInteger(v) && v >= 0 && v <= 10) out[k] = v; }
+    else if (typeof v === 'string' && v.trim()) out[k] = str(v.trim(), q.t === 'long' ? 4000 : 500);
+    if (q.d && out[k] === q.d && typeof input[k + '_d'] === 'string' && input[k + '_d'].trim()) out[k + '_d'] = str(input[k + '_d'].trim(), 1500);
+    if (q.note && out[k] !== undefined && typeof input[k + '_note'] === 'string' && input[k + '_note'].trim()) out[k + '_note'] = str(input[k + '_note'].trim(), 500);
+  }
+  return out;
+}
+// Phiếu "hoàn thành" phải có đủ các câu bắt buộc đang hiện với người đó.
+function missingRequired(a) {
+  const miss = [];
+  for (const [k, q] of Object.entries(SCHEMA)) {
+    if (q.s === 'G' && !SELLER.includes(a.q1)) continue;
+    if (k === 'q14' && a.q13 !== 'Thử nhưng không được') continue;
+    if (a[k] === undefined) miss.push(k);
+    else if (q.d && a[k] === q.d && a[k + '_d'] === undefined) miss.push(k + '_d');
+    else if (q.note && a[k + '_note'] === undefined) miss.push(k + '_note');
+  }
+  return miss;
+}
 
 module.exports = async (req, res) => {
   if (req.method !== 'POST') { res.setHeader('Allow', 'POST'); res.status(405).json({ error: 'method_not_allowed' }); return; }
   if (!hasRedis()) { res.status(503).json({ error: 'not_configured' }); return; }
   res.setHeader('Cache-Control', 'no-store');
+  if (badRequestSource(req)) { res.status(403).json({ error: 'forbidden' }); return; }
   if (await overLimit(req, 'submit', 600, 600)) { res.status(429).json({ error: 'rate_limited' }); return; }
   const d = readBody(req);
   if (!d || !ID_RE.test(String(d.id || ''))) { res.status(400).json({ error: 'bad_request' }); return; }
@@ -17,17 +50,16 @@ module.exports = async (req, res) => {
     return;
   }
   if (typeof d.answers !== 'object' || d.answers === null || Array.isArray(d.answers)) { res.status(400).json({ error: 'bad_request' }); return; }
-  const answers = {};
-  for (const [k, v] of Object.entries(d.answers).slice(0, 120)) {
-    if (!/^(q\d{1,2}|age|born)(_d|_note)?$/.test(k)) continue; // chỉ nhận mã câu hỏi hợp lệ
-    if (typeof v === 'number') { if (Number.isInteger(v) && v >= 0 && v <= 10) answers[k] = v; continue; }
-    answers[k] = Array.isArray(v) ? v.slice(0, 20).map(x => str(x, 200)) : str(v, 4000);
-  }
+  const answers = cleanAnswers(d.answers);
+  if (d.status === 'complete') { const m = missingRequired(answers); if (m.length) { res.status(422).json({ error: 'incomplete', missing: m.slice(0, 10) }); return; } }
   try {
     const now = Date.now();
     const old = await redis(['HGET', RESP, d.id]);
     let r = null; try { r = old ? JSON.parse(old) : null; } catch (e) { r = null; }
-    if (!r && Number(await redis(['HLEN', RESP])) >= MAX_RESPONSES) { res.status(507).json({ error: 'full' }); return; }
+    if (!r) {
+      if (await overLimit(req, 'newresp', NEW_PER_HOUR, 3600)) { res.status(429).json({ error: 'rate_limited' }); return; }
+      if (Number(await redis(['HLEN', RESP])) >= MAX_RESPONSES) { res.status(507).json({ error: 'full' }); return; }
+    }
     const complete = d.status === 'complete';
     const started = Number(d.startedAt);
     r = r || { id: d.id, startedAt: started > now - 30 * 864e5 && started <= now ? started : now, edits: 0, images: [] };

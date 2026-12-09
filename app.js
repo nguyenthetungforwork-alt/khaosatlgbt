@@ -313,6 +313,8 @@ async function loadAdmin(){
     if(!r.ok) throw 0;
     const j=await r.json(); ADM.resp=Array.isArray(j.responses)?j.responses:[]; ADM.visits=Array.isArray(j.visits)?j.visits:[];
     ADM.resp.sort((a,b)=>(b.updatedAt||0)-(a.updatedAt||0));
+    const ipN=new Map(); ADM.resp.forEach(r=>{ const h=r.geo?.ipHash; if(h) ipN.set(h,(ipN.get(h)||0)+1); });
+    ADM.resp.forEach(r=>{ const w=[]; if(r.status==='complete'&&r.durationSec>0&&r.durationSec<60) w.push('làm xong dưới 1 phút'); const n=ipN.get(r.geo?.ipHash)||0; if(n>5) w.push(n+' phiếu cùng một mạng'); r._sus=w; });
     try{ sessionStorage.setItem('lgbt-admin',ADM.key); }catch(e){}
     drawAdmin();
   }catch(e){ adminGate('Không tải được dữ liệu, thử lại sau ít phút.'); }
@@ -375,6 +377,7 @@ function pOverview(R){
   if(part.length) ins.push(`${part.length} người bỏ dở giữa chừng. Phần bỏ nhiều nhất xem ở biểu đồ “Đi tới phần”.`);
   return `<div class="kpis">
    <div class="kpi"><b>${ADM.visits.length}</b><span>thiết bị đã truy cập</span></div>
+   <div class="kpi c"><b>${all.filter(r=>r._sus?.length).length}</b><span>phiếu đáng ngờ (xem tab Danh sách phiếu)</span></div>
    <div class="kpi"><b>${all.length}</b><span>lượt bắt đầu trả lời</span></div>
    <div class="kpi"><b>${comp.length}</b><span>phiếu hoàn thành</span></div>
    <div class="kpi c"><b>${pct(comp.length,all.length)}%</b><span>tỉ lệ hoàn thành</span></div>
@@ -446,7 +449,7 @@ function pDevices(){
 }
 function pList(R){
   return `<p class="small" style="margin-top:12px">${R.length} phiếu theo bộ lọc. Bấm vào một phiếu để xem chi tiết.</p>${R.map(r=>{const a=r.answers||{}, d=r.device||{}, g=r.geo||{};
-   return `<details class="resp"><summary><span class="pill${r.status==='complete'?'':' p'}">${r.status==='complete'?'Hoàn thành':'Dở dang · phần '+(r.reached||0)}</span> ${esc(dstr(r.updatedAt))} · ${esc(a.q1||'?')} · ${esc(a.age||'?')} · ${esc(a.born||'?')}${filled(a.q29)?' · NPS '+esc(a.q29):''}${r.edits?` · sửa ${r.edits} lần`:''}</summary>
+   return `<details class="resp"><summary>${r._sus?.length?`<span class="pill p" title="${esc(r._sus.join(', '))}">⚠ Đáng ngờ: ${esc(r._sus.join(', '))}</span>`:''}<span class="pill${r.status==='complete'?'':' p'}">${r.status==='complete'?'Hoàn thành':'Dở dang · phần '+(r.reached||0)}</span> ${esc(dstr(r.updatedAt))} · ${esc(a.q1||'?')} · ${esc(a.age||'?')} · ${esc(a.born||'?')}${filled(a.q29)?' · NPS '+esc(a.q29):''}${r.edits?` · sửa ${r.edits} lần`:''}</summary>
     <p class="small">Bắt đầu ${esc(dstr(r.startedAt))}${r.durationSec?` · làm trong ${Math.round(r.durationSec/60)} phút`:''} · ${esc([d.type,d.os,d.browser,d.screen].filter(Boolean).join(' · '))} · ${esc([g.city,g.region,g.country].filter(Boolean).join(', ')||'Không rõ khu vực')}</p>
     <dl>${Q.filter(q=>a[q.k]!==undefined).map(q=>`<dt>${q.n}. ${esc(q.q)}</dt><dd>${esc(show(q,a))}</dd>`).join('')}</dl>
     ${r.imgCount?`<div class="imgs" data-r="${esc(r.id)}"><p class="small">Có ${r.imgCount} ảnh chụp màn hình, đang tải…</p></div>`:''}
@@ -468,9 +471,9 @@ const cell=v=>{ v=Array.isArray(v)?v.join('; '):String(v??''); if(/^[=+\-@\t\r]/
 function csvResp(R){
   const head=['Mã phiếu','Trạng thái','Bắt đầu','Cập nhật','Thời gian làm (phút)','Số lần sửa','Đã qua phần'], keys=[];
   for(const q of Q){ head.push(`${q.n}. ${q.q}`); keys.push(q.k); if(q.d){ head.push(`${q.n}. (mô tả)`); keys.push(q.k+'_d'); } if(q.note){ head.push(`${q.n}. (ghi chú)`); keys.push(q.k+'_note'); } }
-  head.push('Ngôn ngữ phiếu','Loại máy','Hệ điều hành','Trình duyệt','Màn hình','Ngôn ngữ','Múi giờ','Mạng','Quốc gia','Tỉnh/vùng','Thành phố','Số ảnh');
+  head.push('Đáng ngờ','Ngôn ngữ phiếu','Loại máy','Hệ điều hành','Trình duyệt','Màn hình','Ngôn ngữ','Múi giờ','Mạng','Quốc gia','Tỉnh/vùng','Thành phố','Số ảnh');
   const lines=R.map(r=>{const d=r.device||{}, g=r.geo||{}; return [r.id,r.status==='complete'?'Hoàn thành':'Dở dang',dstr(r.startedAt),dstr(r.updatedAt),r.durationSec?Math.round(r.durationSec/6)/10:'',r.edits||0,r.reached||0]
-    .concat(keys.map(k=>r.answers?.[k]??''),[LNAME[r.lang||'vi']||r.lang,d.type,d.os,d.browser,d.screen,d.lang,d.tz,d.net,g.country,g.region,g.city,r.imgCount||0]).map(cell).join(',');});
+    .concat(keys.map(k=>r.answers?.[k]??''),[(r._sus||[]).join('; '),LNAME[r.lang||'vi']||r.lang,d.type,d.os,d.browser,d.screen,d.lang,d.tz,d.net,g.country,g.region,g.city,r.imgCount||0]).map(cell).join(',');});
   return '﻿'+[head.map(cell).join(',')].concat(lines).join('\r\n');
 }
 function csvVisits(){
@@ -567,7 +570,7 @@ addEventListener('resize',layoutMascot);
 function applyLang(){
   document.documentElement.lang=LANG==='zh'?'zh-Hans':LANG;
   $('lang').value=LANG; $('tTag').textContent=tr('tag'); $('tSub').textContent=tr('sub'); $('tProg').textContent=tr('prog');
-  $('theme').setAttribute('aria-label',tr('theme')); $('tFoot').textContent=tr('foot'); $('tAdm').textContent=tr('admin'); $('tPh').textContent=tr('photos'); $('tTerms').textContent=tr('terms'); $('tPriv').textContent=tr('privacyL');
+  $('theme').setAttribute('aria-label',tr('theme')); $('tFoot').textContent=tr('foot'); $('tAdm').textContent=tr('admin'); $('tPh').textContent=tr('photos'); $('tTerms').textContent=tr('terms'); $('tSite').textContent=tr('site'); $('tPriv').textContent=tr('privacyL');
   MB.setAttribute('aria-label',tr('mascot')); MB.title=tr('mascot');
 }
 $('lang').onchange=e=>{ LANG=e.target.value; try{ localStorage.setItem('lgbt-lang',LANG); }catch(_){} applyLang(); const y=scrollY; render(); scrollTo(0,y); };

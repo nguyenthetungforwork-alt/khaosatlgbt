@@ -65,6 +65,15 @@ function isAdmin(key) {
   return same(h, ADMIN_HASH);
 }
 
+// Chặn gửi từ trang web khác (form ẩn, CSRF): yêu cầu JSON và cùng nguồn gốc với trang khảo sát.
+function badRequestSource(req) {
+  const h = req.headers || {};
+  if (!/^application\/json\b/i.test(String(h['content-type'] || ''))) return true;
+  const origin = String(h.origin || '');
+  if (!origin) return false; // công cụ không phải trình duyệt; vẫn bị giới hạn tần suất
+  try { return new URL(origin).host !== String(h['x-forwarded-host'] || h.host || ''); } catch (e) { return true; }
+}
+
 // Giới hạn số lần gọi theo mạng (mã băm IP) trong một khoảng thời gian. Lỗi kho thì cho qua.
 async function overLimit(req, bucket, max, windowSec) {
   const id = geo(req).ipHash || 'none';
@@ -76,4 +85,4 @@ async function overLimit(req, bucket, max, windowSec) {
   } catch (e) { return false; }
 }
 
-module.exports = { hasRedis, redis, readBody, geo, cleanDevice, same, isAdmin, overLimit, ID_RE, str, RESP, VISIT };
+module.exports = { hasRedis, redis, readBody, geo, cleanDevice, same, isAdmin, overLimit, badRequestSource, ID_RE, str, RESP, VISIT };

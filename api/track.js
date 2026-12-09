@@ -1,5 +1,5 @@
 // Ghi nhận mỗi lượt truy cập: thiết bị, trình duyệt, khu vực gần đúng.
-const { hasRedis, redis, readBody, geo, cleanDevice, overLimit, ID_RE, str, VISIT } = require('./_lib');
+const { hasRedis, redis, readBody, geo, cleanDevice, overLimit, badRequestSource, ID_RE, str, VISIT } = require('./_lib');
 
 const MAX_VISITS = 50000;
 
@@ -7,7 +7,8 @@ module.exports = async (req, res) => {
   if (req.method !== 'POST') { res.setHeader('Allow', 'POST'); res.status(405).json({ error: 'method_not_allowed' }); return; }
   if (!hasRedis()) { res.status(503).json({ error: 'not_configured' }); return; }
   res.setHeader('Cache-Control', 'no-store');
-  if (await overLimit(req, 'track', 300, 600)) { res.status(429).json({ error: 'rate_limited' }); return; }
+  if (badRequestSource(req)) { res.status(403).json({ error: 'forbidden' }); return; }
+  if (await overLimit(req, 'track', 120, 600)) { res.status(429).json({ error: 'rate_limited' }); return; }
   const d = readBody(req);
   if (!d || !ID_RE.test(String(d.vid || ''))) { res.status(400).json({ error: 'bad_request' }); return; }
   try {

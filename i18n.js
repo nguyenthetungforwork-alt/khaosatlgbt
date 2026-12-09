@@ -198,6 +198,7 @@ window.I18N.POL = {
 <h3>9. 政策变更</h3><p>本政策如有更新，将在本页公布并注明更新日期。</p>`]
 };
 Object.assign(window.I18N.UI, {
+ site:['Page để khảo sát','Site being surveyed','调查对象网站'],
  terms:['Điều khoản sử dụng','Terms of Use','使用条款'],
  privacyL:['Chính sách bảo mật','Privacy Policy','隐私政策'],
  consent:['Bấm “Bắt đầu khảo sát” nghĩa là bạn đồng ý với <a href="#dieu-khoan">Điều khoản sử dụng</a> và <a href="#bao-mat">Chính sách bảo mật</a>.','By tapping “Start the survey” you agree to the <a href="#dieu-khoan">Terms of Use</a> and <a href="#bao-mat">Privacy Policy</a>.','点击“开始答题”即表示您同意<a href="#dieu-khoan">使用条款</a>和<a href="#bao-mat">隐私政策</a>。'],
