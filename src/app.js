@@ -548,6 +548,14 @@ function render(){
   if(!adm) meter(); scrollTo(0,0); if(typeof layoutMascot==='function') try{ layoutMascot(); }catch(e){}
 }
 addEventListener('hashchange',render);
+/* logo: hiệu ứng xoay rồi về trang chào (câu trả lời vẫn được giữ) */
+$('brand').onclick=e=>{ e.preventDefault();
+  const l=$('logo'), w=l.parentNode; l.classList.remove('spin'); w.classList.remove('ping'); void l.offsetWidth; l.classList.add('spin'); w.classList.add('ping');
+  setTimeout(()=>{ l.classList.remove('spin'); w.classList.remove('ping'); },850);
+  if(view==='form'||view==='review') flush();
+  if(location.hash&&location.hash!=='#'){ view='home'; history.pushState('',document.title,location.pathname+location.search); }
+  view='home'; render(); try{ scrollTo({top:0,behavior:'smooth'}); }catch(_){ scrollTo(0,0); }
+};
 
 /* ===== linh vật: kéo thả + cổ vũ ===== */
 const M=$('mascot'), MB=$('mbody'), BUB=$('bub'), RM=matchMedia('(prefers-reduced-motion: reduce)');
@@ -593,7 +601,7 @@ addEventListener('resize',layoutMascot);
 function applyLang(){
   document.documentElement.lang=LANG==='zh'?'zh-Hans':LANG; document.title=tr('title');
   $('lang').value=LANG; $('tTag').textContent=tr('tag'); $('tSub').textContent=tr('sub'); $('tProg').textContent=tr('prog');
-  $('theme').setAttribute('aria-label',tr('theme')); $('tFoot').textContent=tr('foot'); $('tAdm').textContent=tr('admin'); $('tPh').textContent=tr('photos'); $('tTerms').textContent=tr('terms'); $('tSite').textContent=tr('site'); $('tSec').textContent=tr('secTerms'); $('tNo')&&($('tNo').textContent=tr('noscript')); $('tPriv').textContent=tr('privacyL');
+  $('theme').setAttribute('aria-label',tr('theme')); $('tFoot').textContent=tr('foot'); $('tAdm').textContent=tr('admin'); $('tPh').textContent=tr('photos'); $('tTerms').textContent=tr('terms'); $('brand').setAttribute('aria-label',tr('toHome')); $('tSite').textContent=tr('site'); $('tSec').textContent=tr('secTerms'); $('tNo')&&($('tNo').textContent=tr('noscript')); $('tPriv').textContent=tr('privacyL');
   MB.setAttribute('aria-label',tr('mascot')); MB.title=tr('mascot');
 }
 $('lang').onchange=e=>{ LANG=e.target.value; try{ localStorage.setItem('lgbt-lang',LANG); }catch(_){} applyLang(); const y=scrollY; render(); scrollTo(0,y); };

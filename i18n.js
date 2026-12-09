@@ -200,6 +200,7 @@ window.I18N.POL = {
 };
 Object.assign(window.I18N.UI, {
  optional:['Không bắt buộc','Optional','选填'],
+ toHome:['Về trang chào','Back to the welcome page','返回首页'],
  required:['Bắt buộc','Required','必答'],
  legend:['Câu có dấu * là bắt buộc. Câu ghi “Không bắt buộc” có thể bỏ trống.','Questions marked * are required. Questions marked “Optional” can be left blank.','带 * 的题目为必答，标注“选填”的题目可以留空。'],
  saveWait:['Đang chờ lưu…','Waiting to save…','等待保存……'],

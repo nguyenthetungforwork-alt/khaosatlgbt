@@ -988,6 +988,31 @@
             catch (e) { }
     }
     addEventListener('hashchange', render);
+    /* logo: hiệu ứng xoay rồi về trang chào (câu trả lời vẫn được giữ) */
+    $('brand').onclick = e => {
+        e.preventDefault();
+        const l = $('logo'), w = l.parentNode;
+        l.classList.remove('spin');
+        w.classList.remove('ping');
+        void l.offsetWidth;
+        l.classList.add('spin');
+        w.classList.add('ping');
+        setTimeout(() => { l.classList.remove('spin'); w.classList.remove('ping'); }, 850);
+        if (view === 'form' || view === 'review')
+            flush();
+        if (location.hash && location.hash !== '#') {
+            view = 'home';
+            history.pushState('', document.title, location.pathname + location.search);
+        }
+        view = 'home';
+        render();
+        try {
+            scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        catch (_) {
+            scrollTo(0, 0);
+        }
+    };
     /* ===== linh vật: kéo thả + cổ vũ ===== */
     const M = $('mascot'), MB = $('mbody'), BUB = $('bub'), RM = matchMedia('(prefers-reduced-motion: reduce)');
     let bubT = 0, drag = null;
@@ -1134,6 +1159,7 @@
         $('tAdm').textContent = tr('admin');
         $('tPh').textContent = tr('photos');
         $('tTerms').textContent = tr('terms');
+        $('brand').setAttribute('aria-label', tr('toHome'));
         $('tSite').textContent = tr('site');
         $('tSec').textContent = tr('secTerms');
         $('tNo') && ($('tNo').textContent = tr('noscript'));
