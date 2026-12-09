@@ -3,7 +3,7 @@ const { hasRedis, redis, readBody, geo, cleanDevice, overLimit, badRequestSource
 const SCHEMA = require('./_schema');
 
 const MAX_RESPONSES = 15000; // chặn đầy kho miễn phí (Upstash Free 250 MB)
-const NEW_PER_HOUR = 40;      // số phiếu mới tối đa mỗi giờ từ một mạng (đủ cho một lớp học dùng chung wifi)
+const NEW_PER_HOUR = 200;     // số phiếu mới tối đa mỗi giờ từ một mạng (mạng di động dùng chung IP cho nhiều người)
 const SELLER = ['Người bán', 'Cả hai'];
 
 // Chỉ giữ đáp án đúng kiểu và nằm trong danh sách lựa chọn của từng câu.
@@ -11,8 +11,8 @@ function cleanAnswers(input) {
   const out = {};
   for (const [k, q] of Object.entries(SCHEMA)) {
     const v = input[k];
-    if (v === undefined || v === null || v === '') continue;
-    if (q.t === 'single' || q.t === 'select') { if (typeof v === 'string' && q.o.includes(v)) out[k] = v; }
+    if (v === undefined || v === null || v === '') { /* bỏ trống */ }
+    else if (q.t === 'single' || q.t === 'select') { if (typeof v === 'string' && q.o.includes(v)) out[k] = v; }
     else if (q.t === 'multi') { if (Array.isArray(v)) { const l = [...new Set(v.filter(x => typeof x === 'string' && q.o.includes(x)))]; if (l.length) out[k] = l; } }
     else if (q.t === 'scale') { if (Number.isInteger(v) && v >= 1 && v <= 5) out[k] = v; }
     else if (q.t === 'nps') { if (Number.isInteger(v) && v >= 0 && v <= 10) out[k] = v; }
@@ -28,9 +28,9 @@ function missingRequired(a) {
   for (const [k, q] of Object.entries(SCHEMA)) {
     if (q.s === 'G' && !SELLER.includes(a.q1)) continue;
     if (k === 'q14' && a.q13 !== 'Thử nhưng không được') continue;
-    if (a[k] === undefined) miss.push(k);
+    if (a[k] === undefined) { if (!q.opt) miss.push(k); }
     else if (q.d && a[k] === q.d && a[k + '_d'] === undefined) miss.push(k + '_d');
-    else if (q.note && a[k + '_note'] === undefined) miss.push(k + '_note');
+    else if (q.note && !q.noteOpt && a[k + '_note'] === undefined) miss.push(k + '_note');
   }
   return miss;
 }
@@ -40,7 +40,7 @@ module.exports = async (req, res) => {
   if (!hasRedis()) { res.status(503).json({ error: 'not_configured' }); return; }
   res.setHeader('Cache-Control', 'no-store');
   if (badRequestSource(req)) { res.status(403).json({ error: 'forbidden' }); return; }
-  if (await overLimit(req, 'submit', 600, 600)) { res.status(429).json({ error: 'rate_limited' }); return; }
+  if (await overLimit(req, 'submit', 1500, 600)) { res.status(429).json({ error: 'rate_limited' }); return; }
   const d = readBody(req);
   if (!d || !ID_RE.test(String(d.id || ''))) { res.status(400).json({ error: 'bad_request' }); return; }
   // Người trả lời rút lại phiếu: chỉ người giữ mã phiếu (lưu trên máy họ) mới xoá được.

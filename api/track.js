@@ -8,7 +8,7 @@ module.exports = async (req, res) => {
   if (!hasRedis()) { res.status(503).json({ error: 'not_configured' }); return; }
   res.setHeader('Cache-Control', 'no-store');
   if (badRequestSource(req)) { res.status(403).json({ error: 'forbidden' }); return; }
-  if (await overLimit(req, 'track', 120, 600)) { res.status(429).json({ error: 'rate_limited' }); return; }
+  if (await overLimit(req, 'track', 300, 600)) { res.status(429).json({ error: 'rate_limited' }); return; }
   const d = readBody(req);
   if (!d || !ID_RE.test(String(d.vid || ''))) { res.status(400).json({ error: 'bad_request' }); return; }
   try {

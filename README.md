@@ -35,3 +35,10 @@ Website khảo sát trải nghiệm trên sàn gốm Bát Tràng [lgbt-nine.verc
 - Ảnh chỉ nhận JPEG base64 dưới 160 KB, tối đa 2 ảnh mỗi phiếu; danh sách tổng không kèm ảnh, ảnh tải riêng khi mở phiếu.
 - Header bảo mật trong `vercel.json`: CSP (không cho chạy mã nhúng lạ), chặn nhúng trang vào iframe, nosniff, Referrer-Policy, Permissions-Policy.
 - Không lưu IP gốc, chỉ lưu mã băm.
+
+## Sửa mã
+
+- Sửa `src/app.js` (mã gốc), rồi chạy `node tools/build.js` để sinh `app.js` (bản dịch ES2017 cho trình duyệt đời cũ) và `api/_schema.js` (danh sách đáp án hợp lệ cho máy chủ). Commit cả ba tệp.
+- Câu không bắt buộc: các câu tự luận 12, 27, 30, 32 (`opt:1`) và ghi chú của câu 17, 29 (`note.opt`). Mọi câu chọn đáp án, thang điểm, tuổi, nơi sinh và phần mô tả khi chọn “Có/Khác” là bắt buộc.
+- Phiếu tự lưu lên máy chủ 2,5 giây sau mỗi thay đổi, khi bấm Tiếp tục và khi rời trang; mất mạng thì giữ trên máy và tự gửi lại.
+- Máy chủ và kho dữ liệu đặt tại vùng iad1 (Hoa Kỳ).

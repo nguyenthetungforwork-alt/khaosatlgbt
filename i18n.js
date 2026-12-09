@@ -2,17 +2,18 @@
 window.I18N = {
 UI: {
  tag:['Khảo sát','Survey','问卷'],
- sub:['Trải nghiệm sàn gốm Bát Tràng trực tuyến','Bát Tràng online ceramics marketplace','八场陶瓷在线商城体验'],
+ sub:['Phiếu khảo sát trải nghiệm người dùng Web LGBT lần 1','LGBT Website User Experience Survey, Round 1','LGBT 网站用户体验调查问卷（第一轮）'],
+ title:['Phiếu khảo sát trải nghiệm người dùng Web LGBT lần 1','LGBT Website User Experience Survey, Round 1','LGBT 网站用户体验调查问卷（第一轮）'],
  prog:['Tiến độ: ','Progress: ','进度：'],
  theme:['Đổi giao diện sáng/tối','Toggle light/dark mode','切换浅色/深色模式'],
  lang:['Ngôn ngữ','Language','语言'],
- kick:['KHẢO SÁT NGƯỜI DÙNG LGBT','LGBT USER SURVEY','LGBT 用户调查'],
- h1:['Góp ý trải nghiệm mua bán gốm trên LGBT','Tell us about buying and selling ceramics on LGBT','分享您在 LGBT 买卖陶瓷的体验'],
+ kick:['PHIẾU KHẢO SÁT · LẦN 1','SURVEY · ROUND 1','调查问卷 · 第一轮'],
+ h1:['Phiếu khảo sát trải nghiệm người dùng Web LGBT lần 1','LGBT Website User Experience Survey, Round 1','LGBT 网站用户体验调查问卷（第一轮）'],
  lead:['Sàn gốm Bát Tràng trực tuyến · Vietnamese Kiln, Global Trust. Ý kiến của bạn giúp chúng tôi sửa lỗi và làm trang dễ dùng hơn.','Bát Tràng online ceramics marketplace · Vietnamese Kiln, Global Trust. Your feedback helps us fix bugs and make the site easier to use.','八场陶瓷在线商城 · Vietnamese Kiln, Global Trust。您的意见能帮助我们修复问题，让网站更好用。'],
  hello:['Kính chào Quý anh/chị & Bạn đọc!','Hello and welcome!','您好，欢迎参与！'],
- intro:['Bài khảo sát này thu thập trải nghiệm thực tế của bạn trên <b>lgbt-nine.vercel.app</b>: giao diện, tìm sản phẩm, đặt hàng, đăng nhập và trợ lý AI. Mỗi phần cần trả lời đủ các câu trước khi sang phần tiếp theo, và bạn có thể xem lại, sửa trước khi gửi.','This survey collects your real experience on <b>lgbt-nine.vercel.app</b>: the interface, finding products, ordering, signing in and the AI assistant. Each part needs every question answered before you move on, and you can review and edit before submitting.','本问卷收集您在 <b>lgbt-nine.vercel.app</b> 上的真实体验：界面、查找商品、下单、登录和 AI 助手。每个部分需答完所有题目才能进入下一部分，提交前可以检查和修改。'],
+ intro:['Bài khảo sát này thu thập trải nghiệm thực tế của bạn trên <b>lgbt-nine.vercel.app</b>: giao diện, tìm sản phẩm, đặt hàng, đăng nhập và trợ lý AI. Câu có dấu <b>*</b> là bắt buộc; câu ghi “Không bắt buộc” có thể bỏ trống. Câu trả lời được tự lưu liên tục, kể cả khi mạng chập chờn, và bạn có thể xem lại, sửa trước khi gửi.','This survey collects your real experience on <b>lgbt-nine.vercel.app</b>: the interface, finding products, ordering, signing in and the AI assistant. Questions marked <b>*</b> are required; questions marked “Optional” can be left blank. Your answers are saved continuously, even on a patchy connection, and you can review and edit before submitting.','本问卷收集您在 <b>lgbt-nine.vercel.app</b> 上的真实体验：界面、查找商品、下单、登录和 AI 助手。带 <b>*</b> 的题目为必答，标注“选填”的题目可以留空。答案会持续自动保存，即使网络不稳定也不会丢失，提交前可以检查和修改。'],
  f1:['Khoảng 8 phút','About 8 minutes','约 8 分钟'],
- f1s:['{n} câu, chia 8 phần ngắn','{n} questions in 8 short parts','{n} 道题，分 8 个小部分'],
+ f1s:['{n} câu, chia 8 phần ngắn, 4 câu không bắt buộc','{n} questions in 8 short parts, 4 optional','{n} 道题，分 8 个小部分，其中 4 道选填'],
  f2:['Sửa được câu trả lời','Edit your answers','可以修改答案'],
  f2s:['Xem lại và sửa trước hoặc sau khi gửi','Review and edit before or after submitting','提交前后都能检查和修改'],
  f3:['Gửi ảnh lỗi','Send error screenshots','上传错误截图'],
@@ -57,7 +58,7 @@ UI: {
  dP:['Câu trả lời đã được lưu. Bạn có thể quay lại sửa bất cứ lúc nào trên thiết bị này.','Your answers are saved. You can come back and edit them any time on this device.','您的答案已保存，可随时在本设备上返回修改。'],
  dBack:['Quay lại trang LGBT','Back to LGBT','返回 LGBT'],
  dEdit:['Sửa câu trả lời','Edit answers','修改答案'],
- foot:['Khảo sát trải nghiệm người dùng','User experience survey','用户体验调查'],
+ foot:['Phiếu khảo sát trải nghiệm người dùng Web LGBT lần 1','LGBT Website User Experience Survey, Round 1','LGBT 网站用户体验调查问卷（第一轮）'],
  admin:['Quản trị viên','Admin','管理员'],
  photos:['Ảnh thật','Photos','图片'],
  mascot:['Bình Gốm cổ vũ: bấm để được cổ vũ, kéo để di chuyển','Cheering pot: tap for a cheer, drag to move','陶罐加油员：点击加油，拖动可移动'],
@@ -106,12 +107,12 @@ Q: {
  q7:{en:{q:'On your phone, is anything misaligned, overlapping or hard to tap?',o:['Yes','No'],d:'Where? (which page, which button, which phone)'},zh:{q:'在手机上，有没有错位、文字重叠或难以点击的地方？',o:['有','没有'],d:'在哪里？（哪个页面、哪个按钮、什么手机）'}},
  q8:{en:{q:'Was it easy to find the ceramic piece you wanted?',lo:'Very hard',hi:'Very easy'},zh:{q:'找到您想要的陶瓷商品容易吗？',lo:'很难',hi:'很容易'}},
  q9:{en:{q:'Does the product page give you enough to decide (photos, size, glaze, artisan, price)?',lo:'Lacks a lot',hi:'Very complete'},zh:{q:'商品页面的信息是否足以让您决定购买（图片、尺寸、釉色、工匠、价格）？',lo:'缺很多',hi:'非常完整'}},
- q10:{en:{q:'What other product information would you like to see?',ph:'E.g. real photos held in hand, care instructions… (if nothing, write “None”)'},zh:{q:'您还希望看到哪些商品信息？',ph:'例如：拿在手上的实拍图、保养方法……（没有请填“无”）'}},
+ q10:{en:{q:'What other product information would you like to see?',ph:'E.g. real photos held in hand, care instructions…'},zh:{q:'您还希望看到哪些商品信息？',ph:'例如：拿在手上的实拍图、保养方法……'}},
  q11:{en:{q:'Are prices shown in your currency clear and easy to understand?',lo:'Very confusing',hi:'Very clear'},zh:{q:'以您的货币显示的价格清楚易懂吗？',lo:'很难懂',hi:'非常清楚'}},
  q12:{en:{q:'Is it easy to add several items to the cart and change quantities?',lo:'Very hard',hi:'Very easy'},zh:{q:'把多件商品加入购物车并修改数量容易吗？',lo:'很难',hi:'很容易'}},
  q13:{en:{q:'Have you placed an order successfully?',o:['Successfully','Tried but failed','Haven’t tried']},zh:{q:'您成功下过单吗？',o:['成功','尝试过但没成功','还没试过']}},
  q14:{en:{q:'If you couldn’t order, at which step did it fail?',o:['Adding to cart','Entering the address','Choosing shipping','Payment','Order confirmation','Other'],d:'Which step?'},zh:{q:'如果下单失败，问题出在哪一步？',o:['加入购物车','填写地址','选择配送','付款','确认订单','其他'],d:'哪一步？'}},
- q15:{en:{q:'How did you pay, and did you have any trouble?',o:['Cash on delivery','VietQR bank transfer'],nl:'Any trouble you had while paying',np:'E.g. the QR code would not scan… (if nothing, write “None”)'},zh:{q:'您用什么方式付款？是否遇到困难？',o:['货到付款','VietQR 银行转账'],nl:'付款时遇到的困难',np:'例如：二维码扫不了……（没有请填“无”）'}},
+ q15:{en:{q:'How did you pay, and did you have any trouble?',o:['Cash on delivery','VietQR bank transfer'],nl:'Any trouble you had while paying',np:'E.g. the QR code would not scan…'},zh:{q:'您用什么方式付款？是否遇到困难？',o:['货到付款','VietQR 银行转账'],nl:'付款时遇到的困难',np:'例如：二维码扫不了……'}},
  q16:{en:{q:'Were the shipping fee and total what you expected?',o:['As expected','Higher','Not sure']},zh:{q:'运费和总金额符合您的预期吗？',o:['符合','更高','不清楚']}},
  q17:{en:{q:'How do you sign in?',o:['Email + password','Google','Facebook']},zh:{q:'您用什么方式登录？',o:['邮箱 + 密码','Google','Facebook']}},
  q18:{en:{q:'Did you hit any errors when signing up or signing in?',o:['Yes','No'],d:'Describe the error you saw'},zh:{q:'注册或登录时遇到过错误吗？',o:['有','没有'],d:'请描述您遇到的错误'}},
@@ -121,10 +122,10 @@ Q: {
  q22:{en:{q:'Does the AI reply fast enough?',lo:'Very slow',hi:'Very fast'},zh:{q:'AI 回复够快吗？',lo:'很慢',hi:'很快'}},
  q23:{en:{q:'Did the AI suggest products that fit your needs or budget?',o:['Yes','Partly','No']},zh:{q:'AI 推荐的商品符合您的需求或预算吗？',o:['符合','部分符合','不符合']}},
  q24:{en:{q:'When you needed a real person, could you reach a consultant or the seller?',o:['Yes','No','Haven’t tried']},zh:{q:'需要真人时，您能联系到客服或卖家吗？',o:['能','不能','还没试过']}},
- q25:{en:{q:'Did any AI answer feel wrong, annoying or confusing?',ph:'What did you ask, and how did the AI reply? (if nothing, write “None”)'},zh:{q:'AI 的回答中，有没有让您觉得错误、不舒服或难懂的？',ph:'您问了什么，AI 怎么回答的？（没有请填“无”）'}},
+ q25:{en:{q:'Did any AI answer feel wrong, annoying or confusing?',ph:'What did you ask, and how did the AI reply?'},zh:{q:'AI 的回答中，有没有让您觉得错误、不舒服或难懂的？',ph:'您问了什么，AI 怎么回答的？'}},
  q26:{en:{q:'Were seller sign-up and the seller agreement clear?',lo:'Very confusing',hi:'Very clear'},zh:{q:'卖家注册和卖家协议清楚易懂吗？',lo:'很难懂',hi:'非常清楚'}},
- q27:{en:{q:'Is it easy to list products, view orders and reply to customers?',lo:'Very hard',hi:'Very easy',nl:'Where did you get stuck?',np:'E.g. product photos would not upload… (if nothing, write “None”)'},zh:{q:'上架商品、查看订单、回复客户消息容易吗？',lo:'很难',hi:'很容易',nl:'您卡在哪里？',np:'例如：商品图片传不上去……（没有请填“无”）'}},
- q28:{en:{q:'Describe the worst error you hit: what were you doing, and what did the page show?',ph:'What you were doing → where you tapped → what the page showed. If you had no errors, write “No errors”.'},zh:{q:'请描述您遇到的最严重的错误：当时在做什么，页面显示了什么？',ph:'您在做什么 → 点了哪里 → 页面显示了什么。如果没有遇到错误，请填“没有错误”。'}},
+ q27:{en:{q:'Is it easy to list products, view orders and reply to customers?',lo:'Very hard',hi:'Very easy',nl:'Where did you get stuck?',np:'E.g. product photos would not upload…'},zh:{q:'上架商品、查看订单、回复客户消息容易吗？',lo:'很难',hi:'很容易',nl:'您卡在哪里？',np:'例如：商品图片传不上去……'}},
+ q28:{en:{q:'Describe the worst error you hit: what were you doing, and what did the page show?',ph:'What you were doing → where you tapped → what the page showed.'},zh:{q:'请描述您遇到的最严重的错误：当时在做什么，页面显示了什么？',ph:'您在做什么 → 点了哪里 → 页面显示了什么。'}},
  q29:{en:{q:'How likely are you to recommend LGBT to a friend?',lo:'Definitely not',hi:'Definitely yes'},zh:{q:'您有多大可能向朋友推荐 LGBT？',lo:'绝对不会',hi:'一定会'}},
  q30:{en:{q:'If you could fix just one thing on the site, what would it be?'},zh:{q:'如果只能改进网站的一处，您最想改什么？'}},
 }
@@ -168,7 +169,7 @@ window.I18N.POL = {
 <h3>1. Thông tin được thu thập</h3><ul><li><b>Câu trả lời bạn nhập</b>, gồm vai trò, độ tuổi, nơi sinh và ý kiến. Phiếu không hỏi tên, email hay số điện thoại.</li><li><b>Ảnh chụp màn hình</b> nếu bạn tự đính kèm (tối đa 2 ảnh).</li><li><b>Thông tin kỹ thuật tự động</b>: loại thiết bị, hệ điều hành, trình duyệt, kích thước màn hình, ngôn ngữ, múi giờ, loại mạng, trang dẫn bạn tới đây.</li><li><b>Khu vực gần đúng</b> (quốc gia, tỉnh, thành phố) suy ra từ mạng, và một mã băm một chiều của địa chỉ IP. Địa chỉ IP gốc không được lưu.</li></ul>
 <h3>2. Mục đích</h3><p>Phân tích trải nghiệm, tìm và sửa lỗi, cải thiện sàn LGBT, lập báo cáo tổng hợp, và chống gửi rác hoặc lạm dụng.</p>
 <h3>3. Dữ liệu lưu trên máy bạn</h3><p>Trình duyệt của bạn lưu bản nháp câu trả lời, mã phiếu và mã thiết bị ngẫu nhiên, ngôn ngữ, giao diện sáng/tối và vị trí linh vật, để bạn làm tiếp và sửa được. Trang không dùng cookie quảng cáo hay công cụ theo dõi của bên thứ ba.</p>
-<h3>4. Lưu trữ và bảo vệ</h3><p>Dữ liệu được truyền qua HTTPS và lưu trong cơ sở dữ liệu Upstash Redis kết nối với Vercel. Chỉ quản trị viên có mật khẩu mới xem và xuất được dữ liệu. Hệ thống khoá tạm khi đoán sai mật khẩu, giới hạn gửi hàng loạt và chặn chạy mã lạ trên trang.</p>
+<h3>4. Lưu trữ và bảo vệ</h3><p>Dữ liệu được truyền qua HTTPS và lưu trong cơ sở dữ liệu Upstash Redis kết nối với Vercel, đặt tại vùng iad1 (Hoa Kỳ). Chi tiết xem trang “Điều khoản bảo mật”. Chỉ quản trị viên có mật khẩu mới xem và xuất được dữ liệu. Hệ thống khoá tạm khi đoán sai mật khẩu, giới hạn gửi hàng loạt và chặn chạy mã lạ trên trang.</p>
 <h3>5. Bên thứ ba</h3><p>Vercel (máy chủ web), Upstash (cơ sở dữ liệu), Google Fonts (phông chữ) và Wikimedia (ảnh minh hoạ) có thể nhận địa chỉ IP của bạn khi trình duyệt tải nội dung từ họ. Chúng tôi không bán dữ liệu và không chia sẻ cho mục đích quảng cáo.</p>
 <h3>6. Thời gian lưu</h3><p>Dữ liệu được giữ trong thời gian khảo sát và lập báo cáo, tối đa 12 tháng. Sau đó dữ liệu được xoá hoặc chỉ giữ số liệu tổng hợp không định danh.</p>
 <h3>7. Quyền của bạn</h3><ul><li>Xem lại và sửa câu trả lời trên cùng thiết bị.</li><li>Rút lại phiếu: bấm “Xoá phiếu của tôi” trên trang chào hoặc trang cảm ơn để xoá phiếu khỏi máy chủ.</li><li>Xoá dữ liệu trên máy bằng cách xoá dữ liệu trang web trong cài đặt trình duyệt.</li><li>Yêu cầu khác về dữ liệu, gửi qua kênh liên hệ trên lgbt-nine.vercel.app.</li></ul>
@@ -179,7 +180,7 @@ window.I18N.POL = {
 <h3>1. What we collect</h3><ul><li><b>Your answers</b>, including role, age group, birthplace and comments. The survey does not ask for your name, email or phone number.</li><li><b>Screenshots</b>, if you choose to attach them (up to 2).</li><li><b>Technical information collected automatically</b>: device type, operating system, browser, screen size, language, time zone, network type and the page that referred you.</li><li><b>Approximate area</b> (country, province, city) derived from your network, and a one-way hash of your IP address. Your raw IP address is not stored.</li></ul>
 <h3>2. Why</h3><p>To analyse the experience, find and fix bugs, improve the LGBT marketplace, produce aggregate reports, and prevent spam or abuse.</p>
 <h3>3. Data stored on your device</h3><p>Your browser keeps your draft answers, a random response ID and device ID, language, light/dark theme and the mascot position so you can continue and edit. The site uses no advertising cookies or third-party trackers.</p>
-<h3>4. Storage and protection</h3><p>Data is sent over HTTPS and stored in an Upstash Redis database connected to Vercel. Only admins with the password can view or export it. The system locks out repeated wrong passwords, limits bulk submissions and blocks unknown scripts on the page.</p>
+<h3>4. Storage and protection</h3><p>Data is sent over HTTPS and stored in an Upstash Redis database connected to Vercel, in region iad1 (USA). See “Security Terms” for details. Only admins with the password can view or export it. The system locks out repeated wrong passwords, limits bulk submissions and blocks unknown scripts on the page.</p>
 <h3>5. Third parties</h3><p>Vercel (web hosting), Upstash (database), Google Fonts (fonts) and Wikimedia (photos) may receive your IP address when your browser loads content from them. We do not sell your data or share it for advertising.</p>
 <h3>6. Retention</h3><p>Data is kept for the survey and reporting period, for at most 12 months. After that it is deleted, or only anonymous aggregate figures are kept.</p>
 <h3>7. Your rights</h3><ul><li>Review and edit your answers on the same device.</li><li>Withdraw: tap “Delete my response” on the welcome or thank-you page to remove it from our server.</li><li>Clear data on your device by clearing this site’s data in your browser settings.</li><li>For any other request, use the contact channel on lgbt-nine.vercel.app.</li></ul>
@@ -190,7 +191,7 @@ window.I18N.POL = {
 <h3>1. 收集的信息</h3><ul><li><b>您填写的答案</b>，包括身份、年龄段、出生地和意见。问卷不询问姓名、邮箱或电话。</li><li><b>截图</b>：仅在您主动附上时收集（最多 2 张）。</li><li><b>自动收集的技术信息</b>：设备类型、操作系统、浏览器、屏幕尺寸、语言、时区、网络类型及来源页面。</li><li><b>大致地区</b>（国家、省、城市），根据网络推断；以及 IP 地址的单向哈希值。不保存原始 IP 地址。</li></ul>
 <h3>2. 用途</h3><p>分析使用体验、发现并修复问题、改进 LGBT 商城、生成汇总报告，以及防止垃圾提交或滥用。</p>
 <h3>3. 保存在您设备上的数据</h3><p>浏览器会保存您的答题草稿、随机答卷编号和设备编号、语言、浅色/深色模式和吉祥物位置，方便您继续作答和修改。本网站不使用广告 Cookie 或第三方追踪工具。</p>
-<h3>4. 存储与保护</h3><p>数据通过 HTTPS 传输，存放在与 Vercel 连接的 Upstash Redis 数据库中。只有持有密码的管理员才能查看和导出。系统会在多次输错密码时暂时锁定，限制批量提交，并阻止页面运行未知脚本。</p>
+<h3>4. 存储与保护</h3><p>数据通过 HTTPS 传输，存放在与 Vercel 连接的 Upstash Redis 数据库中，位于 iad1 区域（美国）。详情请见“安全条款”。只有持有密码的管理员才能查看和导出。系统会在多次输错密码时暂时锁定，限制批量提交，并阻止页面运行未知脚本。</p>
 <h3>5. 第三方</h3><p>当浏览器从 Vercel（网站托管）、Upstash（数据库）、Google Fonts（字体）和 Wikimedia（图片）加载内容时，它们可能会获得您的 IP 地址。我们不会出售您的数据，也不会为广告目的共享。</p>
 <h3>6. 保存期限</h3><p>数据在调查和报告期间保存，最长 12 个月。之后将被删除，或仅保留不识别个人身份的汇总数据。</p>
 <h3>7. 您的权利</h3><ul><li>在同一设备上查看和修改答案。</li><li>撤回答卷：在首页或感谢页点击“删除我的答卷”，即可从服务器删除。</li><li>在浏览器设置中清除本网站数据，即可删除设备上的数据。</li><li>其他数据请求，请通过 lgbt-nine.vercel.app 上的联系方式提出。</li></ul>
@@ -198,6 +199,18 @@ window.I18N.POL = {
 <h3>9. 政策变更</h3><p>本政策如有更新，将在本页公布并注明更新日期。</p>`]
 };
 Object.assign(window.I18N.UI, {
+ optional:['Không bắt buộc','Optional','选填'],
+ required:['Bắt buộc','Required','必答'],
+ legend:['Câu có dấu * là bắt buộc. Câu ghi “Không bắt buộc” có thể bỏ trống.','Questions marked * are required. Questions marked “Optional” can be left blank.','带 * 的题目为必答，标注“选填”的题目可以留空。'],
+ saveWait:['Đang chờ lưu…','Waiting to save…','等待保存……'],
+ saving:['Đang lưu lên máy chủ…','Saving to the server…','正在保存到服务器……'],
+ saved:['✓ Đã lưu lên máy chủ','✓ Saved to the server','✓ 已保存到服务器'],
+ saveLocal:['Đã lưu trên máy này. Sẽ cập nhật lên máy chủ khi đủ câu bắt buộc.','Saved on this device. It will update the server once all required questions are answered.','已保存在本设备上，答完必答题后会同步到服务器。'],
+ saveOffline:['⚠ Chưa kết nối được. Câu trả lời đã giữ trên máy và sẽ tự gửi lại.','⚠ No connection. Your answers are kept on this device and will be sent automatically.','⚠ 暂时无法连接。答案已保存在本设备上，会自动重新发送。'],
+ saveBad:['⚠ Máy chủ chưa nhận phần vừa sửa. Kiểm tra lại các câu bắt buộc.','⚠ The server did not accept the last change. Please check the required questions.','⚠ 服务器未接受刚才的修改，请检查必答题。'],
+ errQueued:['Mạng đang lỗi. Phiếu đã được giữ trên máy và sẽ tự gửi khi có mạng, bạn cứ để trang mở hoặc quay lại sau.','The connection failed. Your response is kept on this device and will be sent automatically when you are back online. Keep this page open or come back later.','网络出错。答卷已保存在本设备上，恢复网络后会自动提交，您可以保持页面打开或稍后再来。'],
+ secTerms:['Điều khoản bảo mật','Security Terms','安全条款'],
+ noscript:['Trang cần bật JavaScript để làm phiếu.','Please enable JavaScript to take the survey.','请启用 JavaScript 以填写问卷。'],
  site:['Page để khảo sát','Site being surveyed','调查对象网站'],
  terms:['Điều khoản sử dụng','Terms of Use','使用条款'],
  privacyL:['Chính sách bảo mật','Privacy Policy','隐私政策'],
@@ -208,3 +221,34 @@ Object.assign(window.I18N.UI, {
  withdrawn:['Đã xoá phiếu của bạn khỏi máy chủ.','Your response has been deleted from the server.','您的答卷已从服务器删除。'],
  withdrawFail:['Chưa xoá được, vui lòng thử lại sau.','Could not delete, please try again later.','删除失败，请稍后重试。'],
 });
+window.I18N.POL.security = [
+`<h2>Điều khoản bảo mật thông tin và chia sẻ dữ liệu</h2>
+<p>Trang này nói rõ thông tin của bạn đi đâu, ai được xem, được chia sẻ cho ai và được bảo vệ thế nào khi bạn làm Phiếu khảo sát trải nghiệm người dùng Web LGBT lần 1.</p>
+<h3>1. Dữ liệu đi đâu</h3><ol><li><b>Trên máy bạn:</b> bản nháp câu trả lời được lưu trong trình duyệt để bạn làm tiếp và sửa được.</li><li><b>Trên đường truyền:</b> mỗi lần lưu, câu trả lời được gửi qua kết nối mã hoá HTTPS.</li><li><b>Máy chủ xử lý:</b> Vercel Inc., vùng iad1 (Washington D.C., Hoa Kỳ). Máy chủ kiểm tra dữ liệu và ghi vào kho.</li><li><b>Kho lưu trữ:</b> cơ sở dữ liệu Upstash Redis của Upstash Inc., vùng iad1 (Hoa Kỳ).</li><li><b>Quản trị viên:</b> nhóm khảo sát LGBT xem phân tích trên trang quản trị và có thể tải file CSV, JSON, TXT về máy để làm báo cáo.</li></ol>
+<p>Vì máy chủ và kho đặt tại Hoa Kỳ, dữ liệu của bạn được chuyển ra ngoài Việt Nam. Khi tham gia, bạn đồng ý với việc chuyển dữ liệu này.</p>
+<h3>2. Ai được xem</h3><p>Chỉ quản trị viên có mật khẩu mới xem được từng phiếu. Không ai khác, kể cả người làm phiếu khác, xem được câu trả lời của bạn. Nếu kết quả được công bố, chỉ công bố số liệu tổng hợp và trích ý kiến không kèm thông tin nhận dạng.</p>
+<h3>3. Chia sẻ cho ai</h3><ul><li>Chúng tôi <b>không bán</b> dữ liệu và <b>không chia sẻ</b> cho mục đích quảng cáo.</li><li>Vercel và Upstash chỉ lưu trữ và xử lý dữ liệu thay chúng tôi, không dùng cho mục đích riêng.</li><li>Google Fonts (phông chữ) và Wikimedia (ảnh minh hoạ) chỉ nhận yêu cầu tải phông và ảnh từ trình duyệt của bạn (gồm địa chỉ IP và loại trình duyệt). Họ không nhận câu trả lời của bạn.</li><li>Dữ liệu chỉ được cung cấp cho cơ quan nhà nước có thẩm quyền khi có yêu cầu hợp pháp.</li></ul>
+<h3>4. Biện pháp bảo vệ</h3><ul><li>Kết nối luôn mã hoá (HTTPS, HSTS).</li><li>Không lưu địa chỉ IP gốc, chỉ lưu mã băm có muối bí mật.</li><li>Mật khẩu quản trị chỉ lưu dạng băm scrypt. Phiên quản trị tự hết hạn sau 2 giờ, và trình duyệt không giữ mật khẩu.</li><li>Đoán sai mật khẩu quá 10 lần trong 15 phút thì mạng đó bị khoá tạm.</li><li>Máy chủ chỉ nhận đáp án hợp lệ, giới hạn tần suất gửi và chặn gửi từ trang web khác.</li><li>Trang chặn chạy mã lạ (CSP) và chặn bị nhúng vào trang khác. Mọi nội dung người dùng nhập đều được hiển thị dạng chữ thường.</li><li>Ảnh chỉ nhận định dạng JPEG, tối đa 2 ảnh, mỗi ảnh dưới 160 KB.</li></ul>
+<h3>5. Thời gian lưu và xoá</h3><p>Dữ liệu được giữ tối đa 12 tháng rồi xoá, hoặc chỉ giữ số liệu tổng hợp. Bạn có thể rút phiếu bất cứ lúc nào bằng nút “Xoá phiếu của tôi”.</p>
+<h3>6. Khi có sự cố</h3><p>Nếu phát hiện rò rỉ hoặc truy cập trái phép, chúng tôi sẽ khắc phục ngay, thông báo trên trang này và báo cơ quan chức năng theo quy định.</p>
+<h3>7. Báo lỗ hổng bảo mật</h3><p>Nếu bạn phát hiện lỗ hổng, vui lòng báo qua kênh liên hệ trên lgbt-nine.vercel.app. Xin đừng thử tấn công hay truy cập dữ liệu của người khác.</p>`,
+`<h2>Security and Data Sharing Terms</h2>
+<p>This page explains where your information goes, who can see it, who it is shared with and how it is protected when you take the LGBT Website User Experience Survey, Round 1.</p>
+<h3>1. Where your data goes</h3><ol><li><b>On your device:</b> your draft answers are stored in your browser so you can continue and edit.</li><li><b>In transit:</b> each save is sent over an encrypted HTTPS connection.</li><li><b>Processing server:</b> Vercel Inc., region iad1 (Washington D.C., USA). The server validates the data and writes it to storage.</li><li><b>Storage:</b> an Upstash Redis database run by Upstash Inc., region iad1 (USA).</li><li><b>Admins:</b> the LGBT survey team views the analysis on the admin page and may download CSV, JSON and TXT files to prepare reports.</li></ol>
+<p>Because the server and database are in the USA, your data is transferred outside Vietnam. By taking part, you agree to this transfer.</p>
+<h3>2. Who can see it</h3><p>Only admins with the password can view individual responses. Nobody else, including other respondents, can see your answers. Any published results contain only aggregate figures and quotes without identifying information.</p>
+<h3>3. Who it is shared with</h3><ul><li>We <b>do not sell</b> your data and <b>do not share</b> it for advertising.</li><li>Vercel and Upstash only store and process data on our behalf and do not use it for their own purposes.</li><li>Google Fonts (fonts) and Wikimedia (photos) only receive the requests your browser makes to load fonts and images (including your IP address and browser type). They do not receive your answers.</li><li>Data is only provided to competent authorities when legally required.</li></ul>
+<h3>4. How it is protected</h3><ul><li>Connections are always encrypted (HTTPS, HSTS).</li><li>Raw IP addresses are never stored, only a hash with a secret salt.</li><li>The admin password is stored only as a scrypt hash. Admin sessions expire after 2 hours and the browser never keeps the password.</li><li>More than 10 wrong passwords in 15 minutes temporarily locks that network out.</li><li>The server only accepts valid answers, limits how often data can be sent and blocks submissions from other websites.</li><li>The page blocks unknown scripts (CSP) and cannot be embedded in other sites. Everything users type is displayed as plain text.</li><li>Only JPEG images are accepted, up to 2 per response and under 160 KB each.</li></ul>
+<h3>5. Retention and deletion</h3><p>Data is kept for at most 12 months, then deleted or reduced to aggregate figures. You can withdraw your response at any time with “Delete my response”.</p>
+<h3>6. Incidents</h3><p>If we detect a leak or unauthorised access, we will fix it immediately, post a notice on this page and inform the authorities as required by law.</p>
+<h3>7. Reporting vulnerabilities</h3><p>If you find a security issue, please report it via the contact channel on lgbt-nine.vercel.app. Please do not attack the system or access other people’s data.</p>`,
+`<h2>信息安全与数据共享条款</h2>
+<p>本页说明您在填写“LGBT 网站用户体验调查问卷（第一轮）”时，信息流向何处、谁能查看、与谁共享以及如何受到保护。</p>
+<h3>1. 数据流向</h3><ol><li><b>您的设备：</b>答题草稿保存在浏览器中，方便您继续作答和修改。</li><li><b>传输过程：</b>每次保存都通过加密的 HTTPS 连接发送。</li><li><b>处理服务器：</b>Vercel Inc.，iad1 区域（美国华盛顿特区）。服务器校验数据后写入存储。</li><li><b>存储：</b>Upstash Inc. 的 Upstash Redis 数据库，iad1 区域（美国）。</li><li><b>管理员：</b>LGBT 调查团队在管理页面查看分析结果，并可下载 CSV、JSON、TXT 文件用于撰写报告。</li></ol>
+<p>由于服务器和数据库位于美国，您的数据会被传输到越南境外。参与调查即表示您同意此项传输。</p>
+<h3>2. 谁能查看</h3><p>只有持有密码的管理员才能查看单份答卷。其他任何人（包括其他答题者）都无法看到您的答案。如公布结果，仅公布汇总数据及不含身份信息的意见摘录。</p>
+<h3>3. 与谁共享</h3><ul><li>我们<b>不出售</b>您的数据，也<b>不会</b>为广告目的共享。</li><li>Vercel 和 Upstash 仅代表我们存储和处理数据，不会用于其自身目的。</li><li>Google Fonts（字体）和 Wikimedia（图片）只会收到浏览器加载字体和图片的请求（包括 IP 地址和浏览器类型），不会收到您的答案。</li><li>仅在法律要求时向有关主管机关提供数据。</li></ul>
+<h3>4. 保护措施</h3><ul><li>连接始终加密（HTTPS、HSTS）。</li><li>不保存原始 IP 地址，只保存加入秘密盐值的哈希值。</li><li>管理员密码仅以 scrypt 哈希形式保存；管理会话 2 小时后自动过期，浏览器不保存密码。</li><li>15 分钟内输错密码超过 10 次，该网络会被暂时锁定。</li><li>服务器只接受有效答案，限制提交频率，并阻止来自其他网站的提交。</li><li>页面阻止运行未知脚本（CSP），且不能被嵌入其他网站。用户输入的所有内容都以纯文本显示。</li><li>仅接受 JPEG 图片，每份答卷最多 2 张，每张小于 160 KB。</li></ul>
+<h3>5. 保存与删除</h3><p>数据最多保存 12 个月，之后删除或仅保留汇总数据。您可随时点击“删除我的答卷”撤回答卷。</p>
+<h3>6. 安全事件</h3><p>如发现数据泄露或未经授权的访问，我们将立即处理，在本页发布通知，并依法报告主管机关。</p>
+<h3>7. 报告安全漏洞</h3><p>如果您发现安全问题，请通过 lgbt-nine.vercel.app 上的联系方式告知我们。请勿攻击系统或访问他人数据。</p>`];

@@ -1,4 +1,4 @@
-// Tự sinh từ danh sách câu hỏi trong app.js (node tools/gen-schema.js). Dùng để máy chủ chỉ nhận đáp án hợp lệ.
+// Tự sinh từ danh sách câu hỏi trong src/app.js (node tools/gen-schema.js). Máy chủ dùng để chỉ nhận đáp án hợp lệ.
 module.exports = {
  "q1": {
   "t": "single",
@@ -112,7 +112,8 @@ module.exports = {
  },
  "q10": {
   "t": "short",
-  "s": "C"
+  "s": "C",
+  "opt": 1
  },
  "q11": {
   "t": "scale",
@@ -152,7 +153,8 @@ module.exports = {
    "Tiền mặt khi nhận hàng",
    "Chuyển khoản VietQR"
   ],
-  "note": 1
+  "note": 1,
+  "noteOpt": 1
  },
  "q16": {
   "t": "single",
@@ -222,7 +224,8 @@ module.exports = {
  },
  "q25": {
   "t": "short",
-  "s": "F"
+  "s": "F",
+  "opt": 1
  },
  "q26": {
   "t": "scale",
@@ -231,11 +234,13 @@ module.exports = {
  "q27": {
   "t": "scale",
   "s": "G",
-  "note": 1
+  "note": 1,
+  "noteOpt": 1
  },
  "q28": {
   "t": "long",
-  "s": "H"
+  "s": "H",
+  "opt": 1
  },
  "q29": {
   "t": "nps",
@@ -243,6 +248,7 @@ module.exports = {
  },
  "q30": {
   "t": "short",
-  "s": "H"
+  "s": "H",
+  "opt": 1
  }
 };

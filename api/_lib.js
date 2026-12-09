@@ -74,6 +74,20 @@ function badRequestSource(req) {
   try { return new URL(origin).host !== String(h['x-forwarded-host'] || h.host || ''); } catch (e) { return true; }
 }
 
+// Phiên quản trị: sau khi nhập đúng mật khẩu, máy chủ cấp mã phiên ký HMAC, hết hạn sau 2 giờ.
+// Trình duyệt chỉ giữ mã phiên (không giữ mật khẩu). Đổi mật khẩu thì mọi phiên cũ mất hiệu lực.
+const TOKEN_TTL = 2 * 3600 * 1000;
+const TOKEN_SECRET = crypto.createHash('sha256').update('lgbt-admin-token|' + (process.env.ADMIN_KEY || ADMIN_HASH) + '|' + REDIS_TOKEN).digest();
+function makeToken() {
+  const exp = Date.now() + TOKEN_TTL;
+  return { token: exp + '.' + crypto.createHmac('sha256', TOKEN_SECRET).update(String(exp)).digest('hex'), exp };
+}
+function validToken(t) {
+  const m = /^(\d{13})\.([0-9a-f]{64})$/.exec(String(t || ''));
+  if (!m || Number(m[1]) < Date.now()) return false;
+  return same(m[2], crypto.createHmac('sha256', TOKEN_SECRET).update(m[1]).digest('hex'));
+}
+
 // Giới hạn số lần gọi theo mạng (mã băm IP) trong một khoảng thời gian. Lỗi kho thì cho qua.
 async function overLimit(req, bucket, max, windowSec) {
   const id = geo(req).ipHash || 'none';
@@ -85,4 +99,4 @@ async function overLimit(req, bucket, max, windowSec) {
   } catch (e) { return false; }
 }
 
-module.exports = { hasRedis, redis, readBody, geo, cleanDevice, same, isAdmin, overLimit, badRequestSource, ID_RE, str, RESP, VISIT };
+module.exports = { hasRedis, redis, readBody, geo, cleanDevice, same, isAdmin, makeToken, validToken, overLimit, badRequestSource, ID_RE, str, RESP, VISIT };
