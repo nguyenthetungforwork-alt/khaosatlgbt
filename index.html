@@ -363,7 +363,7 @@ function drawThumbs(){
 
 /* lưu trữ: Claude db khi chạy trong Claude, ENDPOINT (Google Sheet) khi chạy nơi khác */
 let db=null,user=null,mode=ENDPOINT?'endpoint':'none';
-const ready=(async()=>{ if(!window.claude?.use) return; try{ db=await claude.use('db'); user=await claude.use('user'); }catch(e){} if(db) mode='claude'; })();
+const ready=(async()=>{ if(!window.claude?.use||/vercel\.app$/.test(location.hostname)) return; try{ db=await claude.use('db'); user=await claude.use('user'); }catch(e){} if(db) mode='claude'; })();
 function buildDoc(){
   const out={};
   for(const q of Q){ const k='q'+q.n; if(!qVisible(q,A)) continue; const v=A[k]; out[k]=v===undefined?(q.t==='multi'?[]:''):v;
@@ -404,12 +404,34 @@ async function results(){
   main.innerHTML='<div class="card"><div class="body">Đang tải kết quả…</div></div>';
   await ready;
   const back='<a class="btn" href="#">← Về phiếu khảo sát</a>';
-  if(mode!=='claude'){ main.innerHTML=`<div class="card"><div class="body"><h2>Kết quả khảo sát</h2><p>Bản này lưu câu trả lời vào Google Sheet của chủ khảo sát.</p><div class="tools">${SHEET_URL.startsWith('https://')?`<a class="btn pri" href="${esc(SHEET_URL)}" target="_blank" rel="noopener">Mở Google Sheet kết quả</a>`:''}${back}</div></div></div>`; return; }
+  if(mode==='endpoint') return adminLogin(back);
+  if(mode!=='claude'){ main.innerHTML=`<div class="card"><div class="body"><p>Trang chưa nối nơi lưu kết quả.</p>${back}</div></div>`; return; }
   if(!(user&&await user.canEdit())){ main.innerHTML=`<div class="card"><div class="body"><p>Chỉ chủ khảo sát mới xem được kết quả.</p>${back}</div></div>`; return; }
   if(unsub) return drawResults();
   const timer=setTimeout(()=>{ if(!rows.length&&view==='results') main.innerHTML='<div class="card"><div class="body">Chưa kết nối được tới dữ liệu, vui lòng đợi thêm…</div></div>'; },10000);
   unsub=db.collection('responses').orderBy('createdAt','desc').limit(1000).onSnapshot(s=>{ if(!s.metadata.fromCache) clearTimeout(timer); rows=s.docs.map(d=>({id:d.id,...d.data()})); if(view==='results') drawResults(); },
    e=>{ clearTimeout(timer); main.innerHTML='<div class="card"><div class="body msg">Không đọc được kết quả ('+esc(e.code)+').</div></div>'; });
+}
+/* quản trị trên Vercel: nhập mật khẩu ADMIN_KEY, đọc /api/results */
+async function adminLogin(back,msg){
+  let k=''; try{ k=sessionStorage.getItem('lgbt-admin')||''; }catch(e){}
+  if(k&&!msg) return loadAdmin(k,back);
+  main.innerHTML=`<div class="card"><div class="hero" style="min-height:180px">${scene(3)}<div class="tx"><span class="kick">QUẢN TRỊ VIÊN</span><h1>Xem kết quả khảo sát</h1><p>Nhập mật khẩu quản trị (biến ADMIN_KEY trên Vercel).</p></div></div>
+   <div class="body"><form id="lg" class="tools"><input type="password" id="pw" placeholder="Mật khẩu quản trị" autocomplete="current-password" style="max-width:320px;width:100%;font:16px 'Be Vietnam Pro',sans-serif;padding:11px 13px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)"><button class="btn pri" type="submit">Xem kết quả</button>${back}</form><p class="msg">${esc(msg||'')}</p>${SHEET_URL.startsWith('https://')?`<p class="small">Hoặc <a href="${esc(SHEET_URL)}" target="_blank" rel="noopener">mở Google Sheet kết quả</a>.</p>`:''}</div></div>`;
+  $('lg').onsubmit=e=>{e.preventDefault(); const v=$('pw').value.trim(); if(v) loadAdmin(v,back);};
+}
+async function loadAdmin(k,back){
+  main.innerHTML='<div class="card"><div class="body">Đang tải kết quả…</div></div>';
+  try{
+    const r=await fetch('/api/results',{headers:{'x-admin-key':k},cache:'no-store'});
+    if(r.status===401){ try{sessionStorage.removeItem('lgbt-admin');}catch(e){} return adminLogin(back,'Sai mật khẩu, thử lại nhé.'); }
+    if(r.status===503) return adminLogin(back,'Chưa cài nơi lưu hoặc chưa đặt ADMIN_KEY trên Vercel (xem README).');
+    if(!r.ok) throw 0;
+    const j=await r.json(); rows=Array.isArray(j.rows)?j.rows:[];
+    try{ sessionStorage.setItem('lgbt-admin',k); }catch(e){}
+    drawResults();
+    const t=main.querySelector('.tools'); if(t){ const b=document.createElement('button'); b.className='btn'; b.type='button'; b.textContent='Tải lại'; b.onclick=()=>loadAdmin(k,back); t.appendChild(b); }
+  }catch(e){ adminLogin(back,'Không tải được kết quả, thử lại sau ít phút.'); }
 }
 const pct=(x,t)=>t?Math.round(x/t*100):0;
 const bars=(list,t)=>list.map(([k,c])=>`<div class="row"><span>${esc(k)}</span><span class="t"><i style="width:${pct(c,t)}%"></i></span><span class="v">${c} · ${pct(c,t)}%</span></div>`).join('');
@@ -432,7 +454,7 @@ function drawResults(){
   const nps=a('q29').map(Number), npsV=nps.length?Math.round((nps.filter(v=>v>=9).length-nps.filter(v=>v<=6).length)/nps.length*100):'–';
   const ok=a('q13'), okP=ok.length?pct(ok.filter(v=>v==='Thành công').length,ok.length)+'%':'–';
   const imgs=rows.reduce((s,r)=>s+(r.images?.length||0),0);
-  main.innerHTML=`<div class="card"><div class="hero" style="min-height:180px">${scene(3)}<div class="tx"><span class="kick">QUẢN TRỊ VIÊN</span><h1>Kết quả khảo sát LGBT</h1><p>Cập nhật trực tiếp khi có phiếu mới.</p></div></div><div class="body">
+  main.innerHTML=`<div class="card"><div class="hero" style="min-height:180px">${scene(3)}<div class="tx"><span class="kick">QUẢN TRỊ VIÊN</span><h1>Kết quả khảo sát LGBT</h1><p>Tổng hợp tất cả phiếu đã nhận, kèm ảnh lỗi và file CSV.</p></div></div><div class="body">
    <div class="tools"><a class="btn" href="#">← Về phiếu</a><button class="btn pri" id="csv" type="button">Tải CSV</button><button class="btn" id="copy" type="button">Sao chép CSV</button><span class="small" id="csvMsg"></span></div>
    <div class="kpis"><div class="kpi"><b>${n}</b><span>phiếu đã nhận</span></div><div class="kpi"><b>${npsV}</b><span>điểm NPS (câu 29)</span></div><div class="kpi"><b>${okP}</b><span>đặt hàng thành công (câu 13)</span></div><div class="kpi"><b>${imgs}</b><span>ảnh chụp lỗi</span></div></div>
    ${n?Object.keys(SECS).map(s=>`<h3 class="rh">Phần ${s}: ${esc(SECS[s].t)}</h3>${Q.filter(q=>q.s===s).map(summary).join('')}`).join('')+`<h3 class="rh">Từng phiếu</h3>${rows.map(respHTML).join('')}`:'<p style="margin-top:20px">Chưa có phiếu nào. Khi có người gửi, kết quả sẽ hiện ở đây.</p>'}
@@ -455,6 +477,7 @@ function csv(){
 }
 async function downloadCSV(){
   const m=$('csvMsg'), d=new Date(), name=`khao-sat-lgbt-${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}.csv`;
+  if(mode!=='claude'){ const u=URL.createObjectURL(new Blob([csv()],{type:'text/csv;charset=utf-8'})); const a=document.createElement('a'); a.href=u; a.download=name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(u),2000); m.textContent='Đã tải '+name; return; }
   try{ const dl=await claude.use('downloads'); if(!dl) throw 0; await dl.save({filename:name,data:csv()}); m.textContent='Đã tải '+name; }
   catch(e){ m.textContent='Không tải được, hãy dùng “Sao chép CSV” rồi dán vào Google Sheets/Excel.'; }
 }

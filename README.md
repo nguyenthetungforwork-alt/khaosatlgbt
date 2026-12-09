@@ -1,24 +1,23 @@
 # Khảo sát người dùng LGBT
 
-Website khảo sát trải nghiệm trên sàn gốm Bát Tràng [lgbt-nine.vercel.app](https://lgbt-nine.vercel.app). Có 30 câu chia thành 8 phần (A–H), làm từng phần một. Phần G chỉ hiện cho Người bán hoặc Cả hai, và câu 28 cho đính kèm ảnh chụp màn hình.
+Website khảo sát trải nghiệm trên sàn gốm Bát Tràng [lgbt-nine.vercel.app](https://lgbt-nine.vercel.app). Có 30 câu chia thành 8 phần (A–H), làm từng phần một. Phần G chỉ hiện cho Người bán hoặc Cả hai, và câu 28 cho đính kèm ảnh chụp màn hình. Ai có link cũng trả lời được, không cần đăng nhập.
 
-- `index.html`: toàn bộ giao diện khảo sát, không cần build.
-- `api/submit.js`: hàm Vercel nhận phiếu rồi chuyển sang Google Sheet.
-- `apps-script/Code.gs`: script ghi phiếu vào Google Sheet và lưu ảnh lỗi vào Google Drive.
+- `index.html`: giao diện khảo sát và trang Quản trị viên (`/#ket-qua`).
+- `api/submit.js`: nhận phiếu và lưu vào Upstash Redis. Nếu chưa nối Redis, phiếu được chuyển sang Google Sheet.
+- `api/results.js`: trả toàn bộ phiếu cho quản trị viên, có mật khẩu `ADMIN_KEY`.
+- `apps-script/Code.gs`: (tuỳ chọn) ghi phiếu vào Google Sheet.
 
-## Cài nơi lưu kết quả (Google Sheet)
+## Cài đặt trên Vercel (khoảng 3 phút)
 
-1. Tạo một Google Sheet mới, vào **Tiện ích mở rộng → Apps Script**.
-2. Dán nội dung `apps-script/Code.gs` vào rồi bấm Lưu.
-3. Chọn **Triển khai → Tùy chọn triển khai mới → Ứng dụng web**. Thực thi với tư cách *Tôi*, người có quyền truy cập *Bất kỳ ai*.
-4. Sao chép URL Web App (`https://script.google.com/macros/s/.../exec`).
+1. **Import:** chọn Add New → Project → repo `khaosatlgbt`. Framework chọn *Other*, rồi Deploy.
+2. **Nơi lưu phiếu:** trong project, mở tab **Storage**, chọn **Create Database → Upstash for Redis** (gói Free). Đặt tên, chọn region Singapore, rồi **Connect** vào project này. Vercel sẽ tự thêm biến `KV_REST_API_URL` và `KV_REST_API_TOKEN`.
+3. **Mật khẩu quản trị:** vào Settings → Environment Variables và thêm `ADMIN_KEY`, giá trị là một mật khẩu do bạn tự đặt.
+4. Vào **Deployments**, mở bản mới nhất và chọn **Redeploy** để các biến có hiệu lực.
 
-## Đưa lên Vercel
+Xem kết quả: mở `https://<tên-project>.vercel.app/#ket-qua` (hoặc bấm "Quản trị viên" ở cuối trang) rồi nhập `ADMIN_KEY`. Trang này có số phiếu, NPS, biểu đồ từng câu, từng phiếu kèm ảnh, và nút tải CSV.
 
-1. Trên vercel.com, chọn **Add New → Project** và import repo này. Framework chọn *Other*, không cần build command.
-2. Vào **Settings → Environment Variables** và thêm biến `SHEET_WEBHOOK_URL` có giá trị là URL Web App ở trên.
-3. Chạy lại Deploy. Mỗi phiếu gửi sẽ thành một dòng trong trang tính "Phản hồi".
+## Tuỳ chọn: lưu vào Google Sheet thay cho Redis
 
-Nếu muốn nút "Quản trị viên" mở thẳng bảng kết quả, dán link Google Sheet vào `const SHEET_URL = "";` trong `index.html`.
+Tạo Google Sheet, mở Tiện ích mở rộng → Apps Script và dán `apps-script/Code.gs`. Triển khai thành Ứng dụng web (truy cập: Bất kỳ ai), rồi đặt URL vào biến `SHEET_WEBHOOK_URL` trên Vercel. Biến này chỉ được dùng khi chưa nối Redis.
 
 Muốn chạy thử trên máy thì dùng `npx vercel dev`.
