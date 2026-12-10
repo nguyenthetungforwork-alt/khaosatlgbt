@@ -100,7 +100,18 @@ module.exports = {
    "Có",
    "Không"
   ],
-  "d": "Có"
+  "d": "Có",
+  "when": [
+   [
+    [
+     "q2",
+     [
+      "Điện thoại",
+      "Máy tính bảng"
+     ]
+    ]
+   ]
+  ]
  },
  "q8": {
   "t": "scale",
@@ -119,10 +130,6 @@ module.exports = {
   "t": "scale",
   "s": "C"
  },
- "q12": {
-  "t": "scale",
-  "s": "D"
- },
  "q13": {
   "t": "single",
   "s": "D",
@@ -130,6 +137,21 @@ module.exports = {
    "Thành công",
    "Thử nhưng không được",
    "Chưa thử"
+  ]
+ },
+ "q12": {
+  "t": "scale",
+  "s": "D",
+  "when": [
+   [
+    [
+     "q13",
+     [
+      "Thành công",
+      "Thử nhưng không được"
+     ]
+    ]
+   ]
   ]
  },
  "q14": {
@@ -144,7 +166,16 @@ module.exports = {
    "Khác"
   ],
   "d": "Khác",
-  "cond": 1
+  "when": [
+   [
+    [
+     "q13",
+     [
+      "Thử nhưng không được"
+     ]
+    ]
+   ]
+  ]
  },
  "q15": {
   "t": "single",
@@ -154,7 +185,33 @@ module.exports = {
    "Chuyển khoản VietQR"
   ],
   "note": 1,
-  "noteOpt": 1
+  "noteOpt": 1,
+  "when": [
+   [
+    [
+     "q13",
+     [
+      "Thành công"
+     ]
+    ]
+   ],
+   [
+    [
+     "q13",
+     [
+      "Thử nhưng không được"
+     ]
+    ],
+    [
+     "q14",
+     [
+      "Thanh toán",
+      "Xác nhận đơn",
+      "Khác"
+     ]
+    ]
+   ]
+  ]
  },
  "q16": {
   "t": "single",
@@ -163,6 +220,33 @@ module.exports = {
    "Đúng",
    "Cao hơn",
    "Không rõ"
+  ],
+  "when": [
+   [
+    [
+     "q13",
+     [
+      "Thành công"
+     ]
+    ]
+   ],
+   [
+    [
+     "q13",
+     [
+      "Thử nhưng không được"
+     ]
+    ],
+    [
+     "q14",
+     [
+      "Chọn vận chuyển",
+      "Thanh toán",
+      "Xác nhận đơn",
+      "Khác"
+     ]
+    ]
+   ]
   ]
  },
  "q17": {
@@ -171,7 +255,8 @@ module.exports = {
   "o": [
    "Email + mật khẩu",
    "Google",
-   "Facebook"
+   "Facebook",
+   "Chưa đăng nhập"
   ]
  },
  "q18": {
@@ -196,13 +281,41 @@ module.exports = {
   "t": "scale",
   "s": "E"
  },
+ "ai": {
+  "t": "single",
+  "s": "F",
+  "o": [
+   "Đã dùng",
+   "Chưa dùng"
+  ]
+ },
  "q21": {
   "t": "scale",
-  "s": "F"
+  "s": "F",
+  "when": [
+   [
+    [
+     "ai",
+     [
+      "Đã dùng"
+     ]
+    ]
+   ]
+  ]
  },
  "q22": {
   "t": "scale",
-  "s": "F"
+  "s": "F",
+  "when": [
+   [
+    [
+     "ai",
+     [
+      "Đã dùng"
+     ]
+    ]
+   ]
+  ]
  },
  "q23": {
   "t": "single",
@@ -211,6 +324,16 @@ module.exports = {
    "Có",
    "Một phần",
    "Không"
+  ],
+  "when": [
+   [
+    [
+     "ai",
+     [
+      "Đã dùng"
+     ]
+    ]
+   ]
   ]
  },
  "q24": {
@@ -225,7 +348,17 @@ module.exports = {
  "q25": {
   "t": "short",
   "s": "F",
-  "opt": 1
+  "opt": 1,
+  "when": [
+   [
+    [
+     "ai",
+     [
+      "Đã dùng"
+     ]
+    ]
+   ]
+  ]
  },
  "q26": {
   "t": "scale",

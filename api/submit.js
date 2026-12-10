@@ -23,11 +23,12 @@ function cleanAnswers(input) {
   return out;
 }
 // Phiếu "hoàn thành" phải có đủ các câu bắt buộc đang hiện với người đó.
+const condOk = (w, a) => !w || w.some(g => g.every(([k, vs]) => [].concat(a[k] == null ? [] : a[k]).some(x => vs.includes(x))));
 function missingRequired(a) {
   const miss = [];
   for (const [k, q] of Object.entries(SCHEMA)) {
     if (q.s === 'G' && !SELLER.includes(a.q1)) continue;
-    if (k === 'q14' && a.q13 !== 'Thử nhưng không được') continue;
+    if (!condOk(q.when, a)) continue; /* câu không hiện với người này thì không bắt buộc */
     if (a[k] === undefined) { if (!q.opt) miss.push(k); }
     else if (q.d && a[k] === q.d && a[k + '_d'] === undefined) miss.push(k + '_d');
     else if (q.note && !q.noteOpt && a[k + '_note'] === undefined) miss.push(k + '_note');
@@ -51,6 +52,8 @@ module.exports = async (req, res) => {
   }
   if (typeof d.answers !== 'object' || d.answers === null || Array.isArray(d.answers)) { res.status(400).json({ error: 'bad_request' }); return; }
   const answers = cleanAnswers(d.answers);
+  /* bỏ câu trả lời của câu không hiện với người này (vd. chỉ dùng máy tính thì không lưu câu hỏi về điện thoại) */
+  for (const [k, q] of Object.entries(SCHEMA)) if (answers[k] !== undefined && !condOk(q.when, answers)) { delete answers[k]; delete answers[k + '_d']; delete answers[k + '_note']; }
   if (d.status === 'complete') { const m = missingRequired(answers); if (m.length) { res.status(422).json({ error: 'incomplete', missing: m.slice(0, 10) }); return; } }
   try {
     const now = Date.now();

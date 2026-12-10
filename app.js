@@ -8,7 +8,7 @@
         C: { t: 'Tìm và xem sản phẩm', d: 'Tìm món gốm ưng ý và xem thông tin sản phẩm.', q: '“Tìm đúng món gốm cũng như tìm đúng người tri kỷ.”' },
         D: { t: 'Giỏ hàng & đặt hàng', d: 'Từ lúc bỏ vào giỏ đến khi đặt đơn xong.', q: '“Đơn hàng trọn vẹn là khi món gốm đến tay nguyên vẹn.”' },
         E: { t: 'Đăng nhập & tài khoản', d: 'Đăng ký, đăng nhập và an toàn thông tin.', q: '“Niềm tin được nung từ những điều nhỏ nhất.”' },
-        F: { t: 'Chat, trợ lý AI & tư vấn viên', d: 'Nếu chưa dùng, hãy chọn đáp án gần nhất (ví dụ “Chưa thử”) hoặc ghi “Chưa dùng”.', q: '“Một lời tư vấn đúng lúc đáng giá như một mẻ lò thành công.”' },
+        F: { t: 'Chat, trợ lý AI & tư vấn viên', d: 'Nếu chưa dùng trợ lý AI, chỉ cần chọn “Chưa dùng”, các câu về AI sẽ tự bỏ qua.', q: '“Một lời tư vấn đúng lúc đáng giá như một mẻ lò thành công.”' },
         G: { t: 'Dành cho người bán', d: 'Phần này hiện vì bạn chọn vai trò Người bán hoặc Cả hai.', q: '“Người thợ giỏi cần một gian hàng dễ dùng.”' },
         H: { t: 'Lỗi & đánh giá chung', d: 'Lỗi nặng nhất bạn gặp và cảm nhận chung.', q: '“Mỗi lỗi bạn chỉ ra là một vết rạn chúng tôi kịp hàn lại.”' },
     };
@@ -24,25 +24,26 @@
         { k: 'q4', s: 'B', t: 'scale', q: 'Lần đầu vào trang, bạn có hiểu ngay LGBT bán gì không?', lo: 'Không hiểu', hi: 'Hiểu ngay' },
         { k: 'q5', s: 'B', t: 'scale', q: 'Bạn đánh giá màu sắc, hình ảnh và logo thế nào?', lo: 'Rất xấu', hi: 'Rất đẹp' },
         { k: 'q6', s: 'B', t: 'scale', q: 'Trang tải có nhanh không?', lo: 'Rất chậm', hi: 'Rất nhanh' },
-        { k: 'q7', s: 'B', t: 'single', q: 'Trên điện thoại, có chỗ nào bị lệch, chữ đè lên nhau hoặc khó bấm không?', o: YN, d: { when: 'Có', label: 'Chỗ nào? (trang nào, nút nào, bạn dùng máy gì)' } },
+        { k: 'q7', s: 'B', t: 'single', when: [[['q2', ['Điện thoại', 'Máy tính bảng']]]], q: 'Trên điện thoại hoặc máy tính bảng, có chỗ nào bị lệch, chữ đè lên nhau hoặc khó bấm không?', o: YN, d: { when: 'Có', label: 'Chỗ nào? (trang nào, nút nào, bạn dùng máy gì)' } },
         { k: 'q8', s: 'C', t: 'scale', q: 'Tìm được món gốm bạn muốn có dễ không?', lo: 'Rất khó', hi: 'Rất dễ' },
         { k: 'q9', s: 'C', t: 'scale', q: 'Trang sản phẩm có đủ thông tin để bạn quyết định mua không (ảnh, kích thước, men, nghệ nhân, giá)?', lo: 'Thiếu nhiều', hi: 'Rất đầy đủ' },
         { k: 'q10', s: 'C', t: 'short', opt: 1, q: 'Bạn còn muốn xem thêm thông tin gì về sản phẩm?', ph: 'Ví dụ: ảnh thật khi cầm trên tay, cách bảo quản…' },
         { k: 'q11', s: 'C', t: 'scale', q: 'Giá hiển thị theo tiền tệ của bạn có rõ ràng, dễ hiểu không?', lo: 'Rất khó hiểu', hi: 'Rất rõ ràng' },
-        { k: 'q12', s: 'D', t: 'scale', q: 'Thêm nhiều món vào giỏ và sửa số lượng có dễ không?', lo: 'Rất khó', hi: 'Rất dễ' },
         { k: 'q13', s: 'D', t: 'single', q: 'Bạn đã đặt hàng thành công chưa?', o: ['Thành công', 'Thử nhưng không được', 'Chưa thử'] },
-        { k: 'q14', s: 'D', t: 'single', q: 'Nếu không đặt được, lỗi xảy ra ở bước nào?', o: ['Thêm vào giỏ', 'Điền địa chỉ', 'Chọn vận chuyển', 'Thanh toán', 'Xác nhận đơn', 'Khác'], d: { when: 'Khác', label: 'Bước nào?' }, show: a => a.q13 === 'Thử nhưng không được' },
-        { k: 'q15', s: 'D', t: 'single', q: 'Bạn thanh toán bằng cách nào và có gặp khó khăn không?', o: ['Tiền mặt khi nhận hàng', 'Chuyển khoản VietQR'], note: { opt: 1, label: 'Khó khăn bạn gặp khi thanh toán', ph: 'Ví dụ: mã QR không quét được…' } },
-        { k: 'q16', s: 'D', t: 'single', q: 'Phí ship và tổng tiền có đúng như bạn dự tính không?', o: ['Đúng', 'Cao hơn', 'Không rõ'] },
-        { k: 'q17', s: 'E', t: 'single', q: 'Bạn đăng nhập bằng cách nào?', o: ['Email + mật khẩu', 'Google', 'Facebook'] },
+        { k: 'q12', s: 'D', t: 'scale', when: [[['q13', ['Thành công', 'Thử nhưng không được']]]], q: 'Thêm nhiều món vào giỏ và sửa số lượng có dễ không?', lo: 'Rất khó', hi: 'Rất dễ' },
+        { k: 'q14', s: 'D', t: 'single', q: 'Nếu không đặt được, lỗi xảy ra ở bước nào?', o: ['Thêm vào giỏ', 'Điền địa chỉ', 'Chọn vận chuyển', 'Thanh toán', 'Xác nhận đơn', 'Khác'], d: { when: 'Khác', label: 'Bước nào?' }, when: [[['q13', ['Thử nhưng không được']]]] },
+        { k: 'q15', s: 'D', t: 'single', when: [[['q13', ['Thành công']]], [['q13', ['Thử nhưng không được']], ['q14', ['Thanh toán', 'Xác nhận đơn', 'Khác']]]], q: 'Bạn thanh toán bằng cách nào và có gặp khó khăn không?', o: ['Tiền mặt khi nhận hàng', 'Chuyển khoản VietQR'], note: { opt: 1, label: 'Khó khăn bạn gặp khi thanh toán', ph: 'Ví dụ: mã QR không quét được…' } },
+        { k: 'q16', s: 'D', t: 'single', when: [[['q13', ['Thành công']]], [['q13', ['Thử nhưng không được']], ['q14', ['Chọn vận chuyển', 'Thanh toán', 'Xác nhận đơn', 'Khác']]]], q: 'Phí ship và tổng tiền có đúng như bạn dự tính không?', o: ['Đúng', 'Cao hơn', 'Không rõ'] },
+        { k: 'q17', s: 'E', t: 'single', q: 'Bạn đăng nhập bằng cách nào?', o: ['Email + mật khẩu', 'Google', 'Facebook', 'Chưa đăng nhập'] },
         { k: 'q18', s: 'E', t: 'single', q: 'Bạn có gặp lỗi khi đăng ký hoặc đăng nhập không?', o: YN, d: { when: 'Có', label: 'Mô tả lỗi bạn gặp' } },
         { k: 'q19', s: 'E', t: 'single', q: 'Chức năng "Quên mật khẩu" có hoạt động không?', o: ['Được', 'Không được', 'Chưa dùng'] },
         { k: 'q20', s: 'E', t: 'scale', q: 'Bạn có yên tâm về bảo mật thông tin cá nhân trên trang không?', lo: 'Rất lo lắng', hi: 'Rất yên tâm' },
-        { k: 'q21', s: 'F', t: 'scale', q: 'Trợ lý AI có trả lời đúng câu bạn hỏi không?', lo: 'Sai hoàn toàn', hi: 'Rất đúng' },
-        { k: 'q22', s: 'F', t: 'scale', q: 'AI trả lời có đủ nhanh không?', lo: 'Rất chậm', hi: 'Rất nhanh' },
-        { k: 'q23', s: 'F', t: 'single', q: 'AI có gợi ý sản phẩm phù hợp với nhu cầu hoặc ngân sách của bạn không?', o: ['Có', 'Một phần', 'Không'] },
+        { k: 'ai', s: 'F', t: 'single', q: 'Bạn đã dùng thử trợ lý AI trên trang chưa?', o: ['Đã dùng', 'Chưa dùng'] },
+        { k: 'q21', s: 'F', t: 'scale', when: [[['ai', ['Đã dùng']]]], q: 'Trợ lý AI có trả lời đúng câu bạn hỏi không?', lo: 'Sai hoàn toàn', hi: 'Rất đúng' },
+        { k: 'q22', s: 'F', t: 'scale', when: [[['ai', ['Đã dùng']]]], q: 'AI trả lời có đủ nhanh không?', lo: 'Rất chậm', hi: 'Rất nhanh' },
+        { k: 'q23', s: 'F', t: 'single', when: [[['ai', ['Đã dùng']]]], q: 'AI có gợi ý sản phẩm phù hợp với nhu cầu hoặc ngân sách của bạn không?', o: ['Có', 'Một phần', 'Không'] },
         { k: 'q24', s: 'F', t: 'single', q: 'Khi cần người thật, bạn có liên hệ được tư vấn viên hoặc người bán không?', o: ['Được', 'Không được', 'Chưa thử'] },
-        { k: 'q25', s: 'F', t: 'short', opt: 1, q: 'Có câu trả lời nào của AI làm bạn thấy sai, khó chịu hoặc khó hiểu không?', ph: 'Bạn đã hỏi gì và AI trả lời ra sao?' },
+        { k: 'q25', s: 'F', t: 'short', opt: 1, when: [[['ai', ['Đã dùng']]]], q: 'Có câu trả lời nào của AI làm bạn thấy sai, khó chịu hoặc khó hiểu không?', ph: 'Bạn đã hỏi gì và AI trả lời ra sao?' },
         { k: 'q26', s: 'G', t: 'scale', q: 'Đăng ký bán hàng và đọc thoả thuận người bán có rõ ràng không?', lo: 'Rất khó hiểu', hi: 'Rất rõ ràng' },
         { k: 'q27', s: 'G', t: 'scale', q: 'Đăng sản phẩm, xem đơn và trả lời tin nhắn khách có dễ không?', lo: 'Rất khó', hi: 'Rất dễ', note: { opt: 1, label: 'Bạn bị vướng ở đâu?', ph: 'Ví dụ: không tải được ảnh sản phẩm…' } },
         { k: 'q28', s: 'H', t: 'long', opt: 1, q: 'Mô tả lỗi nặng nhất bạn gặp: bạn đang làm gì, trang hiện ra gì?', ph: 'Bạn đang làm gì → bấm vào đâu → trang hiện ra gì.', img: 1 },
@@ -80,7 +81,9 @@
     }
     const SELLER = ['Người bán', 'Cả hai'];
     const secVisible = (s, a) => s !== 'G' || SELLER.includes(a.q1);
-    const qVisible = (q, a) => secVisible(q.s, a) && (!q.show || q.show(a));
+    /* điều kiện hiện câu: dạng dữ liệu để máy chủ kiểm tra y hệt (OR của các nhóm AND) */
+    const condOk = (w, a) => !w || w.some(g => g.every(([k, vs]) => [].concat(a[k] == null ? [] : a[k]).some(x => vs.includes(x))));
+    const qVisible = (q, a) => secVisible(q.s, a) && condOk(q.when, a);
     const esc = v => String(v !== null && v !== void 0 ? v : '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     const $ = id => document.getElementById(id);
     const main = $('main'), MAX_IMG = 2, KEY = 'lgbt-survey-v3', API = /^https?:$/.test(location.protocol);
@@ -259,10 +262,8 @@
         }
         if (q.d)
             $('d-' + base).hidden = A[base] !== q.d.when;
-        if (base === 'q13') {
-            const q14 = Q.find(x => x.k === 'q14');
-            $('q-q14').hidden = !qVisible(q14, A);
-        }
+        Q.forEach(x => { const b = $('q-' + x.k); if (b)
+            b.hidden = !qVisible(x, A); }); /* câu phụ thuộc: chỉ hiện khi hợp với câu trả lời trước */
         markDirty();
         meter();
         if (!was && !missing(q).length) {
@@ -1050,7 +1051,7 @@
             ins.push(`Bước đặt hàng hay lỗi nhất: <b>${esc(e14[0])}</b> (${e14[1]} người).`);
         const q7 = R.filter(r => has(r, 'q7'));
         if (q7.length)
-            ins.push(`<b>${pct(q7.filter(r => ans(r, 'q7') === 'Có').length, q7.length)}%</b> người gặp lỗi hiển thị trên điện thoại.`);
+            ins.push(`<b>${pct(q7.filter(r => ans(r, 'q7') === 'Có').length, q7.length)}%</b> người dùng điện thoại/máy tính bảng gặp lỗi hiển thị.`);
         const q18 = R.filter(r => has(r, 'q18'));
         if (q18.length)
             ins.push(`<b>${pct(q18.filter(r => ans(r, 'q18') === 'Có').length, q18.length)}%</b> người gặp lỗi khi đăng ký/đăng nhập.`);
