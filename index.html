@@ -218,7 +218,8 @@ header.top{background:#fffdf8;background:rgba(255,253,248,.9);border-bottom:0;bo
 .quote::before,.quote::after{content:"❖";color:var(--gold);font-style:normal;margin:0 10px;font-size:12px;vertical-align:2px}
 .hello{background:linear-gradient(135deg,var(--soft),transparent 80%);border-left:4px solid var(--pri2)}
 .hello h3{font:700 18px/1.4 "Lora",Georgia,serif;color:var(--pri)}
-.hello p+p{margin-top:10px}.hello a{color:var(--pri);font-weight:600;white-space:nowrap;text-underline-offset:3px}.hello .sign{color:var(--ink);margin-top:14px}
+/* lời chào kiểu thư, trình bày theo APA: căn đều hai bên, thụt đầu dòng 0,5 inch, giãn dòng đều */
+.hello{padding:22px 26px}.hello h3{margin:0 0 12px;line-height:1.5}.hello p{margin:0;text-align:justify;text-justify:inter-word;text-indent:2.2em;line-height:1.8;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}.hello p+p{margin-top:8px}.hello a{color:var(--pri);text-underline-offset:3px}.hello i{font-style:italic}.hello .sign{text-indent:0;text-align:left;color:var(--ink);margin-top:16px}@media(max-width:520px){.hello{padding:16px 16px}.hello p{text-indent:1.5em;line-height:1.75;font-size:15px}}
 .feat{background:var(--card)}
 .feat .ic{background:linear-gradient(135deg,var(--pri),var(--pri2) 60%,var(--clay));color:#fff8e7;box-shadow:0 8px 16px -8px rgba(139,26,26,.7);transition:transform .3s}
 .feat:hover .ic{transform:rotate(-8deg) scale(1.08)}
