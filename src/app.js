@@ -14,6 +14,7 @@ const CHEER={A:'Chào bạn! Mình đi cùng bạn từng phần nhé.',B:'Trang
 const PROVINCES=['Hà Nội','TP. Hồ Chí Minh','Hải Phòng','Đà Nẵng','Cần Thơ','Huế','An Giang','Bắc Ninh','Cà Mau','Cao Bằng','Đắk Lắk','Điện Biên','Đồng Nai','Đồng Tháp','Gia Lai','Hà Tĩnh','Hưng Yên','Khánh Hòa','Lai Châu','Lâm Đồng','Lạng Sơn','Lào Cai','Nghệ An','Ninh Bình','Phú Thọ','Quảng Ngãi','Quảng Ninh','Quảng Trị','Sơn La','Tây Ninh','Thái Nguyên','Thanh Hóa','Tuyên Quang','Vĩnh Long','Ngoài Việt Nam'];
 const YN=['Có','Không'];
 const Q=[
+ {k:'name',s:'A',t:'short',opt:1,q:'Tên của bạn',ph:'Tên hoặc biệt danh, có thể bỏ trống'},
  {k:'q1',s:'A',t:'single',q:'Bạn dùng LGBT với vai trò gì?',o:['Người mua','Người bán','Cả hai','Chỉ xem thử']},
  {k:'age',s:'A',t:'single',q:'Bạn bao nhiêu tuổi?',o:['Dưới 18','18–24','25–34','35–44','45–54','55 trở lên']},
  {k:'born',s:'A',t:'select',q:'Bạn sinh ra ở tỉnh/thành phố nào?',o:PROVINCES,ph:'Chọn tỉnh/thành phố',hint:'Theo 34 tỉnh, thành phố sau sáp nhập năm 2025.'},
@@ -650,7 +651,7 @@ function pDevices(){
 }
 function pList(R){
   return `<p class="small" style="margin-top:12px">${R.length} phiếu theo bộ lọc. Bấm vào một phiếu để xem chi tiết.</p>${R.map(r=>{const a=r.answers||{}, d=r.device||{}, g=r.geo||{};
-   return `<details class="resp"><summary>${r._sus?.length?`<span class="pill p" title="${esc(r._sus.join(', '))}">⚠ Đáng ngờ: ${esc(r._sus.join(', '))}</span>`:''}<span class="pill${r.status==='complete'?'':' p'}">${r.status==='complete'?'Hoàn thành':'Dở dang · phần '+(r.reached||0)}</span> ${esc(dstr(r.updatedAt))} · ${esc(a.q1||'?')} · ${esc(a.age||'?')} · ${esc(a.born||'?')}${filled(a.q29)?' · NPS '+esc(a.q29):''}${r.edits?` · sửa ${r.edits} lần`:''}</summary>
+   return `<details class="resp"><summary>${r._sus?.length?`<span class="pill p" title="${esc(r._sus.join(', '))}">⚠ Đáng ngờ: ${esc(r._sus.join(', '))}</span>`:''}<span class="pill${r.status==='complete'?'':' p'}">${r.status==='complete'?'Hoàn thành':'Dở dang · phần '+(r.reached||0)}</span> ${esc(dstr(r.updatedAt))}${filled(a.name)?' · <b>'+esc(a.name)+'</b>':''} · ${esc(a.q1||'?')} · ${esc(a.age||'?')} · ${esc(a.born||'?')}${filled(a.q29)?' · NPS '+esc(a.q29):''}${r.edits?` · sửa ${r.edits} lần`:''}</summary>
     <p class="small">Bắt đầu ${esc(dstr(r.startedAt))}${r.durationSec?` · làm trong ${Math.round(r.durationSec/60)} phút`:''} · ${esc([d.type,d.os,d.browser,d.screen].filter(Boolean).join(' · '))} · ${esc([g.city,g.region,g.country].filter(Boolean).join(', ')||'Không rõ khu vực')}</p>
     <dl>${Q.filter(q=>a[q.k]!==undefined).map(q=>`<dt>${q.n}. ${esc(q.q)}</dt><dd>${esc(show(q,a))}</dd>`).join('')}</dl>
     ${r.imgCount?`<div class="imgs" data-r="${esc(r.id)}"><p class="small">Có ${r.imgCount} ảnh chụp màn hình, đang tải…</p></div>`:''}

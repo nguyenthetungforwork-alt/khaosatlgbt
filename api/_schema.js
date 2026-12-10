@@ -1,5 +1,10 @@
 // Tự sinh từ danh sách câu hỏi trong src/app.js (node tools/gen-schema.js). Máy chủ dùng để chỉ nhận đáp án hợp lệ.
 module.exports = {
+ "name": {
+  "t": "short",
+  "s": "A",
+  "opt": 1
+ },
  "q1": {
   "t": "single",
   "s": "A",

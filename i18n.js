@@ -22,7 +22,7 @@ UI: {
  startResume:['Tiếp tục khảo sát','Continue the survey','继续答题'],
  start:['Bắt đầu khảo sát','Start the survey','开始答题'],
  fresh:['Làm phiếu mới','Start a new response','重新填写'],
- privacy:['Không hỏi tên, email hay số điện thoại. Trang tự ghi nhận loại thiết bị, trình duyệt, kích thước màn hình và khu vực gần đúng để phân tích; không lưu địa chỉ IP gốc.','We never ask for your name, email or phone number. The page records device type, browser, screen size and approximate area for analysis; your raw IP address is not stored.','我们不会询问姓名、邮箱或电话。页面会记录设备类型、浏览器、屏幕尺寸和大致地区用于分析，不保存原始 IP 地址。'],
+ privacy:['Ô tên không bắt buộc, ghi biệt danh cũng được. Phiếu không hỏi email hay số điện thoại. Trang tự ghi nhận loại thiết bị, trình duyệt, kích thước màn hình và khu vực gần đúng để phân tích; không lưu địa chỉ IP gốc.','The name field is optional and a nickname is fine. We never ask for your email or phone number. The page records device type, browser, screen size and approximate area for analysis; your raw IP address is not stored.','姓名一栏可不填，也可以填昵称。我们不会询问邮箱或电话。页面会记录设备类型、浏览器、屏幕尺寸和大致地区用于分析，不保存原始 IP 地址。'],
  part:['PHẦN {i} / {n}','PART {i} / {n}','第 {i} / {n} 部分'],
  partS:['Phần {s}','Part {s}','第 {s} 部分'],
  home:['‹ Trang chào','‹ Welcome','‹ 首页'],
@@ -96,6 +96,7 @@ MSG: {
 },
 /* Mỗi câu: q, o (mảng cùng thứ tự hoặc bảng đổi tên), lo, hi, hint, ph, d (nhãn mô tả thêm), nl/np (ghi chú) */
 Q: {
+ name:{en:{q:'Your name',ph:'Name or nickname, optional'},zh:{q:'您的姓名',ph:'姓名或昵称，可不填'}},
  q1:{en:{q:'In what role do you use LGBT?',o:['Buyer','Seller','Both','Just browsing']},zh:{q:'您以什么身份使用 LGBT？',o:['买家','卖家','两者都是','只是随便看看']}},
  age:{en:{q:'How old are you?',o:['Under 18','18–24','25–34','35–44','45–54','55 or older']},zh:{q:'您的年龄是？',o:['18岁以下','18–24岁','25–34岁','35–44岁','45–54岁','55岁及以上']}},
  born:{en:{q:'Which province or city were you born in?',ph:'Choose a province/city',hint:'The 34 provinces and cities after the 2025 merger.',o:{'Ngoài Việt Nam':'Outside Vietnam','Hà Nội':'Hà Nội (Hanoi)','TP. Hồ Chí Minh':'Ho Chi Minh City'}},zh:{q:'您出生在哪个省/市？',ph:'选择省/市',hint:'按 2025 年合并后的 34 个省市。',o:{'Ngoài Việt Nam':'越南以外','Hà Nội':'Hà Nội（河内）','TP. Hồ Chí Minh':'胡志明市','Hải Phòng':'Hải Phòng（海防）','Đà Nẵng':'Đà Nẵng（岘港）','Huế':'Huế（顺化）','Cần Thơ':'Cần Thơ（芹苴）'}}},
@@ -132,12 +133,12 @@ Q: {
 }
 };
 window.I18N.POL = {
- updated:['Cập nhật lần cuối: 09/12/2026','Last updated: 9 December 2026','最后更新：2026年12月9日'],
+ updated:['Cập nhật lần cuối: 10/12/2026','Last updated: 10 December 2026','最后更新：2026年12月10日'],
  terms:[
 `<h2>Điều khoản sử dụng</h2>
 <p>Trang này là phiếu khảo sát trải nghiệm người dùng của sàn gốm Bát Tràng trực tuyến LGBT (lgbt-nine.vercel.app). Khi bấm “Bắt đầu khảo sát”, bạn đồng ý với các điều khoản dưới đây và với Chính sách bảo mật.</p>
 <h3>1. Tham gia tự nguyện</h3><p>Việc tham gia là tự nguyện và miễn phí. Bạn có thể dừng bất cứ lúc nào, sửa câu trả lời trên cùng thiết bị, hoặc rút lại (xoá) phiếu của mình.</p>
-<h3>2. Nội dung bạn gửi</h3><ul><li>Trả lời trung thực theo trải nghiệm của chính bạn.</li><li>Không ghi tên, số điện thoại, email, số tài khoản, mật khẩu hay thông tin cá nhân của bạn hoặc người khác vào ô trả lời.</li><li>Không gửi nội dung vi phạm pháp luật, xúc phạm, quảng cáo hoặc mã độc. Phiếu vi phạm có thể bị xoá.</li></ul>
+<h3>2. Nội dung bạn gửi</h3><ul><li>Trả lời trung thực theo trải nghiệm của chính bạn.</li><li>Không ghi tên, số điện thoại, email, số tài khoản, mật khẩu hay thông tin cá nhân của bạn hoặc người khác vào ô trả lời (trừ ô Tên ở phần A, không bắt buộc).</li><li>Không gửi nội dung vi phạm pháp luật, xúc phạm, quảng cáo hoặc mã độc. Phiếu vi phạm có thể bị xoá.</li></ul>
 <h3>3. Ảnh chụp màn hình</h3><p>Chỉ đính kèm ảnh chụp trang LGBT khi gặp lỗi. Hãy che các thông tin nhạy cảm (địa chỉ, số điện thoại, mã đơn, số tài khoản) trước khi gửi.</p>
 <h3>4. Sử dụng ý kiến của bạn</h3><p>Bạn đồng ý để nhóm phát triển LGBT dùng câu trả lời của bạn, ở dạng không định danh, để phân tích, sửa lỗi, cải thiện sàn và lập báo cáo tổng hợp.</p>
 <h3>5. Hành vi bị cấm</h3><p>Không gửi phiếu tự động hàng loạt, dò mật khẩu khu vực quản trị, can thiệp hoặc tấn công hệ thống. Hệ thống tự giới hạn và tạm chặn các truy cập bất thường.</p>
@@ -147,7 +148,7 @@ window.I18N.POL = {
 `<h2>Terms of Use</h2>
 <p>This page is the user experience survey of LGBT, the Bát Tràng online ceramics marketplace (lgbt-nine.vercel.app). By tapping “Start the survey”, you agree to these terms and to the Privacy Policy.</p>
 <h3>1. Voluntary participation</h3><p>Taking part is voluntary and free. You can stop at any time, edit your answers on the same device, or withdraw (delete) your response.</p>
-<h3>2. What you submit</h3><ul><li>Answer honestly, based on your own experience.</li><li>Do not enter names, phone numbers, emails, bank details, passwords or other personal information about yourself or anyone else.</li><li>Do not submit illegal, abusive or promotional content or malicious code. Responses that break these rules may be deleted.</li></ul>
+<h3>2. What you submit</h3><ul><li>Answer honestly, based on your own experience.</li><li>Do not enter names, phone numbers, emails, bank details, passwords or other personal information about yourself or anyone else in the answer boxes (except the optional Name field in Part A).</li><li>Do not submit illegal, abusive or promotional content or malicious code. Responses that break these rules may be deleted.</li></ul>
 <h3>3. Screenshots</h3><p>Only attach screenshots of the LGBT site when something goes wrong. Please cover sensitive details (address, phone number, order number, bank details) before sending.</p>
 <h3>4. How we use your feedback</h3><p>You allow the LGBT team to use your answers, without identifying you, to analyse, fix bugs, improve the marketplace and publish aggregate reports.</p>
 <h3>5. Prohibited behaviour</h3><p>Do not submit responses automatically in bulk, guess the admin password, or interfere with or attack the system. The system automatically limits and temporarily blocks unusual traffic.</p>
@@ -157,7 +158,7 @@ window.I18N.POL = {
 `<h2>使用条款</h2>
 <p>本页面是八场陶瓷在线商城 LGBT（lgbt-nine.vercel.app）的用户体验调查问卷。点击“开始答题”即表示您同意以下条款及隐私政策。</p>
 <h3>1. 自愿参与</h3><p>参与完全自愿且免费。您可随时停止，在同一设备上修改答案，或撤回（删除）您的答卷。</p>
-<h3>2. 您提交的内容</h3><ul><li>请根据亲身体验如实作答。</li><li>请勿在答题框中填写您或他人的姓名、电话、邮箱、银行账户、密码等个人信息。</li><li>请勿提交违法、侮辱、广告内容或恶意代码。违规答卷可能被删除。</li></ul>
+<h3>2. 您提交的内容</h3><ul><li>请根据亲身体验如实作答。</li><li>请勿在答题框中填写您或他人的姓名、电话、邮箱、银行账户、密码等个人信息（A 部分选填的姓名一栏除外）。</li><li>请勿提交违法、侮辱、广告内容或恶意代码。违规答卷可能被删除。</li></ul>
 <h3>3. 截图</h3><p>仅在遇到错误时附上 LGBT 网站的截图。发送前请遮盖地址、电话、订单号、银行账户等敏感信息。</p>
 <h3>4. 意见的使用</h3><p>您同意 LGBT 团队以不识别个人身份的方式使用您的答案，用于分析、修复问题、改进商城及发布汇总报告。</p>
 <h3>5. 禁止行为</h3><p>禁止批量自动提交、猜测管理员密码、干扰或攻击系统。系统会自动限制并暂时封锁异常访问。</p>
@@ -167,7 +168,7 @@ window.I18N.POL = {
  privacy:[
 `<h2>Chính sách bảo mật</h2>
 <p>Chúng tôi chỉ thu thập những gì cần cho việc khảo sát và xử lý theo Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15.</p>
-<h3>1. Thông tin được thu thập</h3><ul><li><b>Câu trả lời bạn nhập</b>, gồm vai trò, độ tuổi, nơi sinh và ý kiến. Phiếu không hỏi tên, email hay số điện thoại.</li><li><b>Ảnh chụp màn hình</b> nếu bạn tự đính kèm (tối đa 2 ảnh).</li><li><b>Thông tin kỹ thuật tự động</b>: loại thiết bị, hệ điều hành, trình duyệt, kích thước màn hình, ngôn ngữ, múi giờ, loại mạng, trang dẫn bạn tới đây.</li><li><b>Khu vực gần đúng</b> (quốc gia, tỉnh, thành phố) suy ra từ mạng, và một mã băm một chiều của địa chỉ IP. Địa chỉ IP gốc không được lưu.</li></ul>
+<h3>1. Thông tin được thu thập</h3><ul><li><b>Câu trả lời bạn nhập</b>, gồm tên (nếu bạn ghi), vai trò, độ tuổi, nơi sinh và ý kiến. Phiếu không hỏi email hay số điện thoại.</li><li><b>Ảnh chụp màn hình</b> nếu bạn tự đính kèm (tối đa 2 ảnh).</li><li><b>Thông tin kỹ thuật tự động</b>: loại thiết bị, hệ điều hành, trình duyệt, kích thước màn hình, ngôn ngữ, múi giờ, loại mạng, trang dẫn bạn tới đây.</li><li><b>Khu vực gần đúng</b> (quốc gia, tỉnh, thành phố) suy ra từ mạng, và một mã băm một chiều của địa chỉ IP. Địa chỉ IP gốc không được lưu.</li></ul>
 <h3>2. Mục đích</h3><p>Phân tích trải nghiệm, tìm và sửa lỗi, cải thiện sàn LGBT, lập báo cáo tổng hợp, và chống gửi rác hoặc lạm dụng.</p>
 <h3>3. Dữ liệu lưu trên máy bạn</h3><p>Trình duyệt của bạn lưu bản nháp câu trả lời, mã phiếu và mã thiết bị ngẫu nhiên, ngôn ngữ, giao diện sáng/tối và vị trí linh vật, để bạn làm tiếp và sửa được. Trang không dùng cookie quảng cáo hay công cụ theo dõi của bên thứ ba.</p>
 <h3>4. Lưu trữ và bảo vệ</h3><p>Dữ liệu được truyền qua HTTPS và lưu trong cơ sở dữ liệu Upstash Redis kết nối với Vercel, đặt tại vùng iad1 (Hoa Kỳ). Chi tiết xem trang “Điều khoản bảo mật”. Chỉ quản trị viên có mật khẩu mới xem và xuất được dữ liệu. Hệ thống khoá tạm khi đoán sai mật khẩu, giới hạn gửi hàng loạt và chặn chạy mã lạ trên trang.</p>
@@ -178,7 +179,7 @@ window.I18N.POL = {
 <h3>9. Thay đổi chính sách</h3><p>Chính sách có thể được cập nhật trên trang này, kèm ngày cập nhật.</p>`,
 `<h2>Privacy Policy</h2>
 <p>We only collect what the survey needs, and we process it in line with Vietnam’s Personal Data Protection Law No. 91/2025/QH15.</p>
-<h3>1. What we collect</h3><ul><li><b>Your answers</b>, including role, age group, birthplace and comments. The survey does not ask for your name, email or phone number.</li><li><b>Screenshots</b>, if you choose to attach them (up to 2).</li><li><b>Technical information collected automatically</b>: device type, operating system, browser, screen size, language, time zone, network type and the page that referred you.</li><li><b>Approximate area</b> (country, province, city) derived from your network, and a one-way hash of your IP address. Your raw IP address is not stored.</li></ul>
+<h3>1. What we collect</h3><ul><li><b>Your answers</b>, including your name (if you give one), role, age group, birthplace and comments. The survey does not ask for your email or phone number.</li><li><b>Screenshots</b>, if you choose to attach them (up to 2).</li><li><b>Technical information collected automatically</b>: device type, operating system, browser, screen size, language, time zone, network type and the page that referred you.</li><li><b>Approximate area</b> (country, province, city) derived from your network, and a one-way hash of your IP address. Your raw IP address is not stored.</li></ul>
 <h3>2. Why</h3><p>To analyse the experience, find and fix bugs, improve the LGBT marketplace, produce aggregate reports, and prevent spam or abuse.</p>
 <h3>3. Data stored on your device</h3><p>Your browser keeps your draft answers, a random response ID and device ID, language, light/dark theme and the mascot position so you can continue and edit. The site uses no advertising cookies or third-party trackers.</p>
 <h3>4. Storage and protection</h3><p>Data is sent over HTTPS and stored in an Upstash Redis database connected to Vercel, in region iad1 (USA). See “Security Terms” for details. Only admins with the password can view or export it. The system locks out repeated wrong passwords, limits bulk submissions and blocks unknown scripts on the page.</p>
@@ -189,7 +190,7 @@ window.I18N.POL = {
 <h3>9. Changes</h3><p>This policy may be updated on this page, with the date of the update.</p>`,
 `<h2>隐私政策</h2>
 <p>我们只收集调查所需的信息，并依照越南《个人数据保护法》（第 91/2025/QH15 号）处理。</p>
-<h3>1. 收集的信息</h3><ul><li><b>您填写的答案</b>，包括身份、年龄段、出生地和意见。问卷不询问姓名、邮箱或电话。</li><li><b>截图</b>：仅在您主动附上时收集（最多 2 张）。</li><li><b>自动收集的技术信息</b>：设备类型、操作系统、浏览器、屏幕尺寸、语言、时区、网络类型及来源页面。</li><li><b>大致地区</b>（国家、省、城市），根据网络推断；以及 IP 地址的单向哈希值。不保存原始 IP 地址。</li></ul>
+<h3>1. 收集的信息</h3><ul><li><b>您填写的答案</b>，包括姓名（如填写）、身份、年龄段、出生地和意见。问卷不询问邮箱或电话。</li><li><b>截图</b>：仅在您主动附上时收集（最多 2 张）。</li><li><b>自动收集的技术信息</b>：设备类型、操作系统、浏览器、屏幕尺寸、语言、时区、网络类型及来源页面。</li><li><b>大致地区</b>（国家、省、城市），根据网络推断；以及 IP 地址的单向哈希值。不保存原始 IP 地址。</li></ul>
 <h3>2. 用途</h3><p>分析使用体验、发现并修复问题、改进 LGBT 商城、生成汇总报告，以及防止垃圾提交或滥用。</p>
 <h3>3. 保存在您设备上的数据</h3><p>浏览器会保存您的答题草稿、随机答卷编号和设备编号、语言、浅色/深色模式和吉祥物位置，方便您继续作答和修改。本网站不使用广告 Cookie 或第三方追踪工具。</p>
 <h3>4. 存储与保护</h3><p>数据通过 HTTPS 传输，存放在与 Vercel 连接的 Upstash Redis 数据库中，位于 iad1 区域（美国）。详情请见“安全条款”。只有持有密码的管理员才能查看和导出。系统会在多次输错密码时暂时锁定，限制批量提交，并阻止页面运行未知脚本。</p>
