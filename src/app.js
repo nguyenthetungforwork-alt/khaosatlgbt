@@ -14,7 +14,7 @@ const CHEER={A:'Chào bạn! Mình đi cùng bạn từng phần nhé.',B:'Trang
 const PROVINCES=['Hà Nội','TP. Hồ Chí Minh','Hải Phòng','Đà Nẵng','Cần Thơ','Huế','An Giang','Bắc Ninh','Cà Mau','Cao Bằng','Đắk Lắk','Điện Biên','Đồng Nai','Đồng Tháp','Gia Lai','Hà Tĩnh','Hưng Yên','Khánh Hòa','Lai Châu','Lâm Đồng','Lạng Sơn','Lào Cai','Nghệ An','Ninh Bình','Phú Thọ','Quảng Ngãi','Quảng Ninh','Quảng Trị','Sơn La','Tây Ninh','Thái Nguyên','Thanh Hóa','Tuyên Quang','Vĩnh Long','Ngoài Việt Nam'];
 const YN=['Có','Không'];
 const Q=[
- {k:'name',s:'A',t:'short',opt:1,q:'Tên của bạn',ph:'Tên hoặc biệt danh, có thể bỏ trống'},
+ {k:'name',s:'A',t:'short',q:'Tên của bạn',ph:'Tên hoặc biệt danh của bạn'},
  {k:'q1',s:'A',t:'single',q:'Bạn dùng LGBT với vai trò gì?',o:['Người mua','Người bán','Cả hai','Chỉ xem thử']},
  {k:'age',s:'A',t:'single',q:'Bạn bao nhiêu tuổi?',o:['Dưới 18','18–24','25–34','35–44','45–54','55 trở lên']},
  {k:'born',s:'A',t:'select',q:'Bạn sinh ra ở tỉnh/thành phố nào?',o:PROVINCES,ph:'Chọn tỉnh/thành phố',hint:'Theo 34 tỉnh, thành phố sau sáp nhập năm 2025.'},
@@ -122,7 +122,7 @@ function scene(k){
 function home(){
   const resume=Object.keys(A).length>0&&!S.completed;
   main.innerHTML=`<div class="card"><div class="hero" style="min-height:340px">${scene('home')}<div class="tx"><span class="kick">${tr('kick')}</span><h1>${tr('h1')}</h1><p>${tr('lead')}</p></div></div>
-  <div class="body"><div class="hello"><h3>${tr('hello')}</h3><p>${tr('intro')}</p></div>
+  <div class="body"><div class="hello"><h3>${tr('hello')}</h3>${tr('intro')}</div>
   <div class="feats">
    <div class="feat"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/></svg></div><b>${tr('f1')}</b><span>${tr('f1s',{n:Q.length})}</span></div>
    <div class="feat"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></div><b>${tr('f2')}</b><span>${tr('f2s')}</span></div>

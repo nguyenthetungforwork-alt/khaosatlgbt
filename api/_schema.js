@@ -2,8 +2,7 @@
 module.exports = {
  "name": {
   "t": "short",
-  "s": "A",
-  "opt": 1
+  "s": "A"
  },
  "q1": {
   "t": "single",
