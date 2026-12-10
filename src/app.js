@@ -80,6 +80,8 @@ try{ const s=JSON.parse(localStorage.getItem(KEY)||'null'); if(s&&s.rid) S=s; }c
 let A=S.a, images=Array.isArray(S.img)?S.img.filter(x=>typeof x==='string').slice(0,2):[], view='home', step=0;
 /* tải lại trang: mở lại đúng chỗ đang làm, không quay về đầu */
 if(['form','review','done'].includes(S.view)&&Object.keys(A).length||S.view==='form'){ view=S.view; step=Math.max(0,+S.step||0); if(view==='done'&&!S.completed) view='review'; }
+const AGREE_V=1; /* đổi số này khi thoả thuận thay đổi để mọi người đồng ý lại */
+const agreed=()=>!!S.agreedAt&&S.agreeV===AGREE_V;
 const save=()=>{ S.a=A; try{ localStorage.setItem(KEY,JSON.stringify(S)); }catch(e){ try{ const t=Object.assign({},S,{img:[]}); localStorage.setItem(KEY,JSON.stringify(t)); }catch(_){} } };
 const steps=()=>Object.keys(SECS).filter(s=>secVisible(s,A));
 const filled=v=>Array.isArray(v)?v.length>0:v!==''&&v!=null&&!(typeof v==='string'&&!v.trim());
@@ -129,7 +131,7 @@ function home(){
   <div class="center"><button class="btn pri big" id="start" type="button">${tr(S.completed?'startReview':resume?'startResume':'start')} →</button>
   ${S.completed||resume?` <button class="btn" id="fresh" type="button">${tr('fresh')}</button>`:''}<span class="hslot" aria-hidden="true"></span></div>
   <p class="consent">${tr('consent')}</p><p class="privacy">${tr('privacy')}</p>${S.reached||S.completed?`<p class="center" style="margin-top:12px"><button class="btn sm" id="wd" type="button">${tr('withdraw')}</button></p>`:''}<p class="good center" id="wdMsg" role="status">${esc(wdNote)}</p></div></div>`; wdNote='';
-  $('start').onclick=()=>{ if(S.completed){view='review';} else { view='form'; step=Math.min(S.reached||0,steps().length-1); } render(); };
+  $('start').onclick=()=>{ if(!agreed()){ view='agree'; return render(); } goSurvey(); };
   bindWithdraw();
   if($('fresh')) $('fresh').onclick=()=>{ S={a:{},rid:uid(),startedAt:Date.now(),reached:0,completed:false}; A=S.a; images=[]; save(); render(); };
   say(cheerTxt('A'),6000);
@@ -210,7 +212,7 @@ function sync(status,keep){
   if(!API) return Promise.resolve({ok:false,status:0});
   const ans={}; for(const q of Q){ if(!qVisible(q,A)) continue; const v=A[q.k]; ans[q.k]=v===undefined?(q.t==='multi'?[]:''):v;
     if(q.d) ans[q.k+'_d']=v===q.d.when?String(A[q.k+'_d']||'').trim():''; if(q.note) ans[q.k+'_note']=String(A[q.k+'_note']||'').trim(); }
-  const body={id:S.rid,vid,status,final:!!S.wantComplete,reached:S.reached,startedAt:S.startedAt,answers:ans,device:device(),lang:LANG};
+  const body={id:S.rid,vid,status,final:!!S.wantComplete,consent:{v:S.agreeV||0,at:S.agreedAt||0},reached:S.reached,startedAt:S.startedAt,answers:ans,device:device(),lang:LANG};
   if(status==='complete') body.images=images.slice(0,MAX_IMG);
   const json=JSON.stringify(body);
   return fetch('/api/submit',{method:'POST',headers:{'Content-Type':'application/json'},body:json,keepalive:!!keep&&json.length<60000});
@@ -231,6 +233,7 @@ async function flush(keep){
   if(r&&r.ok){ S.dirty=false; retryN=0; clearTimeout(retryT);
     if(S.wantComplete){ S.wantComplete=false; S.completed=true; S.submittedAt=Date.now(); if(view==='review'){ save(); view='done'; render(); } }
     save(); setSave('saved'); return r; }
+  if(r&&r.status===428){ S.agreedAt=0; S.wantComplete=false; save(); setSave('saveLocal'); if(view==='form'||view==='review'){ view='agree'; render(); } return r; }
   if(r&&r.status>=400&&r.status<500&&r.status!==429&&r.status!==408){ S.dirty=false; S.wantComplete=false; save(); setSave('saveBad'); return r; }
   retryN++; clearTimeout(retryT); retryT=setTimeout(()=>flush(),Math.min(120000,5000*Math.pow(2,Math.min(retryN,5)))); setSave('saveOffline'); save(); return r;
 }
@@ -282,9 +285,24 @@ function bindWithdraw(){
     S={a:{},rid:uid(),startedAt:Date.now(),reached:0,completed:false}; A=S.a; images=[]; save(); wdNote=tr('withdrawn'); view='home'; render();
   };
 }
+function goSurvey(){ if(S.completed){view='review';} else { view='form'; step=Math.min(S.reached||0,steps().length-1); } render(); }
+/* màn hình thoả thuận: phải đánh dấu đồng ý mới vào được phiếu */
+function agreeView(){
+  const P=I.POL||{}, i=LI[LANG], html=(P.agree||[])[i]||(P.agree||[])[0]||'', up=(P.updated||[])[i]||'';
+  main.innerHTML=`<div class="card"><div class="hero" style="min-height:220px">${scene('home')}<div class="tx"><span class="kick">${tr('agreeKick')}</span><h1>${tr('agreeH')}</h1><p>${tr('agreeP')}</p></div></div>
+   <div class="body"><div class="agreebox doc" tabindex="0" role="document" aria-label="${esc(tr('agreeH'))}">${html}<p class="upd">${esc(up)}</p></div>
+   <label class="agreechk"><input type="checkbox" id="agChk"><span>${tr('agreeChk')}</span></label>
+   <p class="msg" id="agErr" role="alert"></p>
+   <div class="agreebtns"><button class="btn" type="button" id="agNo">${tr('agreeNo')}</button><button class="btn pri big" type="button" id="agGo" aria-disabled="true">${tr('agreeGo')}</button></div></div></div>`;
+  const chk=$('agChk'), go=$('agGo'), upd=()=>{ go.setAttribute('aria-disabled',chk.checked?'false':'true'); go.classList.toggle('off',!chk.checked); if(chk.checked) $('agErr').textContent=''; };
+  chk.onchange=upd; upd();
+  go.onclick=()=>{ if(!chk.checked){ $('agErr').textContent=tr('agreeNeed'); chk.focus(); grumble(pick('miss')); return; }
+    S.agreedAt=Date.now(); S.agreeV=AGREE_V; if(Object.keys(A).length) S.dirty=true; save(); cheer(pick('sec')); goSurvey(); };
+  $('agNo').onclick=()=>{ view='home'; render(); };
+}
 function policy(kind){
   const P=I.POL||{}, i=LI[LANG], html=(P[kind]||[])[i]||(P[kind]||[])[0]||'', up=(P.updated||[])[i]||'';
-  main.innerHTML=`<div class="card"><div class="body doc">${html}<p class="upd">${esc(up)}</p><p style="margin-top:22px"><a class="btn pri" href="#">${tr('backHome')}</a></p></div></div>`;
+  main.innerHTML=`<div class="card"><div class="body doc">${html}<p class="upd">${esc(up)}</p>${kind==='agree'&&agreed()?`<p class="good">${esc(tr('agreeDone',{t:new Date(S.agreedAt).toLocaleString(LANG==='zh'?'zh-CN':LANG)}))}</p>`:''}<p style="margin-top:22px"><a class="btn pri" href="#">${tr('backHome')}</a></p></div></div>`;
 }
 
 /* ===== xem lại & gửi ===== */
@@ -671,10 +689,10 @@ function bindList(R){
 /* xuất file */
 const cell=v=>{ v=Array.isArray(v)?v.join('; '):String(v??''); if(/^[=+\-@\t\r]/.test(v)) v="'"+v; return '"'+v.replace(/"/g,'""')+'"'; };
 function csvResp(R){
-  const head=['Mã phiếu','Trạng thái','Bắt đầu','Cập nhật','Thời gian làm (phút)','Số lần sửa','Đã qua phần'], keys=[];
+  const head=['Mã phiếu','Trạng thái','Đồng ý thoả thuận lúc','Bắt đầu','Cập nhật','Thời gian làm (phút)','Số lần sửa','Đã qua phần'], keys=[];
   for(const q of Q){ head.push(`${q.n}. ${q.q}`); keys.push(q.k); if(q.d){ head.push(`${q.n}. (mô tả)`); keys.push(q.k+'_d'); } if(q.note){ head.push(`${q.n}. (ghi chú)`); keys.push(q.k+'_note'); } }
   head.push('Đáng ngờ','Ngôn ngữ phiếu','Loại máy','Hệ điều hành','Trình duyệt','Màn hình','Ngôn ngữ','Múi giờ','Mạng','Quốc gia','Tỉnh/vùng','Thành phố','Số ảnh');
-  const lines=R.map(r=>{const d=r.device||{}, g=r.geo||{}; return [r.id,r.status==='complete'?'Hoàn thành':'Dở dang',dstr(r.startedAt),dstr(r.updatedAt),r.durationSec?Math.round(r.durationSec/6)/10:'',r.edits||0,r.reached||0]
+  const lines=R.map(r=>{const d=r.device||{}, g=r.geo||{}; return [r.id,r.status==='complete'?'Hoàn thành':'Dở dang',r.consentAt?dstr(r.consentAt)+' (v'+(r.consentV||1)+')':'',dstr(r.startedAt),dstr(r.updatedAt),r.durationSec?Math.round(r.durationSec/6)/10:'',r.edits||0,r.reached||0]
     .concat(keys.map(k=>r.answers?.[k]??''),[(r._sus||[]).join('; '),LNAME[r.lang||'vi']||r.lang,d.type,d.os,d.browser,d.screen,d.lang,d.tz,d.net,g.country,g.region,g.city,r.imgCount||0]).map(cell).join(',');});
   return '﻿'+[head.map(cell).join(',')].concat(lines).join('\r\n');
 }
@@ -719,13 +737,14 @@ function bindExport(R){
 
 /* ===== điều hướng ===== */
 function render(){
-  const adm=location.hash==='#quan-tri', pol={'#dieu-khoan':'terms','#bao-mat':'privacy','#dieu-khoan-bao-mat':'security'}[location.hash];
+  const adm=location.hash==='#quan-tri', pol={'#dieu-khoan':'terms','#bao-mat':'privacy','#dieu-khoan-bao-mat':'security','#thoa-thuan':'agree'}[location.hash];
   if(adm) view='admin'; else if(pol) view='policy'; else if(view==='admin'||view==='policy') view='home';
+  if((view==='form'||view==='review')&&!agreed()) view='agree';
   if(view==='form') step=Math.max(0,Math.min(step,steps().length-1));
   if(!adm&&!pol&&(S.view!==view||S.step!==step)){ S.view=view; S.step=step; save(); }
   main.classList.toggle('wide',adm); $('next').disabled=false;
-  $('nav').hidden=!(view==='form'||view==='review'); $('mascot').hidden=adm||view==='policy'; document.body.classList.toggle('formview',view==='form'||view==='review'); $('foot').hidden=view==='form'||view==='review'; $('progBox').hidden=adm;
-  if(view==='home') home(); else if(view==='form') form(); else if(view==='review') review(); else if(view==='done') done(); else if(view==='policy') policy(pol); else { ADM.tok?loadAdmin():adminGate(); }
+  $('nav').hidden=!(view==='form'||view==='review'); $('mascot').hidden=adm||view==='policy'||view==='agree'; document.body.classList.toggle('formview',view==='form'||view==='review'); $('foot').hidden=view==='form'||view==='review'; $('progBox').hidden=adm;
+  if(view==='home') home(); else if(view==='form') form(); else if(view==='review') review(); else if(view==='done') done(); else if(view==='agree') agreeView(); else if(view==='policy') policy(pol); else { ADM.tok?loadAdmin():adminGate(); }
   if(!adm) meter(); scrollTo(0,0); if(typeof layoutMascot==='function') try{ layoutMascot(); }catch(e){}
 }
 addEventListener('hashchange',render);

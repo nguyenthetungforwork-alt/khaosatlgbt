@@ -169,7 +169,7 @@ window.I18N.POL = {
 `<h2>Chính sách bảo mật</h2>
 <p>Chúng tôi chỉ thu thập những gì cần cho việc khảo sát và xử lý theo Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15.</p>
 <h3>1. Thông tin được thu thập</h3><ul><li><b>Câu trả lời bạn nhập</b>, gồm tên (nếu bạn ghi), vai trò, độ tuổi, nơi sinh và ý kiến. Phiếu không hỏi email hay số điện thoại.</li><li><b>Ảnh chụp màn hình</b> nếu bạn tự đính kèm (tối đa 2 ảnh).</li><li><b>Thông tin kỹ thuật tự động</b>: loại thiết bị, hệ điều hành, trình duyệt, kích thước màn hình, ngôn ngữ, múi giờ, loại mạng, trang dẫn bạn tới đây.</li><li><b>Khu vực gần đúng</b> (quốc gia, tỉnh, thành phố) suy ra từ mạng, và một mã băm một chiều của địa chỉ IP. Địa chỉ IP gốc không được lưu.</li></ul>
-<h3>2. Mục đích</h3><p>Phân tích trải nghiệm, tìm và sửa lỗi, cải thiện sàn LGBT, lập báo cáo tổng hợp, và chống gửi rác hoặc lạm dụng.</p>
+<h3>2. Mục đích</h3><p>Dữ liệu chỉ dùng để <b>cập nhật sản phẩm và hiểu trải nghiệm người dùng</b>: phân tích trải nghiệm, tìm và sửa lỗi, cải thiện sàn LGBT, lập báo cáo tổng hợp, và chống gửi rác hoặc lạm dụng.</p>
 <h3>3. Dữ liệu lưu trên máy bạn</h3><p>Trình duyệt của bạn lưu bản nháp câu trả lời, mã phiếu và mã thiết bị ngẫu nhiên, ngôn ngữ, giao diện sáng/tối và vị trí linh vật, để bạn làm tiếp và sửa được. Trang không dùng cookie quảng cáo hay công cụ theo dõi của bên thứ ba.</p>
 <h3>4. Lưu trữ và bảo vệ</h3><p>Dữ liệu được truyền qua HTTPS và lưu trong cơ sở dữ liệu Upstash Redis kết nối với Vercel, đặt tại vùng iad1 (Hoa Kỳ). Chi tiết xem trang “Điều khoản bảo mật”. Chỉ quản trị viên có mật khẩu mới xem và xuất được dữ liệu. Hệ thống khoá tạm khi đoán sai mật khẩu, giới hạn gửi hàng loạt và chặn chạy mã lạ trên trang.</p>
 <h3>5. Bên thứ ba</h3><p>Vercel (máy chủ web), Upstash (cơ sở dữ liệu), Google Fonts (phông chữ) và Wikimedia (ảnh minh hoạ) có thể nhận địa chỉ IP của bạn khi trình duyệt tải nội dung từ họ. Chúng tôi không bán dữ liệu và không chia sẻ cho mục đích quảng cáo.</p>
@@ -180,7 +180,7 @@ window.I18N.POL = {
 `<h2>Privacy Policy</h2>
 <p>We only collect what the survey needs, and we process it in line with Vietnam’s Personal Data Protection Law No. 91/2025/QH15.</p>
 <h3>1. What we collect</h3><ul><li><b>Your answers</b>, including your name (if you give one), role, age group, birthplace and comments. The survey does not ask for your email or phone number.</li><li><b>Screenshots</b>, if you choose to attach them (up to 2).</li><li><b>Technical information collected automatically</b>: device type, operating system, browser, screen size, language, time zone, network type and the page that referred you.</li><li><b>Approximate area</b> (country, province, city) derived from your network, and a one-way hash of your IP address. Your raw IP address is not stored.</li></ul>
-<h3>2. Why</h3><p>To analyse the experience, find and fix bugs, improve the LGBT marketplace, produce aggregate reports, and prevent spam or abuse.</p>
+<h3>2. Why</h3><p>The data is used only to <b>update the product and understand the user experience</b>: to analyse the experience, find and fix bugs, improve the LGBT marketplace, produce aggregate reports, and prevent spam or abuse.</p>
 <h3>3. Data stored on your device</h3><p>Your browser keeps your draft answers, a random response ID and device ID, language, light/dark theme and the mascot position so you can continue and edit. The site uses no advertising cookies or third-party trackers.</p>
 <h3>4. Storage and protection</h3><p>Data is sent over HTTPS and stored in an Upstash Redis database connected to Vercel, in region iad1 (USA). See “Security Terms” for details. Only admins with the password can view or export it. The system locks out repeated wrong passwords, limits bulk submissions and blocks unknown scripts on the page.</p>
 <h3>5. Third parties</h3><p>Vercel (web hosting), Upstash (database), Google Fonts (fonts) and Wikimedia (photos) may receive your IP address when your browser loads content from them. We do not sell your data or share it for advertising.</p>
@@ -191,7 +191,7 @@ window.I18N.POL = {
 `<h2>隐私政策</h2>
 <p>我们只收集调查所需的信息，并依照越南《个人数据保护法》（第 91/2025/QH15 号）处理。</p>
 <h3>1. 收集的信息</h3><ul><li><b>您填写的答案</b>，包括姓名（如填写）、身份、年龄段、出生地和意见。问卷不询问邮箱或电话。</li><li><b>截图</b>：仅在您主动附上时收集（最多 2 张）。</li><li><b>自动收集的技术信息</b>：设备类型、操作系统、浏览器、屏幕尺寸、语言、时区、网络类型及来源页面。</li><li><b>大致地区</b>（国家、省、城市），根据网络推断；以及 IP 地址的单向哈希值。不保存原始 IP 地址。</li></ul>
-<h3>2. 用途</h3><p>分析使用体验、发现并修复问题、改进 LGBT 商城、生成汇总报告，以及防止垃圾提交或滥用。</p>
+<h3>2. 用途</h3><p>数据仅用于<b>更新产品和了解用户体验</b>：分析使用体验、发现并修复问题、改进 LGBT 商城、生成汇总报告，以及防止垃圾提交或滥用。</p>
 <h3>3. 保存在您设备上的数据</h3><p>浏览器会保存您的答题草稿、随机答卷编号和设备编号、语言、浅色/深色模式和吉祥物位置，方便您继续作答和修改。本网站不使用广告 Cookie 或第三方追踪工具。</p>
 <h3>4. 存储与保护</h3><p>数据通过 HTTPS 传输，存放在与 Vercel 连接的 Upstash Redis 数据库中，位于 iad1 区域（美国）。详情请见“安全条款”。只有持有密码的管理员才能查看和导出。系统会在多次输错密码时暂时锁定，限制批量提交，并阻止页面运行未知脚本。</p>
 <h3>5. 第三方</h3><p>当浏览器从 Vercel（网站托管）、Upstash（数据库）、Google Fonts（字体）和 Wikimedia（图片）加载内容时，它们可能会获得您的 IP 地址。我们不会出售您的数据，也不会为广告目的共享。</p>
@@ -255,3 +255,168 @@ window.I18N.POL.security = [
 <h3>5. 保存与删除</h3><p>数据最多保存 12 个月，之后删除或仅保留汇总数据。您可随时点击“删除我的答卷”撤回答卷。</p>
 <h3>6. 安全事件</h3><p>如发现数据泄露或未经授权的访问，我们将立即处理，在本页发布通知，并依法报告主管机关。</p>
 <h3>7. 报告安全漏洞</h3><p>如果您发现安全问题，请通过 lgbt-nine.vercel.app 上的联系方式告知我们。请勿攻击系统或访问他人数据。</p>`];
+/* Thoả thuận tham gia khảo sát: người dùng phải đọc và bấm đồng ý trước khi vào phiếu */
+window.I18N.POL.agree = [
+`<h2>Thoả thuận tham gia khảo sát</h2>
+<p>Đây là <b>Phiếu khảo sát trải nghiệm người dùng Web LGBT lần 1</b> của LGBT, sàn gốm Bát Tràng trực tuyến (lgbt-nine.vercel.app). Vui lòng đọc kỹ trước khi bắt đầu. Thoả thuận này tóm tắt và đi kèm <a href="#dieu-khoan">Điều khoản sử dụng</a>, <a href="#bao-mat">Chính sách bảo mật</a> và <a href="#dieu-khoan-bao-mat">Điều khoản bảo mật</a>.</p>
+<h3>1. Mục đích khảo sát</h3>
+<p>Thông tin bạn cung cấp <b>chỉ dùng để cập nhật, cải thiện sản phẩm và hiểu trải nghiệm người dùng</b> trên LGBT, cụ thể:</p>
+<ul><li>Hiểu ai đang dùng trang (người mua, người bán, độ tuổi, thiết bị, ngôn ngữ) và họ cần gì.</li>
+<li>Tìm và sửa lỗi: giao diện bị lệch hoặc chữ đè nhau, trang tải chậm, lỗi đặt hàng, thanh toán, đăng ký và đăng nhập.</li>
+<li>Đánh giá mức độ dễ dùng của tìm kiếm, trang sản phẩm, giỏ hàng, trợ lý AI và công cụ người bán.</li>
+<li>Quyết định thứ tự ưu tiên những gì cần làm trong các bản cập nhật tiếp theo, và so sánh với các lần khảo sát sau.</li>
+<li>Lập báo cáo tổng hợp cho nhóm phát triển. Ý kiến có thể được trích dẫn trong báo cáo nhưng <b>không kèm tên</b> của bạn.</li></ul>
+<p>Thông tin <b>không</b> được dùng để quảng cáo, không bán cho bất kỳ ai, không dùng để chấm điểm hay đánh giá cá nhân bạn.</p>
+<h3>2. Thông tin được thu thập</h3>
+<ul><li><b>Câu trả lời bạn nhập:</b> tên hoặc biệt danh (không bắt buộc), vai trò, độ tuổi, nơi sinh, thiết bị bạn dùng, điểm đánh giá và ý kiến.</li>
+<li><b>Ảnh chụp màn hình</b> nếu bạn tự đính kèm (tối đa 2 ảnh).</li>
+<li><b>Thông tin kỹ thuật tự động:</b> loại thiết bị, hệ điều hành, trình duyệt, kích thước màn hình, ngôn ngữ, múi giờ, khu vực gần đúng (quốc gia, tỉnh, thành phố) suy ra từ mạng, thời gian bắt đầu và gửi phiếu, mã phiếu ngẫu nhiên.</li>
+<li>Địa chỉ IP gốc <b>không</b> được lưu, chỉ lưu một mã băm một chiều để chống gửi phiếu giả hàng loạt.</li>
+<li>Phiếu <b>không</b> hỏi email, số điện thoại, số tài khoản hay mật khẩu.</li></ul>
+<h3>3. Dữ liệu được lưu ở đâu</h3>
+<ol><li><b>Trên máy bạn:</b> trình duyệt giữ bản nháp câu trả lời để bạn làm tiếp hoặc sửa, kể cả khi mất mạng hay tải lại trang.</li>
+<li><b>Trên đường truyền:</b> câu trả lời được tự động gửi lên máy chủ qua kết nối mã hoá HTTPS.</li>
+<li><b>Máy chủ web:</b> Vercel Inc., vùng iad1 (Washington, D.C., Hoa Kỳ).</li>
+<li><b>Cơ sở dữ liệu:</b> Upstash Redis (Upstash Inc.), vùng chính tại Hoa Kỳ, kết nối với Vercel.</li>
+<li><b>Khi quản trị viên xuất file:</b> dữ liệu có thể được tải về máy tính của nhóm dự án để phân tích (CSV, JSON, báo cáo).</li></ol>
+<p>Vì máy chủ đặt tại Hoa Kỳ, khi đồng ý bạn chấp nhận việc dữ liệu được chuyển và lưu ở nước ngoài, với các biện pháp bảo vệ nêu dưới đây.</p>
+<h3>4. Ai được xem và chia sẻ cho ai</h3>
+<ul><li>Chỉ <b>quản trị viên của dự án LGBT</b> (đăng nhập bằng mật khẩu) xem được từng phiếu và xuất dữ liệu.</li>
+<li>Nhóm phát triển LGBT nhận báo cáo và số liệu tổng hợp để cải thiện sản phẩm.</li>
+<li>Vercel và Upstash chỉ lưu trữ và vận hành hạ tầng thay cho chúng tôi, không dùng dữ liệu cho mục đích riêng.</li>
+<li>Không chia sẻ cho bên thứ ba nào khác, trừ khi pháp luật buộc phải cung cấp.</li></ul>
+<h3>5. Cách dữ liệu được bảo mật</h3>
+<ul><li>Toàn bộ trang chạy qua HTTPS, trình duyệt luôn được yêu cầu kết nối mã hoá.</li>
+<li>Mật khẩu quản trị không lưu dạng chữ thường mà lưu dạng băm; phiên đăng nhập tự hết hạn sau 2 giờ; đoán sai nhiều lần sẽ bị khoá tạm.</li>
+<li>Máy chủ kiểm tra lại mọi câu trả lời, chặn phiếu gửi từ trang lạ và giới hạn số phiếu gửi dồn dập.</li>
+<li>Trang chặn chạy mã từ nguồn lạ và không cho nhúng vào trang khác.</li>
+<li>Không có hệ thống nào an toàn tuyệt đối. Nếu xảy ra sự cố ảnh hưởng tới dữ liệu, chúng tôi sẽ thông báo trên trang này.</li></ul>
+<h3>6. Thời gian lưu</h3>
+<p>Dữ liệu được giữ trong thời gian khảo sát và lập báo cáo, tối đa 12 tháng kể từ khi bạn gửi. Sau đó dữ liệu được xoá, hoặc chỉ giữ số liệu tổng hợp không thể nhận ra từng người.</p>
+<h3>7. Quyền của bạn</h3>
+<ul><li>Tham gia là <b>tự nguyện</b>, không có thù lao. Bạn có thể dừng bất cứ lúc nào.</li>
+<li>Câu không bắt buộc có thể bỏ trống.</li>
+<li>Xem lại và sửa câu trả lời trên cùng trình duyệt, kể cả sau khi đã gửi.</li>
+<li>Rút lại sự đồng ý: bấm “Xoá phiếu của tôi” trên trang chào hoặc trang cảm ơn, phiếu sẽ bị xoá khỏi máy chủ ngay.</li>
+<li>Gửi yêu cầu khác về dữ liệu qua kênh liên hệ trên lgbt-nine.vercel.app.</li></ul>
+<h3>8. Cam kết của bạn khi tham gia</h3>
+<ul><li>Trả lời trung thực theo trải nghiệm của chính bạn.</li>
+<li>Không ghi số điện thoại, email, số tài khoản, mật khẩu hay thông tin cá nhân của người khác vào phiếu.</li>
+<li>Không gửi phiếu giả, gửi hàng loạt hay tìm cách tấn công trang.</li>
+<li>Đồng ý để ý kiến và ảnh bạn gửi được dùng (không kèm tên) để cải thiện sản phẩm.</li>
+<li>Nếu bạn dưới 16 tuổi, chỉ tham gia khi đã có sự đồng ý của cha mẹ hoặc người giám hộ.</li></ul>
+<h3>9. Xác nhận đồng ý</h3>
+<p>Khi đánh dấu ô xác nhận và bấm “Đồng ý và bắt đầu”, bạn xác nhận đã đọc, hiểu và đồng ý để LGBT thu thập, lưu trữ (kể cả tại Hoa Kỳ) và sử dụng thông tin của bạn cho các mục đích nêu trên. Thời điểm bạn đồng ý được lưu kèm phiếu.</p>`,
+`<h2>Survey Participation Agreement</h2>
+<p>This is the <b>LGBT Website User Experience Survey, Round 1</b> for LGBT, the Bát Tràng online ceramics marketplace (lgbt-nine.vercel.app). Please read this carefully before you start. It summarises and comes with the <a href="#dieu-khoan">Terms of Use</a>, <a href="#bao-mat">Privacy Policy</a> and <a href="#dieu-khoan-bao-mat">Security Terms</a>.</p>
+<h3>1. Purpose of the survey</h3>
+<p>The information you give is <b>used only to update and improve the product and to understand the user experience</b> on LGBT, specifically to:</p>
+<ul><li>Understand who uses the site (buyers, sellers, age groups, devices, languages) and what they need.</li>
+<li>Find and fix bugs: broken or overlapping layouts, slow pages, problems with ordering, payment, sign-up and sign-in.</li>
+<li>Measure how easy search, product pages, the cart, the AI assistant and the seller tools are to use.</li>
+<li>Decide what to prioritise in upcoming updates, and compare with future survey rounds.</li>
+<li>Write summary reports for the development team. Comments may be quoted, but <b>never with your name</b>.</li></ul>
+<p>The information is <b>not</b> used for advertising, is never sold, and is not used to score or judge you personally.</p>
+<h3>2. What we collect</h3>
+<ul><li><b>Your answers:</b> name or nickname (optional), role, age group, birthplace, devices used, ratings and comments.</li>
+<li><b>Screenshots</b>, if you choose to attach them (up to 2).</li>
+<li><b>Technical information, collected automatically:</b> device type, operating system, browser, screen size, language, time zone, approximate area (country, province, city) inferred from your network, start and submit times, and a random response ID.</li>
+<li>Your raw IP address is <b>not</b> stored; only a one-way hash is kept to stop mass fake submissions.</li>
+<li>The survey does <b>not</b> ask for your email, phone number, bank details or passwords.</li></ul>
+<h3>3. Where your data is stored</h3>
+<ol><li><b>On your device:</b> your browser keeps a draft of your answers so you can continue or edit, even offline or after reloading.</li>
+<li><b>In transit:</b> answers are sent to the server automatically over encrypted HTTPS.</li>
+<li><b>Web server:</b> Vercel Inc., region iad1 (Washington, D.C., USA).</li>
+<li><b>Database:</b> Upstash Redis (Upstash Inc.), primary region in the USA, connected to Vercel.</li>
+<li><b>When an administrator exports:</b> data may be downloaded to the project team's computers for analysis (CSV, JSON, reports).</li></ol>
+<p>Because the servers are in the United States, by agreeing you accept that your data is transferred to and stored abroad, with the protections described below.</p>
+<h3>4. Who can see it and who it is shared with</h3>
+<ul><li>Only <b>LGBT project administrators</b> (signed in with a password) can view individual responses and export data.</li>
+<li>The LGBT development team receives reports and aggregate figures to improve the product.</li>
+<li>Vercel and Upstash only host and run the infrastructure on our behalf and do not use the data for their own purposes.</li>
+<li>Data is not shared with any other third party unless required by law.</li></ul>
+<h3>5. How your data is protected</h3>
+<ul><li>The whole site runs over HTTPS, and browsers are always told to use an encrypted connection.</li>
+<li>The admin password is stored only as a hash, admin sessions expire after 2 hours, and repeated wrong guesses trigger a temporary lock.</li>
+<li>The server re-checks every answer, blocks submissions from other websites and limits bursts of submissions.</li>
+<li>The page blocks scripts from unknown sources and cannot be embedded in other sites.</li>
+<li>No system is perfectly secure. If an incident affects the data, we will announce it on this page.</li></ul>
+<h3>6. How long we keep it</h3>
+<p>Data is kept for the survey and reporting period, at most 12 months from when you submit. After that it is deleted, or only aggregate figures that cannot identify anyone are kept.</p>
+<h3>7. Your rights</h3>
+<ul><li>Taking part is <b>voluntary</b> and unpaid. You can stop at any time.</li>
+<li>Optional questions can be left blank.</li>
+<li>You can review and edit your answers in the same browser, even after submitting.</li>
+<li>To withdraw your consent, tap “Delete my response” on the welcome or thank-you page; your response is removed from the server immediately.</li>
+<li>For other data requests, use the contact channel on lgbt-nine.vercel.app.</li></ul>
+<h3>8. What you agree to when taking part</h3>
+<ul><li>Answer honestly, based on your own experience.</li>
+<li>Do not enter phone numbers, emails, bank details, passwords or anyone else's personal information.</li>
+<li>Do not send fake or mass submissions or try to attack the site.</li>
+<li>Allow your comments and screenshots to be used (without your name) to improve the product.</li>
+<li>If you are under 16, take part only with the consent of a parent or guardian.</li></ul>
+<h3>9. Confirming your consent</h3>
+<p>By ticking the box and tapping “Agree and start”, you confirm that you have read, understood and agree to LGBT collecting, storing (including in the USA) and using your information for the purposes above. The time you agreed is saved with your response.</p>`,
+`<h2>问卷参与协议</h2>
+<p>这是 LGBT（巴特庄陶瓷线上市场，lgbt-nine.vercel.app）的<b>第一轮网站用户体验调查问卷</b>。开始前请仔细阅读。本协议是对<a href="#dieu-khoan">使用条款</a>、<a href="#bao-mat">隐私政策</a>和<a href="#dieu-khoan-bao-mat">安全条款</a>的概述，并与其一同适用。</p>
+<h3>1. 调查目的</h3>
+<p>您提供的信息<b>仅用于更新、改进产品以及了解用户体验</b>，具体包括：</p>
+<ul><li>了解谁在使用网站（买家、卖家、年龄段、设备、语言）以及他们的需求。</li>
+<li>发现并修复问题：页面错位或文字重叠、加载缓慢、下单、付款、注册和登录出错。</li>
+<li>评估搜索、商品页、购物车、AI 助手和卖家工具是否好用。</li>
+<li>决定后续更新的优先顺序，并与以后的调查结果对比。</li>
+<li>为开发团队撰写汇总报告。意见可能被引用，但<b>不会附上您的姓名</b>。</li></ul>
+<p>这些信息<b>不会</b>用于广告，不会出售给任何人，也不会用来给您个人打分或评价。</p>
+<h3>2. 收集的信息</h3>
+<ul><li><b>您填写的答案：</b>姓名或昵称（选填）、身份、年龄段、出生地、使用的设备、评分和意见。</li>
+<li><b>屏幕截图</b>（如您自行上传，最多 2 张）。</li>
+<li><b>自动收集的技术信息：</b>设备类型、操作系统、浏览器、屏幕尺寸、语言、时区、根据网络推断的大致地区（国家、省、城市）、开始和提交时间、随机答卷编号。</li>
+<li><b>不</b>保存原始 IP 地址，只保存单向哈希值，用于防止批量提交虚假答卷。</li>
+<li>问卷<b>不</b>询问邮箱、电话、银行账户或密码。</li></ul>
+<h3>3. 数据存放在哪里</h3>
+<ol><li><b>您的设备上：</b>浏览器会保存答题草稿，即使断网或刷新页面，您也可以继续填写或修改。</li>
+<li><b>传输过程中：</b>答案通过加密的 HTTPS 自动发送到服务器。</li>
+<li><b>网站服务器：</b>Vercel Inc.，iad1 区域（美国华盛顿特区）。</li>
+<li><b>数据库：</b>Upstash Redis（Upstash Inc.），主区域位于美国，与 Vercel 连接。</li>
+<li><b>管理员导出时：</b>数据可能会被下载到项目团队的电脑上进行分析（CSV、JSON、报告）。</li></ol>
+<p>由于服务器位于美国，同意即表示您接受数据被传输并存放在境外，并受下述措施保护。</p>
+<h3>4. 谁能查看，与谁共享</h3>
+<ul><li>只有 <b>LGBT 项目管理员</b>（凭密码登录）可以查看单份答卷并导出数据。</li>
+<li>LGBT 开发团队会收到报告和汇总数据，用于改进产品。</li>
+<li>Vercel 和 Upstash 仅代表我们托管和运行基础设施，不会将数据用于自身目的。</li>
+<li>除法律要求外，不与任何其他第三方共享。</li></ul>
+<h3>5. 数据如何受到保护</h3>
+<ul><li>整个网站通过 HTTPS 运行，浏览器始终被要求使用加密连接。</li>
+<li>管理员密码只以哈希形式保存；管理会话 2 小时后自动过期；多次输错会被暂时锁定。</li>
+<li>服务器会重新校验每个答案，拦截来自其他网站的提交，并限制短时间内大量提交。</li>
+<li>页面禁止运行来源不明的脚本，也不能被嵌入其他网站。</li>
+<li>没有绝对安全的系统。如发生影响数据的事件，我们会在本页公布。</li></ul>
+<h3>6. 保存期限</h3>
+<p>数据在调查和撰写报告期间保存，自您提交起最长 12 个月。之后将被删除，或只保留无法识别个人的汇总数据。</p>
+<h3>7. 您的权利</h3>
+<ul><li>参与完全<b>自愿</b>，没有报酬。您可以随时停止。</li>
+<li>选填的问题可以不填。</li>
+<li>在同一浏览器中可以查看和修改答案，提交后也可以。</li>
+<li>如需撤回同意，请在首页或感谢页点击“删除我的答卷”，答卷会立即从服务器删除。</li>
+<li>其他数据请求，请通过 lgbt-nine.vercel.app 上的联系方式提出。</li></ul>
+<h3>8. 参与时您同意</h3>
+<ul><li>根据自己的真实体验如实作答。</li>
+<li>不在问卷中填写电话、邮箱、银行账户、密码或他人的个人信息。</li>
+<li>不提交虚假或批量答卷，不尝试攻击网站。</li>
+<li>同意您的意见和截图（不附姓名）被用于改进产品。</li>
+<li>如果您未满 16 岁，请在父母或监护人同意后参与。</li></ul>
+<h3>9. 确认同意</h3>
+<p>勾选确认框并点击“同意并开始”，即表示您确认已阅读、理解并同意 LGBT 为上述目的收集、存储（包括在美国）和使用您的信息。您同意的时间会与答卷一起保存。</p>`
+];
+Object.assign(window.I18N.UI, {
+ agreeKick:['TRƯỚC KHI BẮT ĐẦU','BEFORE YOU START','开始之前'],
+ agreeH:['Thoả thuận tham gia khảo sát','Survey participation agreement','问卷参与协议'],
+ agreeP:['Vui lòng đọc kỹ cách thông tin của bạn được dùng, lưu ở đâu và được bảo vệ ra sao. Bạn cần đồng ý để vào phiếu.','Please read how your information is used, where it is stored and how it is protected. You need to agree before entering the survey.','请阅读您的信息如何被使用、存放在哪里以及如何受到保护。同意后才能进入问卷。'],
+ agreeChk:['Tôi đã đọc, hiểu và đồng ý với Thoả thuận tham gia khảo sát, Điều khoản sử dụng, Chính sách bảo mật và Điều khoản bảo mật.','I have read, understood and agree to the Survey Participation Agreement, Terms of Use, Privacy Policy and Security Terms.','我已阅读、理解并同意《问卷参与协议》《使用条款》《隐私政策》和《安全条款》。'],
+ agreeGo:['Đồng ý và bắt đầu','Agree and start','同意并开始'],
+ agreeNo:['Không đồng ý','I do not agree','不同意'],
+ agreeNeed:['Hãy đánh dấu ô xác nhận để tiếp tục.','Please tick the box to continue.','请勾选确认框后继续。'],
+ agreeDone:['Bạn đã đồng ý lúc {t}.','You agreed on {t}.','您已于 {t} 同意。'],
+ agreeLink:['Thoả thuận tham gia','Participation Agreement','参与协议'],
+ consent:['Trước khi vào phiếu, bạn sẽ đọc và xác nhận <a href="#thoa-thuan">Thoả thuận tham gia khảo sát</a> (mục đích, nơi lưu dữ liệu, bảo mật), cùng <a href="#dieu-khoan">Điều khoản sử dụng</a> và <a href="#bao-mat">Chính sách bảo mật</a>.','Before entering the survey you will read and confirm the <a href="#thoa-thuan">Participation Agreement</a> (purpose, where data is stored, security), together with the <a href="#dieu-khoan">Terms of Use</a> and <a href="#bao-mat">Privacy Policy</a>.','进入问卷前，您需要阅读并确认<a href="#thoa-thuan">《问卷参与协议》</a>（目的、数据存放位置、安全），以及<a href="#dieu-khoan">使用条款</a>和<a href="#bao-mat">隐私政策</a>。']
+});

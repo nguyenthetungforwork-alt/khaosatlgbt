@@ -51,6 +51,10 @@ module.exports = async (req, res) => {
     return;
   }
   if (typeof d.answers !== 'object' || d.answers === null || Array.isArray(d.answers)) { res.status(400).json({ error: 'bad_request' }); return; }
+  // Chỉ nhận phiếu khi người trả lời đã đồng ý Thoả thuận tham gia khảo sát.
+  const c = d.consent && typeof d.consent === 'object' ? d.consent : {};
+  const cv = Number(c.v), ca = Number(c.at);
+  if (!Number.isInteger(cv) || cv < 1 || cv > 99 || !(ca > 1.7e12) || ca > Date.now() + 864e5) { res.status(428).json({ error: 'consent_required' }); return; }
   const answers = cleanAnswers(d.answers);
   /* bỏ câu trả lời của câu không hiện với người này (vd. chỉ dùng máy tính thì không lưu câu hỏi về điện thoại) */
   for (const [k, q] of Object.entries(SCHEMA)) if (answers[k] !== undefined && !condOk(q.when, answers)) { delete answers[k]; delete answers[k + '_d']; delete answers[k + '_note']; }
@@ -74,6 +78,7 @@ module.exports = async (req, res) => {
     r.answers = answers;
     r.vid = ID_RE.test(String(d.vid || '')) ? d.vid : r.vid || '';
     r.lang = ['vi', 'en', 'zh'].includes(d.lang) ? d.lang : (r.lang || 'vi');
+    r.consentV = cv; r.consentAt = Math.min(ca, now);
     r.device = cleanDevice(d.device);
     r.geo = geo(req);
     if (complete) {
