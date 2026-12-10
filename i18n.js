@@ -294,19 +294,20 @@ window.I18N.POL.agree = [
 <h3>6. Thời gian lưu</h3>
 <p>Dữ liệu được giữ trong thời gian khảo sát và lập báo cáo, tối đa 12 tháng kể từ khi bạn gửi. Sau đó dữ liệu được xoá, hoặc chỉ giữ số liệu tổng hợp không thể nhận ra từng người.</p>
 <h3>7. Quyền của bạn</h3>
-<ul><li>Tham gia là <b>tự nguyện</b>, không có thù lao. Bạn có thể dừng bất cứ lúc nào.</li>
+<ul><li>Tham gia là <b>tự nguyện</b>, không có thù lao. Bạn có thể dừng làm phiếu bất cứ lúc nào; nếu đã đồng ý, xin hãy giữ cam kết tham gia đợt 2 ở mục 8.</li>
 <li>Câu không bắt buộc có thể bỏ trống.</li>
 <li>Xem lại và sửa câu trả lời trên cùng trình duyệt, kể cả sau khi đã gửi.</li>
 <li>Rút lại sự đồng ý: bấm “Xoá phiếu của tôi” trên trang chào hoặc trang cảm ơn, phiếu sẽ bị xoá khỏi máy chủ ngay.</li>
 <li>Gửi yêu cầu khác về dữ liệu qua kênh liên hệ trên lgbt-nine.vercel.app.</li></ul>
 <h3>8. Cam kết của bạn khi tham gia</h3>
-<ul><li>Trả lời trung thực theo trải nghiệm của chính bạn.</li>
+<ul><li><b>Tham gia khảo sát đợt 2:</b> người tham gia đợt 1 cam kết làm tiếp phiếu khảo sát đợt 2 sau khi LGBT được cập nhật dựa trên kết quả đợt này, để nhóm đánh giá các thay đổi có thực sự cải thiện trải nghiệm hay không. Đường link đợt 2 sẽ được đăng trên trang khảo sát này và trên lgbt-nine.vercel.app.</li>
+<li>Trả lời trung thực theo trải nghiệm của chính bạn.</li>
 <li>Không ghi số điện thoại, email, số tài khoản, mật khẩu hay thông tin cá nhân của người khác vào phiếu.</li>
 <li>Không gửi phiếu giả, gửi hàng loạt hay tìm cách tấn công trang.</li>
 <li>Đồng ý để ý kiến và ảnh bạn gửi được dùng (không kèm tên) để cải thiện sản phẩm.</li>
 <li>Nếu bạn dưới 16 tuổi, chỉ tham gia khi đã có sự đồng ý của cha mẹ hoặc người giám hộ.</li></ul>
 <h3>9. Xác nhận đồng ý</h3>
-<p>Khi đánh dấu ô xác nhận và bấm “Đồng ý và bắt đầu”, bạn xác nhận đã đọc, hiểu và đồng ý để LGBT thu thập, lưu trữ (kể cả tại Hoa Kỳ) và sử dụng thông tin của bạn cho các mục đích nêu trên. Thời điểm bạn đồng ý được lưu kèm phiếu.</p>`,
+<p>Khi đánh dấu ô xác nhận và bấm “Đồng ý và bắt đầu”, bạn xác nhận đã đọc, hiểu, cam kết tham gia khảo sát đợt 2 sau khi sản phẩm được cập nhật, và đồng ý để LGBT thu thập, lưu trữ (kể cả tại Hoa Kỳ) và sử dụng thông tin của bạn cho các mục đích nêu trên. Thời điểm bạn đồng ý được lưu kèm phiếu.</p>`,
 `<h2>Survey Participation Agreement</h2>
 <p>This is the <b>LGBT Website User Experience Survey, Round 1</b> for LGBT, the Bát Tràng online ceramics marketplace (lgbt-nine.vercel.app). Please read this carefully before you start. It summarises and comes with the <a href="#dieu-khoan">Terms of Use</a>, <a href="#bao-mat">Privacy Policy</a> and <a href="#dieu-khoan-bao-mat">Security Terms</a>.</p>
 <h3>1. Purpose of the survey</h3>
@@ -344,19 +345,20 @@ window.I18N.POL.agree = [
 <h3>6. How long we keep it</h3>
 <p>Data is kept for the survey and reporting period, at most 12 months from when you submit. After that it is deleted, or only aggregate figures that cannot identify anyone are kept.</p>
 <h3>7. Your rights</h3>
-<ul><li>Taking part is <b>voluntary</b> and unpaid. You can stop at any time.</li>
+<ul><li>Taking part is <b>voluntary</b> and unpaid. You can stop filling in the survey at any time; once you agree, please keep your commitment to Round 2 in section 8.</li>
 <li>Optional questions can be left blank.</li>
 <li>You can review and edit your answers in the same browser, even after submitting.</li>
 <li>To withdraw your consent, tap “Delete my response” on the welcome or thank-you page; your response is removed from the server immediately.</li>
 <li>For other data requests, use the contact channel on lgbt-nine.vercel.app.</li></ul>
 <h3>8. What you agree to when taking part</h3>
-<ul><li>Answer honestly, based on your own experience.</li>
+<ul><li><b>Take part in Round 2:</b> Round 1 participants commit to completing the Round 2 survey after LGBT has been updated based on this round's results, so the team can check whether the changes really improved the experience. The Round 2 link will be posted on this survey page and on lgbt-nine.vercel.app.</li>
+<li>Answer honestly, based on your own experience.</li>
 <li>Do not enter phone numbers, emails, bank details, passwords or anyone else's personal information.</li>
 <li>Do not send fake or mass submissions or try to attack the site.</li>
 <li>Allow your comments and screenshots to be used (without your name) to improve the product.</li>
 <li>If you are under 16, take part only with the consent of a parent or guardian.</li></ul>
 <h3>9. Confirming your consent</h3>
-<p>By ticking the box and tapping “Agree and start”, you confirm that you have read, understood and agree to LGBT collecting, storing (including in the USA) and using your information for the purposes above. The time you agreed is saved with your response.</p>`,
+<p>By ticking the box and tapping “Agree and start”, you confirm that you have read and understood it, commit to taking part in Round 2 after the product is updated, and agree to LGBT collecting, storing (including in the USA) and using your information for the purposes above. The time you agreed is saved with your response.</p>`,
 `<h2>问卷参与协议</h2>
 <p>这是 LGBT（巴特庄陶瓷线上市场，lgbt-nine.vercel.app）的<b>第一轮网站用户体验调查问卷</b>。开始前请仔细阅读。本协议是对<a href="#dieu-khoan">使用条款</a>、<a href="#bao-mat">隐私政策</a>和<a href="#dieu-khoan-bao-mat">安全条款</a>的概述，并与其一同适用。</p>
 <h3>1. 调查目的</h3>
@@ -394,25 +396,26 @@ window.I18N.POL.agree = [
 <h3>6. 保存期限</h3>
 <p>数据在调查和撰写报告期间保存，自您提交起最长 12 个月。之后将被删除，或只保留无法识别个人的汇总数据。</p>
 <h3>7. 您的权利</h3>
-<ul><li>参与完全<b>自愿</b>，没有报酬。您可以随时停止。</li>
+<ul><li>参与完全<b>自愿</b>，没有报酬。您可以随时停止填写；一旦同意，请履行第 8 条中参与第二轮的承诺。</li>
 <li>选填的问题可以不填。</li>
 <li>在同一浏览器中可以查看和修改答案，提交后也可以。</li>
 <li>如需撤回同意，请在首页或感谢页点击“删除我的答卷”，答卷会立即从服务器删除。</li>
 <li>其他数据请求，请通过 lgbt-nine.vercel.app 上的联系方式提出。</li></ul>
 <h3>8. 参与时您同意</h3>
-<ul><li>根据自己的真实体验如实作答。</li>
+<ul><li><b>参与第二轮调查：</b>第一轮参与者承诺在 LGBT 根据本轮结果更新后，继续填写第二轮问卷，以便团队评估这些改动是否真正改善了体验。第二轮链接将发布在本问卷页面和 lgbt-nine.vercel.app 上。</li>
+<li>根据自己的真实体验如实作答。</li>
 <li>不在问卷中填写电话、邮箱、银行账户、密码或他人的个人信息。</li>
 <li>不提交虚假或批量答卷，不尝试攻击网站。</li>
 <li>同意您的意见和截图（不附姓名）被用于改进产品。</li>
 <li>如果您未满 16 岁，请在父母或监护人同意后参与。</li></ul>
 <h3>9. 确认同意</h3>
-<p>勾选确认框并点击“同意并开始”，即表示您确认已阅读、理解并同意 LGBT 为上述目的收集、存储（包括在美国）和使用您的信息。您同意的时间会与答卷一起保存。</p>`
+<p>勾选确认框并点击“同意并开始”，即表示您确认已阅读并理解本协议，承诺在产品更新后参与第二轮调查，并同意 LGBT 为上述目的收集、存储（包括在美国）和使用您的信息。您同意的时间会与答卷一起保存。</p>`
 ];
 Object.assign(window.I18N.UI, {
  agreeKick:['TRƯỚC KHI BẮT ĐẦU','BEFORE YOU START','开始之前'],
  agreeH:['Thoả thuận tham gia khảo sát','Survey participation agreement','问卷参与协议'],
  agreeP:['Vui lòng đọc kỹ cách thông tin của bạn được dùng, lưu ở đâu và được bảo vệ ra sao. Bạn cần đồng ý để vào phiếu.','Please read how your information is used, where it is stored and how it is protected. You need to agree before entering the survey.','请阅读您的信息如何被使用、存放在哪里以及如何受到保护。同意后才能进入问卷。'],
- agreeChk:['Tôi đã đọc, hiểu và đồng ý với Thoả thuận tham gia khảo sát, Điều khoản sử dụng, Chính sách bảo mật và Điều khoản bảo mật.','I have read, understood and agree to the Survey Participation Agreement, Terms of Use, Privacy Policy and Security Terms.','我已阅读、理解并同意《问卷参与协议》《使用条款》《隐私政策》和《安全条款》。'],
+ agreeChk:['Tôi đã đọc, hiểu và đồng ý với Thoả thuận tham gia khảo sát, Điều khoản sử dụng, Chính sách bảo mật và Điều khoản bảo mật, và cam kết tham gia khảo sát đợt 2 sau khi sản phẩm được cập nhật.','I have read, understood and agree to the Survey Participation Agreement, Terms of Use, Privacy Policy and Security Terms, and I commit to taking part in Round 2 after the product is updated.','我已阅读、理解并同意《问卷参与协议》《使用条款》《隐私政策》和《安全条款》，并承诺在产品更新后参与第二轮调查。'],
  agreeGo:['Đồng ý và bắt đầu','Agree and start','同意并开始'],
  agreeNo:['Không đồng ý','I do not agree','不同意'],
  agreeNeed:['Hãy đánh dấu ô xác nhận để tiếp tục.','Please tick the box to continue.','请勾选确认框后继续。'],

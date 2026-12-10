@@ -105,7 +105,7 @@
         if (view === 'done' && !S.completed)
             view = 'review';
     }
-    const AGREE_V = 1; /* đổi số này khi thoả thuận thay đổi để mọi người đồng ý lại */
+    const AGREE_V = 2; /* đổi số này khi thoả thuận thay đổi để mọi người đồng ý lại */
     const agreed = () => !!S.agreedAt && S.agreeV === AGREE_V;
     const save = () => { S.a = A; try {
         localStorage.setItem(KEY, JSON.stringify(S));

@@ -80,7 +80,7 @@ try{ const s=JSON.parse(localStorage.getItem(KEY)||'null'); if(s&&s.rid) S=s; }c
 let A=S.a, images=Array.isArray(S.img)?S.img.filter(x=>typeof x==='string').slice(0,2):[], view='home', step=0;
 /* tải lại trang: mở lại đúng chỗ đang làm, không quay về đầu */
 if(['form','review','done'].includes(S.view)&&Object.keys(A).length||S.view==='form'){ view=S.view; step=Math.max(0,+S.step||0); if(view==='done'&&!S.completed) view='review'; }
-const AGREE_V=1; /* đổi số này khi thoả thuận thay đổi để mọi người đồng ý lại */
+const AGREE_V=2; /* đổi số này khi thoả thuận thay đổi để mọi người đồng ý lại */
 const agreed=()=>!!S.agreedAt&&S.agreeV===AGREE_V;
 const save=()=>{ S.a=A; try{ localStorage.setItem(KEY,JSON.stringify(S)); }catch(e){ try{ const t=Object.assign({},S,{img:[]}); localStorage.setItem(KEY,JSON.stringify(t)); }catch(_){} } };
 const steps=()=>Object.keys(SECS).filter(s=>secVisible(s,A));
