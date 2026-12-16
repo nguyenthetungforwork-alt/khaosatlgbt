@@ -99,6 +99,7 @@ Q: {
  name:{en:{q:'Your name',ph:'Your name or nickname'},zh:{q:'您的姓名',ph:'您的姓名或昵称'}},
  q1:{en:{q:'In what role do you use LGBT?',o:['Buyer','Seller','Both','Just browsing']},zh:{q:'您以什么身份使用 LGBT？',o:['买家','卖家','两者都是','只是随便看看']}},
  age:{en:{q:'How old are you?',o:['Under 18','18–24','25–34','35–44','45–54','55 or older']},zh:{q:'您的年龄是？',o:['18岁以下','18–24岁','25–34岁','35–44岁','45–54岁','55岁及以上']}},
+ country:{en:{q:'Which country are you from?',ph:'Choose a country',d:'Which country?',o:{'Việt Nam':'Vietnam','Trung Quốc':'China','Đài Loan':'Taiwan','Hàn Quốc':'South Korea','Nhật Bản':'Japan','Thái Lan':'Thailand','Lào':'Laos','Campuchia':'Cambodia','Singapore':'Singapore','Malaysia':'Malaysia','Indonesia':'Indonesia','Philippines':'Philippines','Ấn Độ':'India','Úc':'Australia','Hoa Kỳ':'United States','Canada':'Canada','Anh':'United Kingdom','Pháp':'France','Đức':'Germany','Nga':'Russia','Khác':'Other'}},zh:{q:'您来自哪个国家？',ph:'请选择国家',d:'哪个国家？',o:{'Việt Nam':'越南','Trung Quốc':'中国','Đài Loan':'台湾','Hàn Quốc':'韩国','Nhật Bản':'日本','Thái Lan':'泰国','Lào':'老挝','Campuchia':'柬埔寨','Singapore':'新加坡','Malaysia':'马来西亚','Indonesia':'印度尼西亚','Philippines':'菲律宾','Ấn Độ':'印度','Úc':'澳大利亚','Hoa Kỳ':'美国','Canada':'加拿大','Anh':'英国','Pháp':'法国','Đức':'德国','Nga':'俄罗斯','Khác':'其他'}}},
  born:{en:{q:'Which province or city were you born in?',ph:'Choose a province/city',hint:'The 34 provinces and cities after the 2025 merger.',o:{'Ngoài Việt Nam':'Outside Vietnam','Hà Nội':'Hà Nội (Hanoi)','TP. Hồ Chí Minh':'Ho Chi Minh City'}},zh:{q:'您出生在哪个省/市？',ph:'选择省/市',hint:'按 2025 年合并后的 34 个省市。',o:{'Ngoài Việt Nam':'越南以外','Hà Nội':'Hà Nội（河内）','TP. Hồ Chí Minh':'胡志明市','Hải Phòng':'Hải Phòng（海防）','Đà Nẵng':'Đà Nẵng（岘港）','Huế':'Huế（顺化）','Cần Thơ':'Cần Thơ（芹苴）'}}},
  q2:{en:{q:'Which devices did you use to visit the site?',o:['Phone','Tablet','Computer'],hint:'Select every device you have used.'},zh:{q:'您用什么设备访问网站？',o:['手机','平板电脑','电脑'],hint:'请选择您用过的所有设备。'}},
  q3:{en:{q:'Which language did you use on the site?',o:['Tiếng Việt (Vietnamese)','English','中文 (Chinese)']},zh:{q:'您在网站上使用哪种语言？',o:['越南语（Tiếng Việt）','英语（English）','中文']}},
@@ -168,7 +169,7 @@ window.I18N.POL = {
  privacy:[
 `<h2>Chính sách bảo mật</h2>
 <p>Chúng tôi chỉ thu thập những gì cần cho việc khảo sát và xử lý theo Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15.</p>
-<h3>1. Thông tin được thu thập</h3><ul><li><b>Câu trả lời bạn nhập</b>, gồm tên hoặc biệt danh, vai trò, độ tuổi, nơi sinh và ý kiến. Phiếu không hỏi email hay số điện thoại.</li><li><b>Ảnh chụp màn hình</b> nếu bạn tự đính kèm (tối đa 2 ảnh).</li><li><b>Thông tin kỹ thuật tự động</b>: loại thiết bị, hệ điều hành, trình duyệt, kích thước màn hình, ngôn ngữ, múi giờ, loại mạng, trang dẫn bạn tới đây.</li><li><b>Khu vực gần đúng</b> (quốc gia, tỉnh, thành phố) suy ra từ mạng, và một mã băm một chiều của địa chỉ IP. Địa chỉ IP gốc không được lưu.</li></ul>
+<h3>1. Thông tin được thu thập</h3><ul><li><b>Câu trả lời bạn nhập</b>, gồm tên hoặc biệt danh, vai trò, độ tuổi, quốc gia, nơi sinh và ý kiến. Phiếu không hỏi email hay số điện thoại.</li><li><b>Ảnh chụp màn hình</b> nếu bạn tự đính kèm (tối đa 2 ảnh).</li><li><b>Thông tin kỹ thuật tự động</b>: loại thiết bị, hệ điều hành, trình duyệt, kích thước màn hình, ngôn ngữ, múi giờ, loại mạng, trang dẫn bạn tới đây.</li><li><b>Khu vực gần đúng</b> (quốc gia, tỉnh, thành phố) suy ra từ mạng, và một mã băm một chiều của địa chỉ IP. Địa chỉ IP gốc không được lưu.</li></ul>
 <h3>2. Mục đích</h3><p>Dữ liệu chỉ dùng để <b>cập nhật sản phẩm và hiểu trải nghiệm người dùng</b>: phân tích trải nghiệm, tìm và sửa lỗi, cải thiện sàn LGBT, lập báo cáo tổng hợp, và chống gửi rác hoặc lạm dụng.</p>
 <h3>3. Dữ liệu lưu trên máy bạn</h3><p>Trình duyệt của bạn lưu bản nháp câu trả lời, mã phiếu và mã thiết bị ngẫu nhiên, ngôn ngữ, giao diện sáng/tối và vị trí linh vật, để bạn làm tiếp và sửa được. Trang không dùng cookie quảng cáo hay công cụ theo dõi của bên thứ ba.</p>
 <h3>4. Lưu trữ và bảo vệ</h3><p>Dữ liệu được truyền qua HTTPS và lưu trong cơ sở dữ liệu Upstash Redis kết nối với Vercel, đặt tại vùng iad1 (Hoa Kỳ). Chi tiết xem trang “Điều khoản bảo mật”. Chỉ quản trị viên có mật khẩu mới xem và xuất được dữ liệu. Hệ thống khoá tạm khi đoán sai mật khẩu, giới hạn gửi hàng loạt và chặn chạy mã lạ trên trang.</p>
@@ -179,7 +180,7 @@ window.I18N.POL = {
 <h3>9. Thay đổi chính sách</h3><p>Chính sách có thể được cập nhật trên trang này, kèm ngày cập nhật.</p>`,
 `<h2>Privacy Policy</h2>
 <p>We only collect what the survey needs, and we process it in line with Vietnam’s Personal Data Protection Law No. 91/2025/QH15.</p>
-<h3>1. What we collect</h3><ul><li><b>Your answers</b>, including your name or nickname, role, age group, birthplace and comments. The survey does not ask for your email or phone number.</li><li><b>Screenshots</b>, if you choose to attach them (up to 2).</li><li><b>Technical information collected automatically</b>: device type, operating system, browser, screen size, language, time zone, network type and the page that referred you.</li><li><b>Approximate area</b> (country, province, city) derived from your network, and a one-way hash of your IP address. Your raw IP address is not stored.</li></ul>
+<h3>1. What we collect</h3><ul><li><b>Your answers</b>, including your name or nickname, role, age group, country, birthplace and comments. The survey does not ask for your email or phone number.</li><li><b>Screenshots</b>, if you choose to attach them (up to 2).</li><li><b>Technical information collected automatically</b>: device type, operating system, browser, screen size, language, time zone, network type and the page that referred you.</li><li><b>Approximate area</b> (country, province, city) derived from your network, and a one-way hash of your IP address. Your raw IP address is not stored.</li></ul>
 <h3>2. Why</h3><p>The data is used only to <b>update the product and understand the user experience</b>: to analyse the experience, find and fix bugs, improve the LGBT marketplace, produce aggregate reports, and prevent spam or abuse.</p>
 <h3>3. Data stored on your device</h3><p>Your browser keeps your draft answers, a random response ID and device ID, language, light/dark theme and the mascot position so you can continue and edit. The site uses no advertising cookies or third-party trackers.</p>
 <h3>4. Storage and protection</h3><p>Data is sent over HTTPS and stored in an Upstash Redis database connected to Vercel, in region iad1 (USA). See “Security Terms” for details. Only admins with the password can view or export it. The system locks out repeated wrong passwords, limits bulk submissions and blocks unknown scripts on the page.</p>
@@ -190,7 +191,7 @@ window.I18N.POL = {
 <h3>9. Changes</h3><p>This policy may be updated on this page, with the date of the update.</p>`,
 `<h2>隐私政策</h2>
 <p>我们只收集调查所需的信息，并依照越南《个人数据保护法》（第 91/2025/QH15 号）处理。</p>
-<h3>1. 收集的信息</h3><ul><li><b>您填写的答案</b>，包括姓名或昵称、身份、年龄段、出生地和意见。问卷不询问邮箱或电话。</li><li><b>截图</b>：仅在您主动附上时收集（最多 2 张）。</li><li><b>自动收集的技术信息</b>：设备类型、操作系统、浏览器、屏幕尺寸、语言、时区、网络类型及来源页面。</li><li><b>大致地区</b>（国家、省、城市），根据网络推断；以及 IP 地址的单向哈希值。不保存原始 IP 地址。</li></ul>
+<h3>1. 收集的信息</h3><ul><li><b>您填写的答案</b>，包括姓名或昵称、身份、年龄段、国家、出生地和意见。问卷不询问邮箱或电话。</li><li><b>截图</b>：仅在您主动附上时收集（最多 2 张）。</li><li><b>自动收集的技术信息</b>：设备类型、操作系统、浏览器、屏幕尺寸、语言、时区、网络类型及来源页面。</li><li><b>大致地区</b>（国家、省、城市），根据网络推断；以及 IP 地址的单向哈希值。不保存原始 IP 地址。</li></ul>
 <h3>2. 用途</h3><p>数据仅用于<b>更新产品和了解用户体验</b>：分析使用体验、发现并修复问题、改进 LGBT 商城、生成汇总报告，以及防止垃圾提交或滥用。</p>
 <h3>3. 保存在您设备上的数据</h3><p>浏览器会保存您的答题草稿、随机答卷编号和设备编号、语言、浅色/深色模式和吉祥物位置，方便您继续作答和修改。本网站不使用广告 Cookie 或第三方追踪工具。</p>
 <h3>4. 存储与保护</h3><p>数据通过 HTTPS 传输，存放在与 Vercel 连接的 Upstash Redis 数据库中，位于 iad1 区域（美国）。详情请见“安全条款”。只有持有密码的管理员才能查看和导出。系统会在多次输错密码时暂时锁定，限制批量提交，并阻止页面运行未知脚本。</p>
@@ -268,7 +269,7 @@ window.I18N.POL.agree = [
 <li>Lập báo cáo tổng hợp cho nhóm phát triển. Ý kiến có thể được trích dẫn trong báo cáo nhưng <b>không kèm tên</b> của bạn.</li></ul>
 <p>Thông tin <b>không</b> được dùng để quảng cáo, không bán cho bất kỳ ai, không dùng để chấm điểm hay đánh giá cá nhân bạn.</p>
 <h3>2. Thông tin được thu thập</h3>
-<ul><li><b>Câu trả lời bạn nhập:</b> tên hoặc biệt danh, vai trò, độ tuổi, nơi sinh, thiết bị bạn dùng, điểm đánh giá và ý kiến.</li>
+<ul><li><b>Câu trả lời bạn nhập:</b> tên hoặc biệt danh, vai trò, độ tuổi, quốc gia, nơi sinh, thiết bị bạn dùng, điểm đánh giá và ý kiến.</li>
 <li><b>Ảnh chụp màn hình</b> nếu bạn tự đính kèm (tối đa 2 ảnh).</li>
 <li><b>Thông tin kỹ thuật tự động:</b> loại thiết bị, hệ điều hành, trình duyệt, kích thước màn hình, ngôn ngữ, múi giờ, khu vực gần đúng (quốc gia, tỉnh, thành phố) suy ra từ mạng, thời gian bắt đầu và gửi phiếu, mã phiếu ngẫu nhiên.</li>
 <li>Địa chỉ IP gốc <b>không</b> được lưu, chỉ lưu một mã băm một chiều để chống gửi phiếu giả hàng loạt.</li>
@@ -319,7 +320,7 @@ window.I18N.POL.agree = [
 <li>Write summary reports for the development team. Comments may be quoted, but <b>never with your name</b>.</li></ul>
 <p>The information is <b>not</b> used for advertising, is never sold, and is not used to score or judge you personally.</p>
 <h3>2. What we collect</h3>
-<ul><li><b>Your answers:</b> name or nickname, role, age group, birthplace, devices used, ratings and comments.</li>
+<ul><li><b>Your answers:</b> name or nickname, role, age group, country, birthplace, devices used, ratings and comments.</li>
 <li><b>Screenshots</b>, if you choose to attach them (up to 2).</li>
 <li><b>Technical information, collected automatically:</b> device type, operating system, browser, screen size, language, time zone, approximate area (country, province, city) inferred from your network, start and submit times, and a random response ID.</li>
 <li>Your raw IP address is <b>not</b> stored; only a one-way hash is kept to stop mass fake submissions.</li>
@@ -370,7 +371,7 @@ window.I18N.POL.agree = [
 <li>为开发团队撰写汇总报告。意见可能被引用，但<b>不会附上您的姓名</b>。</li></ul>
 <p>这些信息<b>不会</b>用于广告，不会出售给任何人，也不会用来给您个人打分或评价。</p>
 <h3>2. 收集的信息</h3>
-<ul><li><b>您填写的答案：</b>姓名或昵称、身份、年龄段、出生地、使用的设备、评分和意见。</li>
+<ul><li><b>您填写的答案：</b>姓名或昵称、身份、年龄段、国家、出生地、使用的设备、评分和意见。</li>
 <li><b>屏幕截图</b>（如您自行上传，最多 2 张）。</li>
 <li><b>自动收集的技术信息：</b>设备类型、操作系统、浏览器、屏幕尺寸、语言、时区、根据网络推断的大致地区（国家、省、城市）、开始和提交时间、随机答卷编号。</li>
 <li><b>不</b>保存原始 IP 地址，只保存单向哈希值，用于防止批量提交虚假答卷。</li>

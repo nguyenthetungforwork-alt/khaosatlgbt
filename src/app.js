@@ -17,7 +17,8 @@ const Q=[
  {k:'name',s:'A',t:'short',q:'Tên của bạn',ph:'Tên hoặc biệt danh của bạn'},
  {k:'q1',s:'A',t:'single',q:'Bạn dùng LGBT với vai trò gì?',o:['Người mua','Người bán','Cả hai','Chỉ xem thử']},
  {k:'age',s:'A',t:'single',q:'Bạn bao nhiêu tuổi?',o:['Dưới 18','18–24','25–34','35–44','45–54','55 trở lên']},
- {k:'born',s:'A',t:'select',q:'Bạn sinh ra ở tỉnh/thành phố nào?',o:PROVINCES,ph:'Chọn tỉnh/thành phố',hint:'Theo 34 tỉnh, thành phố sau sáp nhập năm 2025.'},
+ {k:'country',s:'A',t:'select',q:'Bạn đến từ nước nào?',o:['Việt Nam','Trung Quốc','Đài Loan','Hàn Quốc','Nhật Bản','Thái Lan','Lào','Campuchia','Singapore','Malaysia','Indonesia','Philippines','Ấn Độ','Úc','Hoa Kỳ','Canada','Anh','Pháp','Đức','Nga','Khác'],ph:'Chọn quốc gia',d:{when:'Khác',label:'Nước nào?'}},
+ {k:'born',s:'A',t:'select',when:[[['country',['Việt Nam']]]],q:'Bạn sinh ra ở tỉnh/thành phố nào?',o:PROVINCES,ph:'Chọn tỉnh/thành phố',hint:'Theo 34 tỉnh, thành phố sau sáp nhập năm 2025.'},
  {k:'q2',s:'A',t:'multi',q:'Bạn vào trang bằng thiết bị nào?',o:['Điện thoại','Máy tính bảng','Máy tính'],hint:'Chọn tất cả thiết bị bạn đã dùng.'},
  {k:'q3',s:'A',t:'single',q:'Bạn dùng ngôn ngữ nào trên trang?',o:['Tiếng Việt','English','中文']},
  {k:'q4',s:'B',t:'scale',q:'Lần đầu vào trang, bạn có hiểu ngay LGBT bán gì không?',lo:'Không hiểu',hi:'Hiểu ngay'},
@@ -610,7 +611,8 @@ function pOverview(R){
    <div class="grid2"><div class="box"><h3>Điểm trung bình các tiêu chí</h3><p class="sub2">Thang 1–5, xếp từ thấp đến cao.</p>${low.length?bars(low.map(([q,s])=>[`${q.n}. ${q.q.slice(0,46)}${q.q.length>46?'…':''}`,s.avg,fmt(s.avg)+'/5']),5,'warm'):'<p class="small">Chưa có dữ liệu.</p>'}</div>
    <div class="box"><h3>Đi tới phần</h3><p class="sub2">Số người đã làm xong từng phần trên tổng số người phải làm phần đó (phần G chỉ tính người bán).</p>${reached.map(([k,c,l,t])=>bars([[k,c,l]],t)).join('')}</div></div>
    <div class="grid2"><div class="box"><h3>Vai trò</h3>${bars(count(R,r=>ans(r,'q1')),R.length)||'<p class="small">–</p>'}</div><div class="box"><h3>Độ tuổi</h3>${bars(count(R,r=>ans(r,'age')),R.length)||'<p class="small">–</p>'}</div></div>
-   <div class="grid2"><div class="box"><h3>Nơi sinh</h3>${bars(count(R,r=>ans(r,'born')).slice(0,15),R.length)||'<p class="small">–</p>'}</div>
+   <div class="box"><h3>Quốc gia</h3><p class="sub2">Câu “Bạn đến từ nước nào?”.</p>${bars(count(R,r=>ans(r,'country')==='Khác'&&ans(r,'country_d')?'Khác: '+ans(r,'country_d'):ans(r,'country')).slice(0,15),R.length)||'<p class="small">–</p>'}</div>
+   <div class="grid2"><div class="box"><h3>Nơi sinh (người Việt Nam)</h3>${bars(count(R,r=>ans(r,'born')).slice(0,15),R.length)||'<p class="small">–</p>'}</div>
    <div class="box"><h3>Ngôn ngữ làm phiếu</h3><p class="sub2">Ngôn ngữ người trả lời chọn trên trang khảo sát.</p>${bars(count(R,r=>LNAME[r.lang||'vi']||r.lang),R.length)||'<p class="small">–</p>'}</div></div>`;
 }
 function qSummary(q,R){
@@ -669,7 +671,7 @@ function pDevices(){
 }
 function pList(R){
   return `<p class="small" style="margin-top:12px">${R.length} phiếu theo bộ lọc. Bấm vào một phiếu để xem chi tiết.</p>${R.map(r=>{const a=r.answers||{}, d=r.device||{}, g=r.geo||{};
-   return `<details class="resp"><summary>${r._sus?.length?`<span class="pill p" title="${esc(r._sus.join(', '))}">⚠ Đáng ngờ: ${esc(r._sus.join(', '))}</span>`:''}<span class="pill${r.status==='complete'?'':' p'}">${r.status==='complete'?'Hoàn thành':'Dở dang · phần '+(r.reached||0)}</span> ${esc(dstr(r.updatedAt))}${filled(a.name)?' · <b>'+esc(a.name)+'</b>':''} · ${esc(a.q1||'?')} · ${esc(a.age||'?')} · ${esc(a.born||'?')}${filled(a.q29)?' · NPS '+esc(a.q29):''}${r.edits?` · sửa ${r.edits} lần`:''}</summary>
+   return `<details class="resp"><summary>${r._sus?.length?`<span class="pill p" title="${esc(r._sus.join(', '))}">⚠ Đáng ngờ: ${esc(r._sus.join(', '))}</span>`:''}<span class="pill${r.status==='complete'?'':' p'}">${r.status==='complete'?'Hoàn thành':'Dở dang · phần '+(r.reached||0)}</span> ${esc(dstr(r.updatedAt))}${filled(a.name)?' · <b>'+esc(a.name)+'</b>':''} · ${esc(a.q1||'?')} · ${esc(a.age||'?')} · ${esc(a.born||a.country||'?')}${filled(a.q29)?' · NPS '+esc(a.q29):''}${r.edits?` · sửa ${r.edits} lần`:''}</summary>
     <p class="small">Bắt đầu ${esc(dstr(r.startedAt))}${r.durationSec?` · làm trong ${Math.round(r.durationSec/60)} phút`:''} · ${esc([d.type,d.os,d.browser,d.screen].filter(Boolean).join(' · '))} · ${esc([g.city,g.region,g.country].filter(Boolean).join(', ')||'Không rõ khu vực')}</p>
     <dl>${Q.filter(q=>a[q.k]!==undefined).map(q=>`<dt>${q.n}. ${esc(q.q)}</dt><dd>${esc(show(q,a))}</dd>`).join('')}</dl>
     ${r.imgCount?`<div class="imgs" data-r="${esc(r.id)}"><p class="small">Có ${r.imgCount} ảnh chụp màn hình, đang tải…</p></div>`:''}

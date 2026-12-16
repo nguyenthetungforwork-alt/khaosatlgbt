@@ -26,6 +26,34 @@ module.exports = {
    "55 trở lên"
   ]
  },
+ "country": {
+  "t": "select",
+  "s": "A",
+  "o": [
+   "Việt Nam",
+   "Trung Quốc",
+   "Đài Loan",
+   "Hàn Quốc",
+   "Nhật Bản",
+   "Thái Lan",
+   "Lào",
+   "Campuchia",
+   "Singapore",
+   "Malaysia",
+   "Indonesia",
+   "Philippines",
+   "Ấn Độ",
+   "Úc",
+   "Hoa Kỳ",
+   "Canada",
+   "Anh",
+   "Pháp",
+   "Đức",
+   "Nga",
+   "Khác"
+  ],
+  "d": "Khác"
+ },
  "born": {
   "t": "select",
   "s": "A",
@@ -65,6 +93,16 @@ module.exports = {
    "Tuyên Quang",
    "Vĩnh Long",
    "Ngoài Việt Nam"
+  ],
+  "when": [
+   [
+    [
+     "country",
+     [
+      "Việt Nam"
+     ]
+    ]
+   ]
   ]
  },
  "q2": {
