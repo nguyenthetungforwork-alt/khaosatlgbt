@@ -1350,6 +1350,25 @@
         });
         return '﻿' + [head.map(cell).join(',')].concat(lines).join('\r\n');
     }
+    /* file phân tích gọn: chỉ câu trả lời và thông tin cần cho thống kê, giữ nguyên thời gian thật */
+    function csvLite(R) {
+        const head = ['STT', 'Trạng thái', 'Bắt đầu', 'Gửi lúc', 'Thời gian làm (phút)', 'Ngôn ngữ phiếu'], keys = [];
+        for (const q of Q) {
+            head.push(`${q.n}. ${q.q}`);
+            keys.push(q.k);
+            if (q.d) {
+                head.push(`${q.n}. (mô tả)`);
+                keys.push(q.k + '_d');
+            }
+            if (q.note) {
+                head.push(`${q.n}. (ghi chú)`);
+                keys.push(q.k + '_note');
+            }
+        }
+        const rows = [...R].sort((a, b) => (a.startedAt || 0) - (b.startedAt || 0));
+        const lines = rows.map((r, i) => [i + 1, r.status === 'complete' ? 'Hoàn thành' : 'Dở dang', dstr(r.startedAt), dstr(r.completedAt || r.updatedAt), r.durationSec ? Math.round(r.durationSec / 6) / 10 : '', LNAME[r.lang || 'vi'] || r.lang].concat(keys.map(k => { var _a, _b; return (_b = (_a = r.answers) === null || _a === void 0 ? void 0 : _a[k]) !== null && _b !== void 0 ? _b : ''; })).map(cell).join(','));
+        return '\ufeff' + [head.map(cell).join(',')].concat(lines).join('\r\n');
+    }
     function csvVisits() {
         const head = ['Mã thiết bị', 'Lần đầu', 'Lần cuối', 'Số lượt', 'Loại máy', 'Hệ điều hành', 'Trình duyệt', 'Màn hình', 'Khung nhìn', 'Tỉ lệ điểm ảnh', 'Ngôn ngữ', 'Múi giờ', 'Mạng', 'Số nhân CPU', 'RAM (GB)', 'Quốc gia', 'Tỉnh/vùng', 'Thành phố', 'Mã băm IP', 'Nguồn', 'User agent'];
         const lines = ADM.visits.map(v => { const d = v.device || {}, g = v.geo || {}; return [v.vid, dstr(v.firstAt), dstr(v.lastAt), v.count || 1, d.type, d.os, d.browser, d.screen, d.viewport, d.dpr, d.lang, d.tz, d.net, d.cores, d.mem, g.country, g.region, g.city, g.ipHash, v.referrer, d.ua].map(cell).join(','); });
@@ -1378,6 +1397,7 @@
     function pExport(R) {
         return `<div class="grid2">
    <div class="box"><h3>Câu trả lời (CSV)</h3><p class="sub2">${R.length} phiếu theo bộ lọc, mỗi phiếu một dòng, kèm thông tin thiết bị và khu vực. Mở bằng Excel hoặc Google Sheets.</p><button class="btn pri" data-x="resp" type="button">Tải khao-sat-cau-tra-loi.csv</button></div>
+   <div class="box"><h3>File phân tích gọn (CSV)</h3><p class="sub2">${R.length} phiếu theo bộ lọc, chỉ gồm câu trả lời và thời gian làm, xếp theo thứ tự thời gian. Không kèm thông tin thiết bị, mạng hay cột kiểm tra. Dùng để phân tích và đưa vào báo cáo; file đầy đủ ở trên là bản gốc lưu trữ.</p><button class="btn pri" data-x="lite" type="button">Tải khao-sat-phan-tich.csv</button></div>
    <div class="box"><h3>Lượt truy cập (CSV)</h3><p class="sub2">${ADM.visits.length} thiết bị: loại máy, hệ điều hành, trình duyệt, màn hình, khu vực.</p><button class="btn pri" data-x="visit" type="button">Tải khao-sat-truy-cap.csv</button></div>
    <div class="box"><h3>Báo cáo tóm tắt (TXT)</h3><p class="sub2">Thống kê từng câu dạng văn bản, dán thẳng vào báo cáo.</p><button class="btn" data-x="report" type="button">Tải bao-cao-khao-sat.txt</button></div>
    <div class="box"><h3>Toàn bộ dữ liệu (JSON)</h3><p class="sub2">Sao lưu đầy đủ, gồm cả ảnh chụp màn hình.</p><button class="btn" data-x="json" type="button">Tải khao-sat-day-du.json</button></div></div><p class="good" id="xmsg"></p>`;
@@ -1402,6 +1422,8 @@
         const d = dkey(Date.now());
         document.querySelectorAll('[data-x]').forEach(b => b.onclick = () => {
             const x = b.dataset.x;
+            if (x === 'lite')
+                dl(`khao-sat-phan-tich-${d}.csv`, csvLite(R), 'text/csv;charset=utf-8');
             if (x === 'resp')
                 dl(`khao-sat-cau-tra-loi-${d}.csv`, csvResp(R), 'text/csv;charset=utf-8');
             if (x === 'visit')
