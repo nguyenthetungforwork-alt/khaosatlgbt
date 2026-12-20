@@ -702,7 +702,7 @@
                 ipN.set(h, (ipN.get(h) || 0) + 1); });
             ADM.resp.forEach(r => { var _a; const w = []; if (r.status === 'complete' && r.durationSec > 0 && r.durationSec < 60)
                 w.push('làm xong dưới 1 phút'); const n = ipN.get((_a = r.geo) === null || _a === void 0 ? void 0 : _a.ipHash) || 0; if (n > 5)
-                w.push(n + ' phiếu cùng một mạng'); r._sus = w; });
+                w.push(n + ' phiếu cùng một mạng (có thể là wifi chung)'); r._sus = w; r._ok = !!(r.review && r.review.ok); r._flag = w.length > 0 && !r._ok; });
             if (j.token) {
                 ADM.tok = j.token;
                 ADM.key = '';
@@ -1117,7 +1117,7 @@
             ins.push(`${part.length} người bỏ dở giữa chừng. Phần bỏ nhiều nhất xem ở biểu đồ “Đi tới phần”.`);
         return `<div class="kpis">
    <div class="kpi"><b>${ADM.visits.length}</b><span>thiết bị đã truy cập</span></div>
-   <div class="kpi c"><b>${all.filter(r => { var _a; return (_a = r._sus) === null || _a === void 0 ? void 0 : _a.length; }).length}</b><span>phiếu đáng ngờ (xem tab Danh sách phiếu)</span></div>
+   <div class="kpi c"><b>${all.filter(r => r._flag).length}</b><span>phiếu đáng ngờ chưa kiểm tra${all.some(r => r._ok && r._sus.length) ? ` · ${all.filter(r => r._ok && r._sus.length).length} đã xác nhận hợp lệ` : ''}</span></div>
    <div class="kpi"><b>${all.length}</b><span>lượt bắt đầu trả lời</span></div>
    <div class="kpi"><b>${comp.length}</b><span>phiếu hoàn thành</span></div>
    <div class="kpi c"><b>${pct(comp.length, all.length)}%</b><span>tỉ lệ hoàn thành</span></div>
@@ -1216,17 +1216,78 @@
    ${[...V].sort((a, b) => (b.lastAt || 0) - (a.lastAt || 0)).slice(0, 200).map(v => { var _a, _b, _c, _d; const r = R.find(x => x.vid === v.vid); return `<tr><td>${esc(dstr(v.firstAt))}</td><td>${esc(dstr(v.lastAt))}</td><td class="n">${v.count || 1}</td><td>${esc([(_a = v.device) === null || _a === void 0 ? void 0 : _a.type, (_b = v.device) === null || _b === void 0 ? void 0 : _b.os, (_c = v.device) === null || _c === void 0 ? void 0 : _c.browser].filter(Boolean).join(' · '))}</td><td>${esc(((_d = v.device) === null || _d === void 0 ? void 0 : _d.screen) || '')}</td><td>${esc(geoLab(v))}</td><td>${r ? `<span class="pill${r.status === 'complete' ? '' : ' p'}">${r.status === 'complete' ? 'Hoàn thành' : 'Dở dang'}</span>` : '–'}</td></tr>`; }).join('')}</tbody></table></div></div>`;
     }
     function pList(R) {
-        return `<p class="small" style="margin-top:12px">${R.length} phiếu theo bộ lọc. Bấm vào một phiếu để xem chi tiết.</p>${R.map(r => {
-            var _a;
+        const F = R.filter(r => r._flag);
+        return `${F.length ? `<div class="box rvbox"><h3>${F.length} phiếu đáng ngờ chưa kiểm tra (theo bộ lọc)</h3><p class="sub2">Lý do: ${esc(count(F, r => r._sus).map(([k, c]) => k + ' (' + c + ')').join(' · '))}. Nếu đã kiểm tra và biết đây là người thật (ví dụ cả lớp làm chung wifi trường), ghi lý do rồi bấm xác nhận. Dữ liệu gốc (thời gian, mã phiếu, mạng) giữ nguyên; cờ gốc và ghi chú vẫn hiện trong file xuất.</p><div class="tools"><input type="text" id="rvNote" maxlength="300" placeholder="Lý do xác nhận, ví dụ: lớp TINE210 làm chung tại phòng máy, cùng wifi trường" style="flex:1;min-width:240px"><button class="btn sm pri" type="button" id="rvAll">Xác nhận hợp lệ ${F.length} phiếu</button></div><p class="msg" id="rvMsg" role="status"></p></div>` : ''}<p class="small" style="margin-top:12px">${R.length} phiếu theo bộ lọc. Bấm vào một phiếu để xem chi tiết.</p>${R.map(r => {
             const a = r.answers || {}, d = r.device || {}, g = r.geo || {};
-            return `<details class="resp"><summary>${((_a = r._sus) === null || _a === void 0 ? void 0 : _a.length) ? `<span class="pill p" title="${esc(r._sus.join(', '))}">⚠ Đáng ngờ: ${esc(r._sus.join(', '))}</span>` : ''}<span class="pill${r.status === 'complete' ? '' : ' p'}">${r.status === 'complete' ? 'Hoàn thành' : 'Dở dang · phần ' + (r.reached || 0)}</span> ${esc(dstr(r.updatedAt))}${filled(a.name) ? ' · <b>' + esc(a.name) + '</b>' : ''} · ${esc(a.q1 || '?')} · ${esc(a.age || '?')} · ${esc(a.born || a.country || '?')}${filled(a.q29) ? ' · NPS ' + esc(a.q29) : ''}${r.edits ? ` · sửa ${r.edits} lần` : ''}</summary>
+            return `<details class="resp"><summary>${r._flag ? `<span class="pill p" title="${esc(r._sus.join(', '))}">⚠ Đáng ngờ: ${esc(r._sus.join(', '))}</span>` : ''}${r._ok ? `<span class="pill ok" title="${esc('Cờ gốc: ' + (r._sus.join(', ') || 'không có') + ' · Ghi chú: ' + r.review.note)}">✓ Đã xác nhận hợp lệ</span>` : ''}<span class="pill${r.status === 'complete' ? '' : ' p'}">${r.status === 'complete' ? 'Hoàn thành' : 'Dở dang · phần ' + (r.reached || 0)}</span> ${esc(dstr(r.updatedAt))}${filled(a.name) ? ' · <b>' + esc(a.name) + '</b>' : ''} · ${esc(a.q1 || '?')} · ${esc(a.age || '?')} · ${esc(a.born || a.country || '?')}${filled(a.q29) ? ' · NPS ' + esc(a.q29) : ''}${r.edits ? ` · sửa ${r.edits} lần` : ''}</summary>
     <p class="small">Bắt đầu ${esc(dstr(r.startedAt))}${r.durationSec ? ` · làm trong ${Math.round(r.durationSec / 60)} phút` : ''} · ${esc([d.type, d.os, d.browser, d.screen].filter(Boolean).join(' · '))} · ${esc([g.city, g.region, g.country].filter(Boolean).join(', ') || 'Không rõ khu vực')}</p>
     <dl>${Q.filter(q => a[q.k] !== undefined).map(q => `<dt>${q.n}. ${esc(q.q)}</dt><dd>${esc(show(q, a))}</dd>`).join('')}</dl>
     ${r.imgCount ? `<div class="imgs" data-r="${esc(r.id)}"><p class="small">Có ${r.imgCount} ảnh chụp màn hình, đang tải…</p></div>` : ''}
-    <p><button class="btn sm" type="button" data-del="${esc(r.id)}">Xoá phiếu này</button></p></details>`;
+    ${r._ok ? `<p class="small">✓ Quản trị viên xác nhận hợp lệ lúc ${esc(dstr(r.review.at))}: “${esc(r.review.note)}”. Cờ gốc: ${esc(r._sus.join(', ') || 'không có')}.</p>` : ''}
+    <p class="tools">${r._sus.length ? (r._ok ? `<button class="btn sm" type="button" data-unok="${esc(r.id)}">Bỏ xác nhận hợp lệ</button>` : `<button class="btn sm" type="button" data-ok="${esc(r.id)}">Xác nhận hợp lệ</button>`) : ''}<button class="btn sm" type="button" data-del="${esc(r.id)}">Xoá phiếu này</button></p></details>`;
         }).join('') || '<p>Chưa có phiếu nào.</p>'}`;
     }
     function bindList(R) {
+        const review = async (ids, ok, note) => {
+            const r = await fetch('/api/results', { method: 'POST', headers: Object.assign({ 'Content-Type': 'application/json' }, admH()), body: JSON.stringify({ review: { ids, ok, note } }) }).catch(() => null);
+            if (!r || !r.ok)
+                return false;
+            const at = Date.now();
+            ADM.resp.forEach(x => { if (ids.includes(x.id)) {
+                if (ok)
+                    x.review = { ok: true, note, at };
+                else
+                    delete x.review;
+                x._ok = !!ok;
+                x._flag = x._sus.length > 0 && !ok;
+            } });
+            const y = scrollY;
+            panel();
+            scrollTo(0, y);
+            return true;
+        };
+        if ($('rvAll'))
+            $('rvAll').onclick = async () => {
+                const note = $('rvNote').value.trim();
+                if (!note) {
+                    $('rvMsg').textContent = 'Hãy ghi lý do xác nhận trước.';
+                    $('rvNote').focus();
+                    return;
+                }
+                $('rvAll').disabled = true;
+                if (!(await review(R.filter(r => r._flag).map(r => r.id), true, note))) {
+                    $('rvMsg').textContent = 'Chưa lưu được, thử lại sau.';
+                    $('rvAll').disabled = false;
+                }
+            };
+        document.querySelectorAll('[data-ok]').forEach(b => b.onclick = async () => {
+            const box = b.closest('details'), inp = box.querySelector('.rvone');
+            if (!inp) {
+                const i = document.createElement('input');
+                i.type = 'text';
+                i.className = 'rvone';
+                i.maxLength = 300;
+                i.placeholder = 'Lý do xác nhận';
+                b.before(i);
+                i.focus();
+                b.textContent = 'Lưu xác nhận';
+                return;
+            }
+            const note = inp.value.trim();
+            if (!note) {
+                inp.focus();
+                return;
+            }
+            b.disabled = true;
+            if (!(await review([b.dataset.ok], true, note))) {
+                b.disabled = false;
+                b.textContent = 'Chưa lưu được';
+            }
+        });
+        document.querySelectorAll('[data-unok]').forEach(b => b.onclick = async () => { b.disabled = true; if (!(await review([b.dataset.unok], false, ''))) {
+            b.disabled = false;
+            b.textContent = 'Chưa lưu được';
+        } });
         document.querySelectorAll('details.resp').forEach(dt => dt.addEventListener('toggle', async () => {
             const box = dt.querySelector('.imgs');
             if (!dt.open || !box || box.dataset.done)
@@ -1282,11 +1343,11 @@
                 keys.push(q.k + '_note');
             }
         }
-        head.push('Đáng ngờ', 'Ngôn ngữ phiếu', 'Loại máy', 'Hệ điều hành', 'Trình duyệt', 'Màn hình', 'Ngôn ngữ', 'Múi giờ', 'Mạng', 'Quốc gia', 'Tỉnh/vùng', 'Thành phố', 'Số ảnh');
+        head.push('Đáng ngờ (cờ tự động)', 'Kiểm tra của quản trị viên', 'Ngôn ngữ phiếu', 'Loại máy', 'Hệ điều hành', 'Trình duyệt', 'Màn hình', 'Ngôn ngữ', 'Múi giờ', 'Mạng', 'Quốc gia', 'Tỉnh/vùng', 'Thành phố', 'Số ảnh');
         const lines = R.map(r => {
             const d = r.device || {}, g = r.geo || {};
             return [r.id, r.status === 'complete' ? 'Hoàn thành' : 'Dở dang', r.consentAt ? dstr(r.consentAt) + ' (v' + (r.consentV || 1) + ')' : '', dstr(r.startedAt), dstr(r.updatedAt), r.durationSec ? Math.round(r.durationSec / 6) / 10 : '', r.edits || 0, r.reached || 0]
-                .concat(keys.map(k => { var _a, _b; return (_b = (_a = r.answers) === null || _a === void 0 ? void 0 : _a[k]) !== null && _b !== void 0 ? _b : ''; }), [(r._sus || []).join('; '), LNAME[r.lang || 'vi'] || r.lang, d.type, d.os, d.browser, d.screen, d.lang, d.tz, d.net, g.country, g.region, g.city, r.imgCount || 0]).map(cell).join(',');
+                .concat(keys.map(k => { var _a, _b; return (_b = (_a = r.answers) === null || _a === void 0 ? void 0 : _a[k]) !== null && _b !== void 0 ? _b : ''; }), [(r._sus || []).join('; '), r._ok ? 'Xác nhận hợp lệ ' + dstr(r.review.at) + ': ' + r.review.note : '', LNAME[r.lang || 'vi'] || r.lang, d.type, d.os, d.browser, d.screen, d.lang, d.tz, d.net, g.country, g.region, g.city, r.imgCount || 0]).map(cell).join(',');
         });
         return '﻿' + [head.map(cell).join(',')].concat(lines).join('\r\n');
     }
