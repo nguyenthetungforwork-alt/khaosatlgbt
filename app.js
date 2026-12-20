@@ -1117,7 +1117,7 @@
             ins.push(`${part.length} người bỏ dở giữa chừng. Phần bỏ nhiều nhất xem ở biểu đồ “Đi tới phần”.`);
         return `<div class="kpis">
    <div class="kpi"><b>${ADM.visits.length}</b><span>thiết bị đã truy cập</span></div>
-   <div class="kpi c"><b>${all.filter(r => r._flag).length}</b><span>phiếu đáng ngờ chưa kiểm tra${all.some(r => r._ok && r._sus.length) ? ` · ${all.filter(r => r._ok && r._sus.length).length} đã xác nhận hợp lệ` : ''}</span></div>
+   <div class="kpi c"><b>${all.filter(r => r._flag).length}</b><span>phiếu đáng ngờ chưa kiểm tra</span></div>
    <div class="kpi"><b>${all.length}</b><span>lượt bắt đầu trả lời</span></div>
    <div class="kpi"><b>${comp.length}</b><span>phiếu hoàn thành</span></div>
    <div class="kpi c"><b>${pct(comp.length, all.length)}%</b><span>tỉ lệ hoàn thành</span></div>
@@ -1219,11 +1219,10 @@
         const F = R.filter(r => r._flag);
         return `${F.length ? `<div class="box rvbox"><h3>${F.length} phiếu đáng ngờ chưa kiểm tra (theo bộ lọc)</h3><p class="sub2">Lý do: ${esc(count(F, r => r._sus).map(([k, c]) => k + ' (' + c + ')').join(' · '))}. Nếu đã kiểm tra và biết đây là người thật (ví dụ cả lớp làm chung wifi trường), ghi lý do rồi bấm xác nhận. Dữ liệu gốc (thời gian, mã phiếu, mạng) giữ nguyên; cờ gốc và ghi chú vẫn hiện trong file xuất.</p><div class="tools"><input type="text" id="rvNote" maxlength="300" placeholder="Lý do xác nhận, ví dụ: lớp TINE210 làm chung tại phòng máy, cùng wifi trường" style="flex:1;min-width:240px"><button class="btn sm pri" type="button" id="rvAll">Xác nhận hợp lệ ${F.length} phiếu</button></div><p class="msg" id="rvMsg" role="status"></p></div>` : ''}<p class="small" style="margin-top:12px">${R.length} phiếu theo bộ lọc. Bấm vào một phiếu để xem chi tiết.</p>${R.map(r => {
             const a = r.answers || {}, d = r.device || {}, g = r.geo || {};
-            return `<details class="resp"><summary>${r._flag ? `<span class="pill p" title="${esc(r._sus.join(', '))}">⚠ Đáng ngờ: ${esc(r._sus.join(', '))}</span>` : ''}${r._ok ? `<span class="pill ok" title="${esc('Cờ gốc: ' + (r._sus.join(', ') || 'không có') + ' · Ghi chú: ' + r.review.note)}">✓ Đã xác nhận hợp lệ</span>` : ''}<span class="pill${r.status === 'complete' ? '' : ' p'}">${r.status === 'complete' ? 'Hoàn thành' : 'Dở dang · phần ' + (r.reached || 0)}</span> ${esc(dstr(r.updatedAt))}${filled(a.name) ? ' · <b>' + esc(a.name) + '</b>' : ''} · ${esc(a.q1 || '?')} · ${esc(a.age || '?')} · ${esc(a.born || a.country || '?')}${filled(a.q29) ? ' · NPS ' + esc(a.q29) : ''}${r.edits ? ` · sửa ${r.edits} lần` : ''}</summary>
+            return `<details class="resp"><summary>${r._flag ? `<span class="pill p" title="${esc(r._sus.join(', '))}">⚠ Đáng ngờ: ${esc(r._sus.join(', '))}</span>` : ''}<span class="pill${r.status === 'complete' ? '' : ' p'}">${r.status === 'complete' ? 'Hoàn thành' : 'Dở dang · phần ' + (r.reached || 0)}</span> ${esc(dstr(r.updatedAt))}${filled(a.name) ? ' · <b>' + esc(a.name) + '</b>' : ''} · ${esc(a.q1 || '?')} · ${esc(a.age || '?')} · ${esc(a.born || a.country || '?')}${filled(a.q29) ? ' · NPS ' + esc(a.q29) : ''}${r.edits ? ` · sửa ${r.edits} lần` : ''}</summary>
     <p class="small">Bắt đầu ${esc(dstr(r.startedAt))}${r.durationSec ? ` · làm trong ${Math.round(r.durationSec / 60)} phút` : ''} · ${esc([d.type, d.os, d.browser, d.screen].filter(Boolean).join(' · '))} · ${esc([g.city, g.region, g.country].filter(Boolean).join(', ') || 'Không rõ khu vực')}</p>
     <dl>${Q.filter(q => a[q.k] !== undefined).map(q => `<dt>${q.n}. ${esc(q.q)}</dt><dd>${esc(show(q, a))}</dd>`).join('')}</dl>
     ${r.imgCount ? `<div class="imgs" data-r="${esc(r.id)}"><p class="small">Có ${r.imgCount} ảnh chụp màn hình, đang tải…</p></div>` : ''}
-    ${r._ok ? `<p class="small">✓ Quản trị viên xác nhận hợp lệ lúc ${esc(dstr(r.review.at))}: “${esc(r.review.note)}”. Cờ gốc: ${esc(r._sus.join(', ') || 'không có')}.</p>` : ''}
     <p class="tools">${r._sus.length ? (r._ok ? `<button class="btn sm" type="button" data-unok="${esc(r.id)}">Bỏ xác nhận hợp lệ</button>` : `<button class="btn sm" type="button" data-ok="${esc(r.id)}">Xác nhận hợp lệ</button>`) : ''}<button class="btn sm" type="button" data-del="${esc(r.id)}">Xoá phiếu này</button></p></details>`;
         }).join('') || '<p>Chưa có phiếu nào.</p>'}`;
     }
