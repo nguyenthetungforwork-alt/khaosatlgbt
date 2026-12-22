@@ -9,11 +9,12 @@ Website khảo sát trải nghiệm trên sàn gốm Bát Tràng [lgbt-nine.verc
 - **Xem lại và sửa** trước khi gửi. Sau khi gửi vẫn sửa được, bản sửa cập nhật đúng phiếu cũ.
 - **Lưu theo từng lượt:** mỗi lần bấm "Tiếp tục" phiếu được lưu lại, nên đo được người bỏ dở ở phần nào.
 - **Ghi nhận mọi lượt truy cập:** loại máy, hệ điều hành, trình duyệt, màn hình, ngôn ngữ, mạng, khu vực gần đúng (theo Vercel). Không lưu IP gốc, chỉ lưu mã băm.
-- **Quản trị** (`/#quan-tri`, cần mật khẩu quản trị) gồm các tab: Tổng quan và nhận định tự động, Phân tích từng câu, Phân tích chung (so sánh theo vai trò, độ tuổi, bảng chéo), Thiết bị & truy cập, Danh sách phiếu (xem ảnh, xoá phiếu) và Xuất file (CSV câu trả lời, CSV truy cập, báo cáo TXT, JSON đầy đủ).
+- **Quản trị** (`/#quan-tri`, cần mật khẩu quản trị) gồm các tab: Tổng quan và nhận định tự động, Phân tích từng câu, Phân tích chung (so sánh theo vai trò, độ tuổi, bảng chéo), Thiết bị & truy cập, Danh sách phiếu (xem ảnh, xoá phiếu) và Xuất file (Excel .xlsx gồm câu trả lời, thống kê từng câu và lượt truy cập; CSV câu trả lời, CSV truy cập, báo cáo TXT, JSON đầy đủ).
 
 ## Cấu trúc
 
 - `index.html`: giao diện khảo sát và trang quản trị.
+- `xlsx.js`: tạo tệp Excel ngay trên trình duyệt, không cần thư viện ngoài.
 - `api/track.js`: ghi nhận lượt truy cập.
 - `api/submit.js`: lưu phiếu, cả bản dở dang lẫn bản hoàn thành.
 - `api/results.js`: dữ liệu cho quản trị viên, có kiểm tra mật khẩu.

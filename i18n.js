@@ -279,7 +279,7 @@ window.I18N.POL.agree = [
 <li><b>Trên đường truyền:</b> câu trả lời được tự động gửi lên máy chủ qua kết nối mã hoá HTTPS.</li>
 <li><b>Máy chủ web:</b> Vercel Inc., vùng iad1 (Washington, D.C., Hoa Kỳ).</li>
 <li><b>Cơ sở dữ liệu:</b> Upstash Redis (Upstash Inc.), vùng chính tại Hoa Kỳ, kết nối với Vercel.</li>
-<li><b>Khi quản trị viên xuất file:</b> dữ liệu có thể được tải về máy tính của nhóm dự án để phân tích (CSV, JSON, báo cáo).</li></ol>
+<li><b>Khi quản trị viên xuất file:</b> dữ liệu có thể được tải về máy tính của nhóm dự án để phân tích (Excel, CSV, JSON, báo cáo).</li></ol>
 <p>Vì máy chủ đặt tại Hoa Kỳ, khi đồng ý bạn chấp nhận việc dữ liệu được chuyển và lưu ở nước ngoài, với các biện pháp bảo vệ nêu dưới đây.</p>
 <h3>4. Ai được xem và chia sẻ cho ai</h3>
 <ul><li>Chỉ <b>quản trị viên của dự án LGBT</b> (đăng nhập bằng mật khẩu) xem được từng phiếu và xuất dữ liệu.</li>
@@ -330,7 +330,7 @@ window.I18N.POL.agree = [
 <li><b>In transit:</b> answers are sent to the server automatically over encrypted HTTPS.</li>
 <li><b>Web server:</b> Vercel Inc., region iad1 (Washington, D.C., USA).</li>
 <li><b>Database:</b> Upstash Redis (Upstash Inc.), primary region in the USA, connected to Vercel.</li>
-<li><b>When an administrator exports:</b> data may be downloaded to the project team's computers for analysis (CSV, JSON, reports).</li></ol>
+<li><b>When an administrator exports:</b> data may be downloaded to the project team's computers for analysis (Excel, CSV, JSON, reports).</li></ol>
 <p>Because the servers are in the United States, by agreeing you accept that your data is transferred to and stored abroad, with the protections described below.</p>
 <h3>4. Who can see it and who it is shared with</h3>
 <ul><li>Only <b>LGBT project administrators</b> (signed in with a password) can view individual responses and export data.</li>
@@ -381,7 +381,7 @@ window.I18N.POL.agree = [
 <li><b>传输过程中：</b>答案通过加密的 HTTPS 自动发送到服务器。</li>
 <li><b>网站服务器：</b>Vercel Inc.，iad1 区域（美国华盛顿特区）。</li>
 <li><b>数据库：</b>Upstash Redis（Upstash Inc.），主区域位于美国，与 Vercel 连接。</li>
-<li><b>管理员导出时：</b>数据可能会被下载到项目团队的电脑上进行分析（CSV、JSON、报告）。</li></ol>
+<li><b>管理员导出时：</b>数据可能会被下载到项目团队的电脑上进行分析（Excel、CSV、JSON、报告）。</li></ol>
 <p>由于服务器位于美国，同意即表示您接受数据被传输并存放在境外，并受下述措施保护。</p>
 <h3>4. 谁能查看，与谁共享</h3>
 <ul><li>只有 <b>LGBT 项目管理员</b>（凭密码登录）可以查看单份答卷并导出数据。</li>

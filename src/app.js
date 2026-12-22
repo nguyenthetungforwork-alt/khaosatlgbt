@@ -395,15 +395,16 @@ function drawAdmin(){
   const roles=['Người mua','Người bán','Cả hai','Chỉ xem thử'], ages=Q.find(q=>q.k==='age').o;
   main.innerHTML=`<div class="card"><div class="hero" style="min-height:170px">${scene('adm')}<div class="tx"><span class="kick">QUẢN TRỊ VIÊN</span><h1>Bảng phân tích khảo sát</h1><p>${ADM.resp.length} lượt trả lời · ${ADM.visits.length} thiết bị truy cập · cập nhật lúc ${esc(dstr(ADM.at||Date.now()).split(' ').pop())} (tự làm mới mỗi phút)</p></div></div>
    <div class="body"><div class="tools" style="justify-content:space-between"><div class="tabs" role="tablist">${T.map(([id,l])=>`<button type="button" role="tab" data-tab="${id}" class="${ADM.tab===id?'on':''}">${l}</button>`).join('')}</div>
-   <div class="tools"><button class="btn sm" id="reload" type="button">Tải lại</button><button class="btn sm" id="logout" type="button">Đăng xuất</button></div></div>
+   <div class="tools"><button class="btn sm pri" id="xl" type="button">Xuất Excel</button><button class="btn sm" id="reload" type="button">Tải lại</button><button class="btn sm" id="logout" type="button">Đăng xuất</button></div></div>
    <div class="filters"><label>Trạng thái<select id="fs"><option value="complete">Đã hoàn thành</option><option value="partial">Đang làm dở</option><option value="">Tất cả</option></select></label>
    <label>Vai trò<select id="fr"><option value="">Tất cả</option>${roles.map(o=>`<option>${esc(o)}</option>`).join('')}</select></label>
    <label>Độ tuổi<select id="fa"><option value="">Tất cả</option>${ages.map(o=>`<option>${esc(o)}</option>`).join('')}</select></label>
    <label>Thời gian<select id="fd"><option value="">Toàn bộ</option><option value="1">24 giờ qua</option><option value="7">7 ngày qua</option><option value="30">30 ngày qua</option></select></label></div>
-   <div class="panel" id="panel"></div></div></div>`;
+   <p class="good" id="xtop" role="status"></p><div class="panel" id="panel"></div></div></div>`;
   $('fs').value=ADM.f.status; $('fr').value=ADM.f.role; $('fa').value=ADM.f.age; $('fd').value=ADM.f.days;
   [['fs','status'],['fr','role'],['fa','age'],['fd','days']].forEach(([id,k])=>$(id).onchange=e=>{ADM.f[k]=e.target.value; admUI(); panel();});
   main.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{ADM.tab=b.dataset.tab; admUI(); main.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('on',x===b)); panel();});
+  $('xl').onclick=()=>guard(()=>exportXlsx(filtered()));
   $('reload').onclick=loadAdmin; $('logout').onclick=()=>admOut('');
   panel();
 }
@@ -701,27 +702,47 @@ function bindList(R){
   });
 }
 /* xuất file */
-const cell=v=>{ v=Array.isArray(v)?v.join('; '):String(v??''); if(/^[=+\-@\t\r]/.test(v)) v="'"+v; return '"'+v.replace(/"/g,'""')+'"'; };
-function csvResp(R){
+const day=t=>t?new Date(t):'';
+const cell=v=>{ v=Array.isArray(v)?v.join('; '):v instanceof Date?dstr(v):String(v??''); if(/^[=+\-@\t\r]/.test(v)) v="'"+v; return '"'+v.replace(/"/g,'""')+'"'; };
+function tabResp(R){
   const head=['Mã phiếu','Trạng thái','Đồng ý thoả thuận lúc','Bắt đầu','Cập nhật','Thời gian làm (phút)','Số lần sửa','Đã qua phần'], keys=[];
   for(const q of Q){ head.push(`${q.n}. ${q.q}`); keys.push(q.k); if(q.d){ head.push(`${q.n}. (mô tả)`); keys.push(q.k+'_d'); } if(q.note){ head.push(`${q.n}. (ghi chú)`); keys.push(q.k+'_note'); } }
   head.push('Đáng ngờ (cờ tự động)','Kiểm tra của quản trị viên','Ngôn ngữ phiếu','Loại máy','Hệ điều hành','Trình duyệt','Màn hình','Ngôn ngữ','Múi giờ','Mạng','Quốc gia','Tỉnh/vùng','Thành phố','Số ảnh');
-  const lines=R.map(r=>{const d=r.device||{}, g=r.geo||{}; return [r.id,r.status==='complete'?'Hoàn thành':'Dở dang',r.consentAt?dstr(r.consentAt)+' (v'+(r.consentV||1)+')':'',dstr(r.startedAt),dstr(r.updatedAt),r.durationSec?Math.round(r.durationSec/6)/10:'',r.edits||0,r.reached||0]
-    .concat(keys.map(k=>r.answers?.[k]??''),[(r._sus||[]).join('; '),r._ok?'Xác nhận hợp lệ '+dstr(r.review.at)+': '+r.review.note:'',LNAME[r.lang||'vi']||r.lang,d.type,d.os,d.browser,d.screen,d.lang,d.tz,d.net,g.country,g.region,g.city,r.imgCount||0]).map(cell).join(',');});
-  return '﻿'+[head.map(cell).join(',')].concat(lines).join('\r\n');
+  const lines=R.map(r=>{const d=r.device||{}, g=r.geo||{}; return [r.id,r.status==='complete'?'Hoàn thành':'Dở dang',r.consentAt?dstr(r.consentAt)+' (v'+(r.consentV||1)+')':'',day(r.startedAt),day(r.updatedAt),r.durationSec?Math.round(r.durationSec/6)/10:'',r.edits||0,r.reached||0]
+    .concat(keys.map(k=>r.answers?.[k]??''),[(r._sus||[]).join('; '),r._ok?'Xác nhận hợp lệ '+dstr(r.review.at)+': '+r.review.note:'',LNAME[r.lang||'vi']||r.lang,d.type,d.os,d.browser,d.screen,d.lang,d.tz,d.net,g.country,g.region,g.city,r.imgCount||0]);});
+  return {head,rows:lines};
 }
 /* file phân tích gọn: chỉ câu trả lời và thông tin cần cho thống kê, giữ nguyên thời gian thật */
-function csvLite(R){
+function tabLite(R){
   const head=['STT','Trạng thái','Bắt đầu','Gửi lúc','Thời gian làm (phút)','Ngôn ngữ phiếu'], keys=[];
   for(const q of Q){ head.push(`${q.n}. ${q.q}`); keys.push(q.k); if(q.d){ head.push(`${q.n}. (mô tả)`); keys.push(q.k+'_d'); } if(q.note){ head.push(`${q.n}. (ghi chú)`); keys.push(q.k+'_note'); } }
   const rows=[...R].sort((a,b)=>(a.startedAt||0)-(b.startedAt||0));
-  const lines=rows.map((r,i)=>[i+1,r.status==='complete'?'Hoàn thành':'Dở dang',dstr(r.startedAt),dstr(r.completedAt||r.updatedAt),r.durationSec?Math.round(r.durationSec/6)/10:'',LNAME[r.lang||'vi']||r.lang].concat(keys.map(k=>r.answers?.[k]??'')).map(cell).join(','));
-  return '\ufeff'+[head.map(cell).join(',')].concat(lines).join('\r\n');
+  const lines=rows.map((r,i)=>[i+1,r.status==='complete'?'Hoàn thành':'Dở dang',day(r.startedAt),day(r.completedAt||r.updatedAt),r.durationSec?Math.round(r.durationSec/6)/10:'',LNAME[r.lang||'vi']||r.lang].concat(keys.map(k=>r.answers?.[k]??'')));
+  return {head,rows:lines};
 }
-function csvVisits(){
+function tabVisits(){
   const head=['Mã thiết bị','Lần đầu','Lần cuối','Số lượt','Loại máy','Hệ điều hành','Trình duyệt','Màn hình','Khung nhìn','Tỉ lệ điểm ảnh','Ngôn ngữ','Múi giờ','Mạng','Số nhân CPU','RAM (GB)','Quốc gia','Tỉnh/vùng','Thành phố','Mã băm IP','Nguồn','User agent'];
-  const lines=ADM.visits.map(v=>{const d=v.device||{}, g=v.geo||{}; return [v.vid,dstr(v.firstAt),dstr(v.lastAt),v.count||1,d.type,d.os,d.browser,d.screen,d.viewport,d.dpr,d.lang,d.tz,d.net,d.cores,d.mem,g.country,g.region,g.city,g.ipHash,v.referrer,d.ua].map(cell).join(',');});
-  return '﻿'+[head.map(cell).join(',')].concat(lines).join('\r\n');
+  const lines=ADM.visits.map(v=>{const d=v.device||{}, g=v.geo||{}; return [v.vid,day(v.firstAt),day(v.lastAt),v.count||1,d.type,d.os,d.browser,d.screen,d.viewport,d.dpr,d.lang,d.tz,d.net,d.cores,d.mem,g.country,g.region,g.city,g.ipHash,v.referrer,d.ua];});
+  return {head,rows:lines};
+}
+const toCSV=t=>'\ufeff'+[t.head].concat(t.rows).map(r=>r.map(cell).join(',')).join('\r\n');
+/* thống kê từng câu: mỗi đáp án một dòng, kèm số phiếu và tỉ lệ */
+function tabStats(R){
+  const rows=[];
+  for(const q of Q){ const got=R.filter(r=>has(r,q.k)), n=got.length, add=(a,c,p)=>rows.push([q.s,q.n,q.q,a,c,p]);
+    if(q.t==='scale'||q.t==='nps'){ const v=got.map(r=>Number(ans(r,q.k))), st=stats(v);
+      for(let i=q.t==='nps'?0:1;i<=(q.t==='nps'?10:5);i++){ const c=v.filter(x=>x===i).length; add(i,c,n?{pct:c/n}:''); }
+      add('Điểm trung bình',st.n?Math.round(st.avg*100)/100:'',''); }
+    else if(q.t==='short'||q.t==='long'||q.t==='text') add('(tự luận) số phiếu có trả lời',n,'');
+    else { const m=new Map(count(got,r=>ans(r,q.k))), all=q.t==='select'?[...m.keys()]:[...new Set([...(q.o||[]),...m.keys()])];
+      all.forEach(o=>add(o,m.get(o)||0,n?{pct:(m.get(o)||0)/n}:'')); }
+  }
+  return {head:['Phần','Câu số','Câu hỏi','Đáp án','Số phiếu / điểm','Tỉ lệ'],rows,widths:[8,9,60,36,17,10]};
+}
+function exportXlsx(R){
+  if(!R.length) return xnote('Không có phiếu nào khớp bộ lọc. Đổi bộ lọc “Trạng thái” sang “Tất cả” rồi thử lại.');
+  const T=tabResp(R);
+  dl(`khao-sat-lgbt-${dkey(Date.now())}.xlsx`,makeXlsx([{name:'Câu trả lời',...T},{name:'Thống kê từng câu',...tabStats(R)},{name:'Lượt truy cập',...tabVisits()}],{color:'8A1C1C'}));
 }
 function report(R){
   const lines=[`BÁO CÁO KHẢO SÁT NGƯỜI DÙNG LGBT`,`Xuất lúc: ${dstr(Date.now())}`,`Số phiếu (theo bộ lọc): ${R.length}`,`Thiết bị truy cập: ${ADM.visits.length}`,''];
@@ -735,28 +756,37 @@ function report(R){
 }
 function pExport(R){
   return `<div class="grid2">
+   <div class="box"><h3>Kết quả khảo sát (Excel)</h3><p class="sub2">${R.length} phiếu theo bộ lọc. Một file .xlsx gồm 3 trang tính: câu trả lời, thống kê từng câu, lượt truy cập.</p><button class="btn pri" data-x="xlsx" type="button">Tải khao-sat-lgbt.xlsx</button></div>
    <div class="box"><h3>Câu trả lời (CSV)</h3><p class="sub2">${R.length} phiếu theo bộ lọc, mỗi phiếu một dòng, kèm thông tin thiết bị và khu vực. Mở bằng Excel hoặc Google Sheets.</p><button class="btn pri" data-x="resp" type="button">Tải khao-sat-cau-tra-loi.csv</button></div>
-   <div class="box"><h3>File phân tích gọn (CSV)</h3><p class="sub2">${R.length} phiếu theo bộ lọc, chỉ gồm câu trả lời và thời gian làm, xếp theo thứ tự thời gian. Không kèm thông tin thiết bị, mạng hay cột kiểm tra. Dùng để phân tích và đưa vào báo cáo; file đầy đủ ở trên là bản gốc lưu trữ.</p><button class="btn pri" data-x="lite" type="button">Tải khao-sat-phan-tich.csv</button></div>
+   <div class="box"><h3>File phân tích gọn (Excel, CSV)</h3><p class="sub2">${R.length} phiếu theo bộ lọc, chỉ gồm câu trả lời và thời gian làm, xếp theo thứ tự thời gian. Không kèm thông tin thiết bị, mạng hay cột kiểm tra. Dùng để phân tích và đưa vào báo cáo; file đầy đủ ở trên là bản gốc lưu trữ.</p><button class="btn pri" data-x="litex" type="button">Tải Excel</button> <button class="btn" data-x="lite" type="button">Tải CSV</button></div>
    <div class="box"><h3>Lượt truy cập (CSV)</h3><p class="sub2">${ADM.visits.length} thiết bị: loại máy, hệ điều hành, trình duyệt, màn hình, khu vực.</p><button class="btn pri" data-x="visit" type="button">Tải khao-sat-truy-cap.csv</button></div>
    <div class="box"><h3>Báo cáo tóm tắt (TXT)</h3><p class="sub2">Thống kê từng câu dạng văn bản, dán thẳng vào báo cáo.</p><button class="btn" data-x="report" type="button">Tải bao-cao-khao-sat.txt</button></div>
    <div class="box"><h3>Toàn bộ dữ liệu (JSON)</h3><p class="sub2">Sao lưu đầy đủ, gồm cả ảnh chụp màn hình.</p><button class="btn" data-x="json" type="button">Tải khao-sat-day-du.json</button></div></div><p class="good" id="xmsg"></p>`;
 }
-function dl(name,data,type){ const u=URL.createObjectURL(new Blob([data],{type})); const a=document.createElement('a'); a.href=u; a.download=name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(u),3000); const m=$('xmsg')||$('cmsg'); if(m) m.textContent='Đã tải '+name; }
+/* Giữ đường dẫn tải tới lần xuất sau: Safari hỏi quyền tải trước khi đọc tệp, thu hồi sớm thì không ra file. */
+let dlUrl='';
+function xnote(t){ const l=['xmsg','cmsg','xtop'].map($).filter(Boolean); l.forEach(e=>e.textContent=''); if(l[0]) l[0].textContent=t; return l[0]; }
+function dl(name,data,type){ if(dlUrl) URL.revokeObjectURL(dlUrl); dlUrl=URL.createObjectURL(data instanceof Blob?data:new Blob([data],{type}));
+  const link=()=>{ const a=document.createElement('a'); a.href=dlUrl; a.download=name; return a; }, a=link(); document.body.appendChild(a); a.click(); a.remove();
+  const m=xnote('Đã tạo '+name+'. Không thấy file trong mục Tải về? '); if(m){ const l=link(); l.textContent='Bấm vào đây để tải'; m.appendChild(l); } }
+const guard=f=>{ try{ f(); }catch(e){ console.error(e); xnote('Không xuất được file: '+(e&&e.message||e)); } };
 async function exportJSON(d,b){
   b.disabled=true; const withImg=ADM.resp.filter(r=>r.imgCount>0), out=ADM.resp.map(r=>({...r,images:[]}));
-  for(const [i,r] of withImg.entries()){ $('xmsg').textContent=`Đang lấy ảnh ${i+1}/${withImg.length}…`;
+  for(const [i,r] of withImg.entries()){ xnote(`Đang lấy ảnh ${i+1}/${withImg.length}…`);
     try{ const j=await fetch('/api/results?img='+encodeURIComponent(r.id),{headers:admH(),cache:'no-store'}).then(x=>x.json()); out.find(x=>x.id===r.id).images=j.images||[]; }catch(e){} }
   dl(`khao-sat-day-du-${d}.json`,JSON.stringify({exportedAt:new Date().toISOString(),questions:Q.map(({k,n,s,t,q,o})=>({k,n,s,t,q,o})),responses:out,visits:ADM.visits},null,1),'application/json'); b.disabled=false;
 }
 function bindExport(R){
   const d=dkey(Date.now());
-  document.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{ const x=b.dataset.x;
-    if(x==='lite') dl(`khao-sat-phan-tich-${d}.csv`,csvLite(R),'text/csv;charset=utf-8');
-    if(x==='resp') dl(`khao-sat-cau-tra-loi-${d}.csv`,csvResp(R),'text/csv;charset=utf-8');
-    if(x==='visit') dl(`khao-sat-truy-cap-${d}.csv`,csvVisits(),'text/csv;charset=utf-8');
+  document.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>guard(()=>{ const x=b.dataset.x;
+    if(x==='xlsx') exportXlsx(R);
+    if(x==='litex') dl(`khao-sat-phan-tich-${d}.xlsx`,makeXlsx([{name:'Câu trả lời',...tabLite(R)}],{color:'8A1C1C'}));
+    if(x==='lite') dl(`khao-sat-phan-tich-${d}.csv`,toCSV(tabLite(R)),'text/csv;charset=utf-8');
+    if(x==='resp') dl(`khao-sat-cau-tra-loi-${d}.csv`,toCSV(tabResp(R)),'text/csv;charset=utf-8');
+    if(x==='visit') dl(`khao-sat-truy-cap-${d}.csv`,toCSV(tabVisits()),'text/csv;charset=utf-8');
     if(x==='report') dl(`bao-cao-khao-sat-${d}.txt`,report(R),'text/plain;charset=utf-8');
     if(x==='json') exportJSON(d,b);
-  });
+  }));
 }
 
 /* ===== điều hướng ===== */
