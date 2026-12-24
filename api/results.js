@@ -9,10 +9,11 @@ module.exports = async (req, res) => {
   res.setHeader('X-Robots-Tag', 'noindex');
   if (!hasRedis()) { res.status(503).json({ error: 'not_configured' }); return; }
   const failKey = 'lgbt:rl:adminfail:' + (geo(req).ipHash || 'none');
+  // Phiên đã đăng nhập thì không bị khoá theo khi người khác cùng mạng nhập sai mật khẩu.
+  const byToken = validToken(req.headers['x-admin-token']);
   let fails = 0;
   try { fails = Number(await redis(['GET', failKey])) || 0; } catch (e) { fails = 0; }
-  if (fails >= FAIL_MAX) { res.setHeader('Retry-After', String(FAIL_WINDOW)); res.status(429).json({ error: 'too_many_attempts' }); return; }
-  const byToken = validToken(req.headers['x-admin-token']);
+  if (!byToken && fails >= FAIL_MAX) { res.setHeader('Retry-After', String(FAIL_WINDOW)); res.status(429).json({ error: 'too_many_attempts' }); return; }
   if (!byToken && !isAdmin(req.headers['x-admin-key'])) {
     try { const n = await redis(['INCR', failKey]); if (n === 1) await redis(['EXPIRE', failKey, FAIL_WINDOW]); } catch (e) {}
     await new Promise(r => setTimeout(r, 700));

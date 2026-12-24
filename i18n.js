@@ -33,6 +33,7 @@ UI: {
  attach:['Đính kèm ảnh chụp màn hình','Attach screenshots','附上截图'],
  imgOpt:['Không bắt buộc. Tối đa {n} ảnh.','Optional. Up to {n} images.','可选，最多 {n} 张。'],
  imgBusy:['Đang xử lý ảnh…','Processing images…','正在处理图片……'],
+ imgBad:['Có ảnh không đọc được. Hãy chọn ảnh JPG hoặc PNG (hoặc chụp lại màn hình).','Some images could not be read. Please choose a JPG or PNG (or take a new screenshot).','有图片无法读取，请选择 JPG 或 PNG 图片（或重新截图）。'],
  imgFull:['Đã đủ {n} ảnh.','Maximum of {n} images reached.','已达 {n} 张上限。'],
  img:['Ảnh','Image','图片'],
  rm:['Xoá ảnh','Remove image','删除图片'],

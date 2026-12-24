@@ -31,7 +31,7 @@ Website khảo sát trải nghiệm trên sàn gốm Bát Tràng [lgbt-nine.verc
 
 - Trang khảo sát công khai, ai cũng trả lời được, không cần đăng nhập.
 - Dữ liệu chỉ đọc được qua `/api/results` với mật khẩu quản trị. Sai quá 10 lần trong 15 phút thì mạng đó bị khoá tạm 15 phút.
-- Giới hạn chống gửi ồ ạt: 600 lượt lưu phiếu và 300 lượt ghi truy cập mỗi 10 phút trên một mạng; tối đa 15.000 phiếu và 50.000 thiết bị để không làm đầy kho miễn phí.
+- Giới hạn chống gửi ồ ạt: 1.500 lượt lưu phiếu và 300 lượt ghi truy cập mỗi 10 phút trên một mạng; tối đa 15.000 phiếu và 50.000 thiết bị để không làm đầy kho miễn phí.
 - Mọi nội dung người dùng nhập đều được mã hoá khi hiển thị; ô CSV bắt đầu bằng `= + - @` được thêm dấu `'` để Excel không chạy công thức.
 - Ảnh chỉ nhận JPEG base64 dưới 160 KB, tối đa 2 ảnh mỗi phiếu; danh sách tổng không kèm ảnh, ảnh tải riêng khi mở phiếu.
 - Header bảo mật trong `vercel.json`: CSP (không cho chạy mã nhúng lạ), chặn nhúng trang vào iframe, nosniff, Referrer-Policy, Permissions-Policy.

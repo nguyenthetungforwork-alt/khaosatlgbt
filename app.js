@@ -96,7 +96,7 @@
     let S = { a: {}, rid: uid(), startedAt: Date.now(), reached: 0, completed: false };
     try {
         const s = JSON.parse(localStorage.getItem(KEY) || 'null');
-        if (s && s.rid)
+        if (s && s.rid && s.a && typeof s.a === 'object')
             S = s;
     }
     catch (e) { }
@@ -188,7 +188,7 @@
         } goSurvey(); };
         bindWithdraw();
         if ($('fresh'))
-            $('fresh').onclick = () => { S = { a: {}, rid: uid(), startedAt: Date.now(), reached: 0, completed: false }; A = S.a; images = []; save(); render(); };
+            $('fresh').onclick = () => { flush(); S = { a: {}, rid: uid(), startedAt: Date.now(), reached: 0, completed: false }; A = S.a; images = []; save(); render(); };
         say(cheerTxt('A'), 6000);
     }
     /* ===== từng phần ===== */
@@ -335,37 +335,41 @@
         return fetch('/api/submit', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: json, keepalive: !!keep && json.length < 60000 });
     }
     /* ===== lưu liên tục: tự lưu khi đang trả lời, tự gửi lại khi mất mạng ===== */
-    let saveT = 0, retryT = 0, retryN = 0, saving = false;
+    let saveT = 0, retryT = 0, retryN = 0, saving = null, rev = 0;
     function setSave(k) { S.saveState = k; const el = $('saveSt'); if (el) {
         el.textContent = k ? tr(k) : '';
         el.className = 'savest ' + (k || '');
     } }
-    function markDirty() { S.dirty = true; save(); clearTimeout(saveT); saveT = setTimeout(() => flush(), 2500); setSave('saveWait'); }
+    function markDirty() { rev++; S.dirty = true; save(); clearTimeout(saveT); saveT = setTimeout(() => flush(), 2500); setSave('saveWait'); }
     const allMissing = () => steps().some(s => Q.some(q => q.s === s && qVisible(q, A) && missing(q).length));
+    /* rev tăng mỗi khi câu trả lời đổi: phần sửa trong lúc đang gửi vẫn còn "dirty" để gửi tiếp */
     async function flush(keep) {
         clearTimeout(saveT);
-        if (!API || saving || !(S.dirty || S.wantComplete) || !Object.keys(A).length)
+        if (saving && !keep) {
+            await saving;
+            return flush();
+        } /* chờ lượt đang gửi xong rồi gửi bản mới nhất; rời trang thì gửi ngay */
+        if (!API || !(S.dirty || S.wantComplete) || !Object.keys(A).length)
             return null;
-        const status = S.completed || S.wantComplete ? 'complete' : 'partial';
+        const form = S, sent = rev, want = !!S.wantComplete, status = S.completed || want ? 'complete' : 'partial';
         if (status === 'complete' && allMissing()) {
             setSave('saveLocal');
             return null;
         }
-        saving = true;
         setSave('saving');
-        let r = null;
-        try {
-            r = await sync(status, keep);
-        }
-        catch (e) {
-            r = null;
-        }
-        saving = false;
+        const job = sync(status, keep).catch(() => null);
+        saving = job;
+        const r = await job;
+        if (saving === job)
+            saving = null;
+        if (S !== form)
+            return r; /* phiếu này đã được xoá hoặc thay bằng phiếu mới */
         if (r && r.ok) {
-            S.dirty = false;
+            if (rev === sent)
+                S.dirty = false;
             retryN = 0;
             clearTimeout(retryT);
-            if (S.wantComplete) {
+            if (want && S.wantComplete) {
                 S.wantComplete = false;
                 S.completed = true;
                 S.submittedAt = Date.now();
@@ -376,7 +380,7 @@
                 }
             }
             save();
-            setSave('saved');
+            setSave(S.dirty ? 'saveWait' : 'saved');
             return r;
         }
         if (r && r.status === 428) {
@@ -391,7 +395,8 @@
             return r;
         }
         if (r && r.status >= 400 && r.status < 500 && r.status !== 429 && r.status !== 408) {
-            S.dirty = false;
+            if (rev === sent)
+                S.dirty = false;
             S.wantComplete = false;
             save();
             setSave('saveBad');
@@ -429,6 +434,7 @@
             return;
         }
         S.reached = Math.max(S.reached || 0, step + 1);
+        rev++;
         S.dirty = true;
         save();
         flush();
@@ -468,17 +474,21 @@
         const files = [...el.files].filter(f => f.type.startsWith('image/'));
         el.value = '';
         $('imgNote').textContent = tr('imgBusy');
+        let bad = 0;
         for (const f of files) {
             if (images.length >= MAX_IMG)
                 break;
             try {
                 images.push(await shrink(f));
             }
-            catch (e) { }
+            catch (e) {
+                bad++;
+            }
         }
         S.img = images;
         markDirty();
-        $('imgNote').textContent = tr(images.length >= MAX_IMG ? 'imgFull' : 'imgOpt', { n: MAX_IMG });
+        if ($('imgNote'))
+            $('imgNote').textContent = tr(bad ? 'imgBad' : images.length >= MAX_IMG ? 'imgFull' : 'imgOpt', { n: MAX_IMG });
         drawThumbs();
     }
     function drawThumbs() {
@@ -503,6 +513,13 @@
                 return;
             }
             b.disabled = true;
+            /* chờ lượt lưu đang gửi, nếu không nó sẽ ghi lại phiếu vừa xoá */
+            clearTimeout(saveT);
+            clearTimeout(retryT);
+            if (saving)
+                await saving;
+            const pend = [S.dirty, S.wantComplete];
+            S.dirty = S.wantComplete = false;
             let ok = !API;
             if (API) {
                 try {
@@ -513,8 +530,11 @@
                 }
             }
             if (!ok) {
+                [S.dirty, S.wantComplete] = pend;
+                save();
                 b.disabled = false;
-                $('wdMsg').textContent = tr('withdrawFail');
+                if ($('wdMsg'))
+                    $('wdMsg').textContent = tr('withdrawFail');
                 return;
             }
             S = { a: {}, rid: uid(), startedAt: Date.now(), reached: 0, completed: false };
@@ -685,6 +705,8 @@
             main.innerHTML = '<div class="card"><div class="body">Đang tải dữ liệu…</div></div>';
         try {
             const r = await fetch('/api/results', { headers: admH(), cache: 'no-store' });
+            if (location.hash !== '#quan-tri')
+                return; /* đã rời trang quản trị trong lúc tải */
             if (r.status === 429)
                 return admOut('Nhập sai quá nhiều lần. Vui lòng thử lại sau 15 phút.');
             if (r.status === 401)
@@ -694,6 +716,8 @@
             if (!r.ok)
                 throw 0;
             const j = await r.json();
+            if (location.hash !== '#quan-tri')
+                return;
             ADM.resp = Array.isArray(j.responses) ? j.responses : [];
             ADM.visits = Array.isArray(j.visits) ? j.visits : [];
             ADM.resp.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
@@ -718,7 +742,7 @@
             admAuto();
         }
         catch (e) {
-            if (quiet === true)
+            if (quiet === true || location.hash !== '#quan-tri')
                 return;
             adminGate('Không tải được dữ liệu, thử lại sau ít phút.');
         }
@@ -1132,7 +1156,7 @@
    <div class="box"><h3>Đi tới phần</h3><p class="sub2">Số người đã làm xong từng phần trên tổng số người phải làm phần đó (phần G chỉ tính người bán).</p>${reached.map(([k, c, l, t]) => bars([[k, c, l]], t)).join('')}</div></div>
    <div class="grid2"><div class="box"><h3>Vai trò</h3>${bars(count(R, r => ans(r, 'q1')), R.length) || '<p class="small">–</p>'}</div><div class="box"><h3>Độ tuổi</h3>${bars(count(R, r => ans(r, 'age')), R.length) || '<p class="small">–</p>'}</div></div>
    <div class="box"><h3>Quốc gia</h3><p class="sub2">Câu “Bạn đến từ nước nào?”.</p>${bars(count(R, r => ans(r, 'country') === 'Khác' && ans(r, 'country_d') ? 'Khác: ' + ans(r, 'country_d') : ans(r, 'country')).slice(0, 15), R.length) || '<p class="small">–</p>'}</div>
-   <div class="grid2"><div class="box"><h3>Nơi sinh (người Việt Nam)</h3>${bars(count(R, r => ans(r, 'born')).slice(0, 15), R.length) || '<p class="small">–</p>'}</div>
+   <div class="grid2"><div class="box"><h3>Nơi sinh (người Việt Nam)</h3>${bars(count(R, r => ans(r, 'born')).slice(0, 15), R.filter(r => has(r, 'born')).length) || '<p class="small">–</p>'}</div>
    <div class="box"><h3>Ngôn ngữ làm phiếu</h3><p class="sub2">Ngôn ngữ người trả lời chọn trên trang khảo sát.</p>${bars(count(R, r => LNAME[r.lang || 'vi'] || r.lang), R.length) || '<p class="small">–</p>'}</div></div>`;
     }
     function qSummary(q, R) {
@@ -1221,7 +1245,7 @@
         return `${F.length ? `<div class="box rvbox"><h3>${F.length} phiếu đáng ngờ chưa kiểm tra (theo bộ lọc)</h3><p class="sub2">Lý do: ${esc(count(F, r => r._sus).map(([k, c]) => k + ' (' + c + ')').join(' · '))}. Nếu đã kiểm tra và biết đây là người thật (ví dụ cả lớp làm chung wifi trường), ghi lý do rồi bấm xác nhận. Dữ liệu gốc (thời gian, mã phiếu, mạng) giữ nguyên; cờ gốc và ghi chú vẫn hiện trong file xuất.</p><div class="tools"><input type="text" id="rvNote" maxlength="300" placeholder="Lý do xác nhận, ví dụ: lớp TINE210 làm chung tại phòng máy, cùng wifi trường" style="flex:1;min-width:240px"><button class="btn sm pri" type="button" id="rvAll">Xác nhận hợp lệ ${F.length} phiếu</button></div><p class="msg" id="rvMsg" role="status"></p></div>` : ''}<p class="small" style="margin-top:12px">${R.length} phiếu theo bộ lọc. Bấm vào một phiếu để xem chi tiết.</p>${R.map(r => {
             const a = r.answers || {}, d = r.device || {}, g = r.geo || {};
             return `<details class="resp"><summary>${r._flag ? `<span class="pill p" title="${esc(r._sus.join(', '))}">⚠ Đáng ngờ: ${esc(r._sus.join(', '))}</span>` : ''}<span class="pill${r.status === 'complete' ? '' : ' p'}">${r.status === 'complete' ? 'Hoàn thành' : 'Dở dang · phần ' + (r.reached || 0)}</span> ${esc(dstr(r.updatedAt))}${filled(a.name) ? ' · <b>' + esc(a.name) + '</b>' : ''} · ${esc(a.q1 || '?')} · ${esc(a.age || '?')} · ${esc(a.born || a.country || '?')}${filled(a.q29) ? ' · NPS ' + esc(a.q29) : ''}${r.edits ? ` · sửa ${r.edits} lần` : ''}</summary>
-    <p class="small">Bắt đầu ${esc(dstr(r.startedAt))}${r.durationSec ? ` · làm trong ${Math.round(r.durationSec / 60)} phút` : ''} · ${esc([d.type, d.os, d.browser, d.screen].filter(Boolean).join(' · '))} · ${esc([g.city, g.region, g.country].filter(Boolean).join(', ') || 'Không rõ khu vực')}</p>
+    <p class="small">Bắt đầu ${esc(dstr(r.startedAt))}${r.durationSec ? ` · làm trong ${r.durationSec < 90 ? r.durationSec + ' giây' : Math.round(r.durationSec / 60) + ' phút'}` : ''} · ${esc([d.type, d.os, d.browser, d.screen].filter(Boolean).join(' · '))} · ${esc([g.city, g.region, g.country].filter(Boolean).join(', ') || 'Không rõ khu vực')}</p>
     <dl>${Q.filter(q => a[q.k] !== undefined).map(q => `<dt>${q.n}. ${esc(q.q)}</dt><dd>${esc(show(q, a))}</dd>`).join('')}</dl>
     ${r.imgCount ? `<div class="imgs" data-r="${esc(r.id)}"><p class="small">Có ${r.imgCount} ảnh chụp màn hình, đang tải…</p></div>` : ''}
     <p class="tools">${r._sus.length ? (r._ok ? `<button class="btn sm" type="button" data-unok="${esc(r.id)}">Bỏ xác nhận hợp lệ</button>` : `<button class="btn sm" type="button" data-ok="${esc(r.id)}">Xác nhận hợp lệ</button>`) : ''}<button class="btn sm" type="button" data-del="${esc(r.id)}">Xoá phiếu này</button></p></details>`;
@@ -1294,7 +1318,8 @@
                 return;
             box.dataset.done = '1';
             try {
-                const j = await fetch('/api/results?img=' + encodeURIComponent(box.dataset.r), { headers: admH(), cache: 'no-store' }).then(r => r.json());
+                const j = await fetch('/api/results?img=' + encodeURIComponent(box.dataset.r), { headers: admH(), cache: 'no-store' }).then(r => { if (!r.ok)
+                    throw new Error(r.status); return r.json(); });
                 box.innerHTML = '';
                 (j.images || []).forEach((s, i) => { if (typeof s === 'string' && /^data:image\/jpeg;base64,/.test(s)) {
                     const im = new Image();
@@ -1304,7 +1329,7 @@
                 } });
             }
             catch (e) {
-                box.innerHTML = '<p class="small">Không tải được ảnh.</p>';
+                box.innerHTML = '<p class="small">Không tải được ảnh. Bấm “Tải lại” ở đầu trang rồi mở lại phiếu.</p>';
                 delete box.dataset.done;
             }
         }));
@@ -1462,17 +1487,23 @@
     } };
     async function exportJSON(d, b) {
         b.disabled = true;
+        let bad = 0;
         const withImg = ADM.resp.filter(r => r.imgCount > 0), out = ADM.resp.map(r => (Object.assign(Object.assign({}, r), { images: [] })));
         for (const [i, r] of withImg.entries()) {
             xnote(`Đang lấy ảnh ${i + 1}/${withImg.length}…`);
             try {
-                const j = await fetch('/api/results?img=' + encodeURIComponent(r.id), { headers: admH(), cache: 'no-store' }).then(x => x.json());
+                const j = await fetch('/api/results?img=' + encodeURIComponent(r.id), { headers: admH(), cache: 'no-store' }).then(x => { if (!x.ok)
+                    throw new Error(x.status); return x.json(); });
                 out.find(x => x.id === r.id).images = j.images || [];
             }
-            catch (e) { }
+            catch (e) {
+                bad++;
+            }
         }
         dl(`khao-sat-day-du-${d}.json`, JSON.stringify({ exportedAt: new Date().toISOString(), questions: Q.map(({ k, n, s, t, q, o }) => ({ k, n, s, t, q, o })), responses: out, visits: ADM.visits }, null, 1), 'application/json');
         b.disabled = false;
+        if (bad && $('xmsg'))
+            $('xmsg').append(` Lưu ý: ${bad} phiếu chưa lấy được ảnh, file này thiếu các ảnh đó.`);
     }
     function bindExport(R) {
         const d = dkey(Date.now());
@@ -1572,7 +1603,15 @@
     /* ===== linh vật: kéo thả + cổ vũ ===== */
     const M = $('mascot'), MB = $('mbody'), BUB = $('bub'), RM = matchMedia('(prefers-reduced-motion: reduce)');
     let bubT = 0, drag = null;
-    function placeBub() { const r = M.getBoundingClientRect(); M.classList.toggle('left', r.left + r.width / 2 < innerWidth / 2); M.classList.toggle('below', r.top < 140); }
+    function placeBub() {
+        const r = M.getBoundingClientRect();
+        M.classList.toggle('left', r.left + r.width / 2 < innerWidth / 2);
+        M.classList.toggle('below', r.top < 140);
+        /* giữ bong bóng nằm trong màn hình, không làm trang trượt ngang */
+        const w = BUB.offsetWidth, W = document.documentElement.clientWidth, L = M.classList.contains('left'), x = L ? r.left + 4 : r.right - 4 - w, dx = Math.max(8, Math.min(W - w - 8, x)) - x;
+        BUB.style.marginLeft = L ? dx + 'px' : '';
+        BUB.style.marginRight = L ? '' : -dx + 'px';
+    }
     function say(text, ms) { if (!text)
         return; BUB.textContent = text; placeBub(); BUB.classList.add('show'); clearTimeout(bubT); bubT = setTimeout(() => BUB.classList.remove('show'), ms || (innerWidth < 700 ? 3000 : 4500)); }
     function anim(c) { M.classList.remove('jump', 'shake'); void M.offsetWidth; M.classList.add(c); }

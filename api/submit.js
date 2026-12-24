@@ -1,6 +1,7 @@
 // Lưu phiếu theo từng lượt: mỗi lần bấm "Tiếp tục" lưu bản dở dang, lần gửi cuối đánh dấu hoàn thành. Sửa lại thì cập nhật đúng phiếu đó.
 const { hasRedis, redis, readBody, geo, cleanDevice, overLimit, badRequestSource, ID_RE, str, RESP } = require('./_lib');
 const SCHEMA = require('./_schema');
+const crypto = require('crypto');
 
 const MAX_RESPONSES = 15000; // chặn đầy kho miễn phí (Upstash Free 250 MB)
 const NEW_PER_HOUR = 200;     // số phiếu mới tối đa mỗi giờ từ một mạng (mạng di động dùng chung IP cho nhiều người)
@@ -54,7 +55,7 @@ module.exports = async (req, res) => {
   // Chỉ nhận phiếu khi người trả lời đã đồng ý Thoả thuận tham gia khảo sát.
   const c = d.consent && typeof d.consent === 'object' ? d.consent : {};
   const cv = Number(c.v), ca = Number(c.at);
-  if (!Number.isInteger(cv) || cv < 1 || cv > 99 || !(ca > 1.7e12) || ca > Date.now() + 864e5) { res.status(428).json({ error: 'consent_required' }); return; }
+  if (!Number.isInteger(cv) || cv < 1 || cv > 99 || !(ca > 0)) { res.status(428).json({ error: 'consent_required' }); return; }
   const answers = cleanAnswers(d.answers);
   /* bỏ câu trả lời của câu không hiện với người này (vd. chỉ dùng máy tính thì không lưu câu hỏi về điện thoại) */
   for (const [k, q] of Object.entries(SCHEMA)) if (answers[k] !== undefined && !condOk(q.when, answers)) { delete answers[k]; delete answers[k + '_d']; delete answers[k + '_note']; }
@@ -71,14 +72,17 @@ module.exports = async (req, res) => {
     const started = Number(d.startedAt);
     r = r || { id: d.id, startedAt: started > now - 30 * 864e5 && started <= now ? started : now, edits: 0, images: [] };
     const final = complete && d.final === true;
-    if (final && r.status === 'complete') r.edits = (r.edits || 0) + 1;
+    // gửi lại do mạng chập chờn (nội dung y hệt) thì không tính là một lần sửa
+    const sum = crypto.createHash('sha256').update(JSON.stringify(answers)).digest('hex').slice(0, 16);
+    if (final && r.status === 'complete' && r.finalSum !== sum) r.edits = (r.edits || 0) + 1;
+    if (final) r.finalSum = sum;
     r.status = complete || r.status === 'complete' ? 'complete' : 'partial';
     r.updatedAt = now;
     r.reached = Math.max(Number(r.reached) || 0, Math.min(Number(d.reached) || 0, 20));
     r.answers = answers;
     r.vid = ID_RE.test(String(d.vid || '')) ? d.vid : r.vid || '';
     r.lang = ['vi', 'en', 'zh'].includes(d.lang) ? d.lang : (r.lang || 'vi');
-    r.consentV = cv; r.consentAt = Math.min(ca, now);
+    r.consentV = cv; r.consentAt = ca > 1.7e12 && ca <= now ? ca : now; // đồng hồ máy người dùng sai thì lấy giờ máy chủ
     r.device = cleanDevice(d.device);
     r.geo = geo(req);
     if (complete) {
