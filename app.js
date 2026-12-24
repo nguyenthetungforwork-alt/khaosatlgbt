@@ -332,7 +332,12 @@
         if (status === 'complete')
             body.images = images.slice(0, MAX_IMG);
         const json = JSON.stringify(body);
-        return fetch('/api/submit', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: json, keepalive: !!keep && json.length < 60000 });
+        /* mạng treo thì bỏ sau 25 giây để còn gửi lại, không kẹt mãi ở “Đang gửi” */
+        const ac = typeof AbortController === 'function' ? new AbortController() : null, t = ac && setTimeout(() => ac.abort(), 25000);
+        const p = fetch('/api/submit', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: json, signal: ac ? ac.signal : undefined, keepalive: !!keep && new Blob([json]).size < 60000 });
+        const off = () => clearTimeout(t);
+        p.then(off, off);
+        return p;
     }
     /* ===== lưu liên tục: tự lưu khi đang trả lời, tự gửi lại khi mất mạng ===== */
     let saveT = 0, retryT = 0, retryN = 0, saving = null, rev = 0;
@@ -1526,14 +1531,20 @@
         }));
     }
     /* ===== điều hướng ===== */
+    let polBack = '';
     function render() {
         const adm = location.hash === '#quan-tri', pol = { '#dieu-khoan': 'terms', '#bao-mat': 'privacy', '#dieu-khoan-bao-mat': 'security', '#thoa-thuan': 'agree' }[location.hash];
         if (adm)
             view = 'admin';
-        else if (pol)
+        else if (pol) {
+            if (view !== 'policy')
+                polBack = view;
             view = 'policy';
-        else if (view === 'admin' || view === 'policy')
-            view = 'home';
+        }
+        else if (view === 'admin' || view === 'policy') {
+            view = view === 'policy' && polBack === 'agree' ? 'agree' : 'home';
+            polBack = '';
+        } /* đọc điều khoản từ màn hình thoả thuận thì quay lại đúng màn hình đó */
         if ((view === 'form' || view === 'review') && !agreed())
             view = 'agree';
         if (view === 'form')

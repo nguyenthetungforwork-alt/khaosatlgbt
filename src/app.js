@@ -219,7 +219,10 @@ function sync(status,keep){
   const body={id:S.rid,vid,status,final:!!S.wantComplete,consent:{v:S.agreeV||0,at:S.agreedAt||0},reached:S.reached,startedAt:S.startedAt,answers:ans,device:device(),lang:LANG};
   if(status==='complete') body.images=images.slice(0,MAX_IMG);
   const json=JSON.stringify(body);
-  return fetch('/api/submit',{method:'POST',headers:{'Content-Type':'application/json'},body:json,keepalive:!!keep&&json.length<60000});
+  /* mạng treo thì bỏ sau 25 giây để còn gửi lại, không kẹt mãi ở “Đang gửi” */
+  const ac=typeof AbortController==='function'?new AbortController():null, t=ac&&setTimeout(()=>ac.abort(),25000);
+  const p=fetch('/api/submit',{method:'POST',headers:{'Content-Type':'application/json'},body:json,signal:ac?ac.signal:undefined,keepalive:!!keep&&new Blob([json]).size<60000});
+  const off=()=>clearTimeout(t); p.then(off,off); return p;
 }
 /* ===== lưu liên tục: tự lưu khi đang trả lời, tự gửi lại khi mất mạng ===== */
 let saveT=0, retryT=0, retryN=0, saving=null, rev=0;
@@ -797,9 +800,10 @@ function bindExport(R){
 }
 
 /* ===== điều hướng ===== */
+let polBack='';
 function render(){
   const adm=location.hash==='#quan-tri', pol={'#dieu-khoan':'terms','#bao-mat':'privacy','#dieu-khoan-bao-mat':'security','#thoa-thuan':'agree'}[location.hash];
-  if(adm) view='admin'; else if(pol) view='policy'; else if(view==='admin'||view==='policy') view='home';
+  if(adm) view='admin'; else if(pol){ if(view!=='policy') polBack=view; view='policy'; } else if(view==='admin'||view==='policy'){ view=view==='policy'&&polBack==='agree'?'agree':'home'; polBack=''; } /* đọc điều khoản từ màn hình thoả thuận thì quay lại đúng màn hình đó */
   if((view==='form'||view==='review')&&!agreed()) view='agree';
   if(view==='form') step=Math.max(0,Math.min(step,steps().length-1));
   if(!adm&&!pol&&(S.view!==view||S.step!==step)){ S.view=view; S.step=step; save(); }
